@@ -195,11 +195,20 @@ section.block{margin-top:clamp(72px,11vh,120px);scroll-margin-top:24px}
 .banner .crumb{color:#b9efcf}
 .banner h2{word-break:keep-all}
 .banner h2 .gray{color:rgba(255,255,255,.82)}
-.home-btn{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.6);
-  background:rgba(0,0,0,.32);color:#fff;border-radius:99px;padding:8px 18px;margin:0 0 26px;
-  font-weight:700;font-size:.95rem;cursor:pointer}
-.home-btn:hover{background:rgba(0,0,0,.55)}
 @media (min-width:920px){.banner-inner{padding-inline:clamp(44px,4.5vw,80px);padding-bottom:42px}}
+
+/* 따라다니는 홈 버튼: 첫 화면 맨 위에서만 숨는다 */
+.home-fab{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;
+  width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:#0c6b45;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;
+  font:800 15px/1.1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.34);transition:transform .18s,background .18s,opacity .18s,visibility .18s}
+.home-fab:hover{background:#0a5637;transform:scale(1.08)}
+.home-fab:focus-visible{outline:3px solid #f5c842;outline-offset:3px}
+@media (max-width:600px){.home-fab{width:70px;height:70px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));font-size:14px}}
+@media print{.home-fab{display:none}}
+.home-fab.off{opacity:0;visibility:hidden;transform:scale(.8)}
+@media (max-width:600px){.main{padding-bottom:84px}}
 
 /* 수필집 카드 격자 */
 .essay-grid{display:grid;gap:16px;list-style:none;margin:0;padding:0}
@@ -480,7 +489,6 @@ footer b{color:var(--ink)}
       <div class="banner">
         <img src="assets/banner-essays.jpg" width="2400" height="500" loading="lazy" alt="">
         <div class="banner-inner sec-head">
-          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">수필집</p>
         <h2>「계속 쓴 글」<br><span class="gray">잘 쓴 글보다, 계속 쓴 글.</span></h2>
         </div>
@@ -505,7 +513,6 @@ footer b{color:var(--ink)}
       <div class="banner">
         <img src="assets/banner-submit.jpg" width="1536" height="1024" loading="lazy" alt="">
         <div class="banner-inner sec-head">
-          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">학생용</p>
         <h2>과제·수행 제출<br><span class="gray">인증하고, 내면 끝.</span></h2>
         </div>
@@ -581,7 +588,6 @@ footer b{color:var(--ink)}
       <div class="banner">
         <img src="assets/banner-guide.jpg" width="1536" height="1024" loading="lazy" alt="">
         <div class="banner-inner sec-head">
-          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">교사용</p>
         <h2>생활기록부 길잡이<br><span class="gray">칭찬은 장면으로, 평가는 관찰로.</span></h2>
         </div>
@@ -621,6 +627,7 @@ footer b{color:var(--ink)}
     <footer><b>생각을 쓰는 교실</b> · 김경우 국어교사 · 읽고, 묻고, 근거를 살피고, 쓴다.<br>
       <a href="essays/">수필집 「계속 쓴 글」 전문 읽기</a></footer>
   </main>
+  <button type="button" class="home-fab off" id="homeFab" aria-label="홈으로"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2.6 1.8 11.4a1 1 0 0 0 1.3 1.5L4.5 11.7V20a1.5 1.5 0 0 0 1.5 1.5h3.7v-6h4.6v6H18a1.5 1.5 0 0 0 1.5-1.5v-8.3l1.4 1.2a1 1 0 0 0 1.3-1.5z"/></svg><span>홈</span></button>
 </div>
 
 <script>
@@ -785,6 +792,20 @@ footer b{color:var(--ink)}
     li.innerHTML="<span>기록 "+logCount+" · "+kind+" · "+t.length+"자</span><span>지적 "+warnN+"건 · "+hh+":"+mm+"</span>";
     log.insertBefore(li,log.firstChild);
   });
+})();
+</script>
+<script>
+(function(){
+  var fab=document.getElementById("homeFab"),home=document.getElementById("panel-about");
+  function show(){fab.classList.toggle("off",home.classList.contains("active")&&window.scrollY<240);}
+  fab.addEventListener("click",function(){
+    document.querySelector('.nav-main[data-tab="about"]').click();
+    window.scrollTo({top:0,behavior:"smooth"});
+    show();
+  });
+  window.addEventListener("scroll",show,{passive:true});
+  document.addEventListener("click",function(){setTimeout(show,0);});
+  show();
 })();
 </script>
 </body></html>

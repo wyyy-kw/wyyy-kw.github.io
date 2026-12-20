@@ -14,9 +14,18 @@ article h2{font-size:26px;margin:0 0 4px}.date{color:var(--muted);font-size:13px
 article p{margin:0 0 18px;word-break:keep-all}article p strong{font-weight:800}
 .top{position:fixed;right:18px;bottom:18px;background:#1a1a1a;color:#fff;border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
 footer{margin-top:80px;color:var(--muted);font-size:12px;border-top:1px solid #e8e2d5;padding-top:16px}
-.home{display:inline-block;margin:0 0 28px;border:1px solid #d8d0c0;border-radius:999px;padding:8px 18px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.home:hover{background:#f1ebdf}
+.home-fab{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:50;
+  width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:#0c6b45;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;
+  font:800 15px/1.1 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;text-decoration:none;cursor:pointer;
+  box-shadow:0 10px 28px rgba(0,0,0,.34);transition:transform .18s,background .18s,opacity .18s,visibility .18s}
+.home-fab:hover{background:#0a5637;transform:scale(1.08)}
+.home-fab:focus-visible{outline:3px solid #f5c842;outline-offset:3px}
+@media (max-width:600px){.home-fab{width:70px;height:70px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));font-size:14px}}
+@media print{.home-fab{display:none}}
+.top{right:24px;bottom:calc(124px + env(safe-area-inset-bottom))}
+@media (max-width:600px){.top{right:16px;bottom:calc(100px + env(safe-area-inset-bottom))}}
 </style></head><body><div class="wrap">
-<a class="home" href="../">← 홈으로</a>
 <header><h1>계속 쓴 글</h1><div class="sub">잘 쓴 글이 아니라 계속 쓴 글 — 날짜별 수필집</div></header>
 <ul class="index">
 <li><a href="#c01">01 프롤로그</a><span>2026년 10월 18일</span></li>
@@ -111,4 +120,4 @@ footer{margin-top:80px;color:var(--muted);font-size:12px;border-top:1px solid #e
 <p>별은.... 굳이 안 봐도 될 것 같다.</p></article>
 
 <footer>© KW Kim — 계속 쓴 글. 무단 복제 / 전재를 금합니다.</footer>
-</div><button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 목차</button></body></html>
+</div><button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 목차</button><a class="home-fab" href="../" aria-label="홈으로"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2.6 1.8 11.4a1 1 0 0 0 1.3 1.5L4.5 11.7V20a1.5 1.5 0 0 0 1.5 1.5h3.7v-6h4.6v6H18a1.5 1.5 0 0 0 1.5-1.5v-8.3l1.4 1.2a1 1 0 0 0 1.3-1.5z"/></svg><span>홈</span></a></body></html>
