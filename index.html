@@ -80,14 +80,14 @@ a.nav-sub:hover{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
 
 /* 대표 영역: 화면 가득 사진 + 가운데 큰 제목 + 버튼 하나 */
-.hero{position:relative;min-height:100dvh;display:flex;align-items:center;
+.hero{position:relative;min-height:100dvh;display:flex;align-items:flex-start;
   justify-content:center;text-align:center;color:#fff;overflow:hidden;
   container-type:inline-size}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hero::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.36),rgba(0,0,0,.10) 42%,rgba(0,0,0,.44))}
-.hero-inner{position:relative;z-index:1;padding:88px 24px;max-width:62rem;
+  background:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.20) 34%,rgba(0,0,0,0) 58%)}
+.hero-inner{position:relative;z-index:1;padding:clamp(56px,11vh,120px) 24px 0;max-width:62rem;
   text-shadow:0 2px 28px rgba(0,0,0,.38)}
 .hero .kicker{font-weight:700;font-size:clamp(.95rem,1.6vw,1.1rem);margin:0 0 16px;
   letter-spacing:.01em}
@@ -414,7 +414,7 @@ footer b{color:var(--ink)}
     <!-- 교사 소개·경력 -->
     <section class="panel active" id="panel-about">
       <div class="hero">
-        <div class="hero-bg"><img src="assets/school.jpg" width="2384" height="1008" alt="서서울생활과학고등학교 전경"></div>
+        <div class="hero-bg"><img src="assets/school-hero.jpg?v=5" width="2400" height="1382" alt="서서울생활과학고등학교 전경"></div>
         <div class="hero-inner">
           <p class="kicker">서서울생활과학고등학교 국어교사 김경우</p>
           <h1>읽고, 질문하고,<br><span class="gray">근거로 쓰는</span> 국어수업</h1>
@@ -484,7 +484,7 @@ footer b{color:var(--ink)}
     <!-- 링크 모음 -->
     <section class="panel" id="panel-links">
       <div class="banner">
-        <img src="assets/school.jpg" width="2384" height="1008" loading="lazy" alt="">
+        <img src="assets/school.jpg?v=6" width="2384" height="1008" loading="lazy" alt="">
         <div class="banner-inner sec-head">
         <p class="crumb">링크 모음</p>
         <h2>자주 찾는 곳.<br><span class="gray">바로 열어 보세요.</span></h2>
