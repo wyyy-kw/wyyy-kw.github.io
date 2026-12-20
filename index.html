@@ -289,6 +289,18 @@ footer{margin:96px clamp(20px,4vw,64px) 0;border-top:1px solid var(--line);
   padding:28px 0 max(48px,env(safe-area-inset-bottom,0px));
   color:var(--muted);font-size:.9rem;line-height:1.8}
 footer b{color:var(--ink)}
+.link-h{margin:34px 0 12px;font-size:1.15rem;font-weight:800;color:var(--ink);scroll-margin-top:24px}
+.link-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.link-list a{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface,#fff);text-decoration:none;color:var(--ink)}
+.link-list a:hover{border-color:var(--green)}
+.link-list .t{font-weight:700}
+.link-list .d{color:var(--muted);font-size:.92rem}
+@media (min-width:920px){.link-list{grid-template-columns:repeat(2,1fr)}}
+.foot-in{display:flex;gap:20px;align-items:center}
+.foot-logo{flex:none;width:64px;height:auto}
+.foot-note{font-size:.85rem}
+@media (max-width:560px){.foot-in{flex-direction:column;align-items:flex-start}}
 
 /* ================= 넓은 화면: 왼쪽 열을 할애해 세로 메뉴 ================= */
 @media (min-width:920px){
@@ -368,6 +380,16 @@ footer b{color:var(--ink)}
       </div>
 
       <div class="nav-group">
+        <button type="button" class="nav-main" data-tab="links" aria-selected="false">
+          <span class="label">링크 모음</span></button>
+        <ul class="nav-subs">
+          <li><button type="button" class="nav-sub" data-tab="links" data-target="link-school">학교</button></li>
+          <li><button type="button" class="nav-sub" data-tab="links" data-target="link-student">학생: 국어 공부</button></li>
+          <li><button type="button" class="nav-sub" data-tab="links" data-target="link-teacher">교사·수업</button></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
         <button type="button" class="nav-main" data-tab="essays" aria-selected="false">
           <span class="label">수필집 「계속 쓴 글」</span></button>
         <ul class="nav-subs">
@@ -395,9 +417,6 @@ footer b{color:var(--ink)}
           <p class="kicker">서서울생활과학고등학교 국어교사 김경우</p>
           <h1>읽고, 질문하고,<br><span class="gray">근거로 쓰는</span> 국어수업</h1>
           <p class="intro">학생의 질문이 글이 되는 수업입니다.</p>
-          <div class="hero-actions">
-            <button type="button" class="btn" data-tab="submit">과제 제출하기</button>
-          </div>
         </div>
       </div>
 
@@ -481,6 +500,39 @@ footer b{color:var(--ink)}
           <span>학교 공모·계획서 작성 담당</span>
         </div>
       </section>
+      </div>
+    </section>
+
+    <!-- 링크 모음 -->
+    <section class="panel" id="panel-links">
+      <div class="banner">
+        <img src="assets/school.jpg" width="2384" height="1008" loading="lazy" alt="">
+        <div class="banner-inner sec-head">
+        <p class="crumb">링크 모음</p>
+        <h2>자주 찾는 곳.<br><span class="gray">바로 열어 보세요.</span></h2>
+        </div>
+      </div>
+      <div class="page top">
+        <p class="lede">학교, 국어 공부, 수업 준비에 쓰는 누리집을 모았습니다. 누르면 새 창에서 열립니다.</p>
+
+        <h3 class="link-h" id="link-school">학교</h3>
+        <ul class="link-list">
+          <li><a href="http://ssls.sen.hs.kr" target="_blank" rel="noopener"><span class="t">서서울생활과학고등학교 누리집</span><span class="d">학교 소식과 안내</span></a></li>
+        </ul>
+
+        <h3 class="link-h" id="link-student">학생: 국어 공부</h3>
+        <ul class="link-list">
+          <li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener"><span class="t">표준국어대사전</span><span class="d">낱말 뜻과 쓰임을 찾아봅니다</span></a></li>
+          <li><a href="https://opendict.korean.go.kr" target="_blank" rel="noopener"><span class="t">우리말샘</span><span class="d">표준국어대사전에 없는 말까지 함께 찾아봅니다</span></a></li>
+          <li><a href="https://www.ebsi.co.kr" target="_blank" rel="noopener"><span class="t">EBSi</span><span class="d">강의와 학습 자료</span></a></li>
+        </ul>
+
+        <h3 class="link-h" id="link-teacher">교사·수업</h3>
+        <ul class="link-list">
+          <li><a href="https://www.ncic.re.kr" target="_blank" rel="noopener"><span class="t">국가교육과정정보센터</span><span class="d">교육과정과 성취기준</span></a></li>
+          <li><a href="https://www.kice.re.kr" target="_blank" rel="noopener"><span class="t">한국교육과정평가원</span><span class="d">평가와 수능 관련 자료</span></a></li>
+          <li><a href="https://www.edunet.net" target="_blank" rel="noopener"><span class="t">에듀넷·티클리어</span><span class="d">수업 자료와 교육 정보</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -624,8 +676,18 @@ footer b{color:var(--ink)}
       </div>
     </section>
 
-    <footer><b>생각을 쓰는 교실</b> · 김경우 국어교사 · 읽고, 묻고, 근거를 살피고, 쓴다.<br>
-      <a href="essays/">수필집 「계속 쓴 글」 전문 읽기</a></footer>
+    <footer>
+      <div class="foot-in">
+        <img class="foot-logo" src="assets/school-logo.png?v=1" alt="서서울생활과학고등학교 교표" width="64" height="59">
+        <div class="foot-txt">
+          <b>서서울생활과학고등학교</b> 국어교사 김경우<br>
+          [08248] 서울특별시 구로구 오리로 1355-10 (중동 35)<br>
+          대표전화 02-2613-5273(교무실) · 02-2613-5272(행정실) · 팩스 02-2612-0554 · <a href="http://ssls.sen.hs.kr" target="_blank" rel="noopener">학교 누리집</a><br>
+          <span class="foot-note">이 홈페이지는 교사 개인 홈페이지이며, 학교 공식 누리집이 아닙니다.</span><br>
+          © 2026 김경우
+        </div>
+      </div>
+    </footer>
   </main>
   <button type="button" class="home-fab off" id="homeFab" aria-label="홈으로"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2.6 1.8 11.4a1 1 0 0 0 1.3 1.5L4.5 11.7V20a1.5 1.5 0 0 0 1.5 1.5h3.7v-6h4.6v6H18a1.5 1.5 0 0 0 1.5-1.5v-8.3l1.4 1.2a1 1 0 0 0 1.3-1.5z"/></svg><span>홈</span></button>
 </div>
