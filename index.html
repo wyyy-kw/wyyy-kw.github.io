@@ -262,10 +262,10 @@ textarea{min-height:150px;resize:vertical;line-height:1.7}
   padding:16px 20px;margin:0 0 20px;box-shadow:var(--shadow)}
 
 /* 길잡이 */
-.seg{display:flex;background:var(--surface2);border-radius:99px;padding:4px;
-  margin-bottom:20px;max-width:560px}
-.seg button{flex:1;border:none;background:none;padding:10px 8px;font-weight:700;
-  cursor:pointer;border-radius:99px;color:var(--muted);font-size:.98rem}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--surface2);border-radius:24px;padding:4px;
+  margin-bottom:20px;max-width:640px}
+.seg button{border:none;background:none;padding:12px 10px;font-weight:700;
+  cursor:pointer;border-radius:20px;color:var(--muted);font-size:.98rem}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);
   box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .guide-card{background:var(--surface);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
@@ -373,8 +373,10 @@ footer b{color:var(--ink)}
         <button type="button" class="nav-main" data-tab="guide" aria-selected="false">
           <span class="label">생활기록부 길잡이</span><span class="for">교사</span></button>
         <ul class="nav-subs">
-          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="교과세특">교과세특 점검</button></li>
-          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="행동특성">행동특성 점검</button></li>
+          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="과목별 세부능력 및 특기사항">과목별 세부능력 및 특기사항</button></li>
+          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="행동특성 및 종합의견">행동특성 및 종합의견</button></li>
+          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="자율활동">자율활동</button></li>
+          <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-check" data-kind-link="진로활동">진로활동</button></li>
           <li><button type="button" class="nav-sub" data-tab="guide" data-target="guide-log">첨삭 기록</button></li>
         </ul>
       </div>
@@ -625,10 +627,12 @@ footer b{color:var(--ink)}
 
       <div class="guide-card" id="guide-check" style="scroll-margin-top:24px">
         <div class="seg" role="group" aria-label="첨삭 종류">
-          <button type="button" data-kind="교과세특" aria-pressed="true">교과세특</button>
-          <button type="button" data-kind="행동특성" aria-pressed="false">행동특성·종합의견</button>
+          <button type="button" data-kind="과목별 세부능력 및 특기사항" aria-pressed="true">과목별 세부능력 및 특기사항</button>
+          <button type="button" data-kind="행동특성 및 종합의견" aria-pressed="false">행동특성 및 종합의견</button>
+          <button type="button" data-kind="자율활동" aria-pressed="false">자율활동</button>
+          <button type="button" data-kind="진로활동" aria-pressed="false">진로활동</button>
         </div>
-        <label class="f" for="guideText" id="guideLabel" style="margin-top:0">교과세특 문장 붙여넣기</label>
+        <label class="f" for="guideText" id="guideLabel" style="margin-top:0">과목별 세부능력 및 특기사항 문장 붙여넣기</label>
         <textarea id="guideText" style="min-height:200px" placeholder="첨삭받을 문장을 여기에 붙여넣으세요."></textarea>
         <div class="stats">
           <span>글자 <b id="stChars">0</b>자</span>
@@ -660,7 +664,7 @@ footer b{color:var(--ink)}
           [08248] 서울특별시 구로구 오리로 1355-10 (중동 35)<br>
           대표전화 02-2613-5273(교무실) · 02-2613-5272(행정실) · 팩스 02-2612-0554 · <a href="http://ssls.sen.hs.kr" target="_blank" rel="noopener">학교 누리집</a><br>
           <span class="foot-note">이 홈페이지는 교사 개인 홈페이지이며, 학교 공식 누리집이 아닙니다.</span><br>
-          © 2026 김경우
+          © 2026 김경우 · since 2010
         </div>
       </div>
     </footer>
@@ -765,7 +769,7 @@ footer b{color:var(--ink)}
   });
 
   /* 생활기록부 길잡이 */
-  var kind="교과세특";
+  var kind="과목별 세부능력 및 특기사항";
   var guideText=document.getElementById("guideText");
   document.querySelectorAll(".seg button").forEach(function(b){
     b.addEventListener("click",function(){
@@ -784,9 +788,13 @@ footer b{color:var(--ink)}
   guideText.addEventListener("input",stats); stats();
 
   document.getElementById("sampleBtn").addEventListener("click",function(){
-    guideText.value=kind==="교과세특"
-      ?"수업에 열심히 참여하고 적극적으로 발표함. 시를 읽고 자기 생각을 훌륭하게 표현하였으며, 친구들과 토론하면서 뛰어난 이해력을 보임."
-      :"밝고 성실하며 친구들과 잘 어울림. 맡은 일을 책임감 있게 해내고, 학급 행사에도 적극적으로 참여하는 모범적인 학생임.";
+    var samples={
+      "과목별 세부능력 및 특기사항":"수업에 열심히 참여하고 적극적으로 발표함. 시를 읽고 자기 생각을 훌륭하게 표현하였으며, 친구들과 토론하면서 뛰어난 이해력을 보임.",
+      "행동특성 및 종합의견":"밝고 성실하며 친구들과 잘 어울림. 맡은 일을 책임감 있게 해내고, 학급 행사에도 적극적으로 참여하는 모범적인 학생임.",
+      "자율활동":"학급 행사에 적극적으로 참여하여 열심히 준비함. 친구들과 협력하는 모습이 훌륭하며 책임감 있게 역할을 수행함.",
+      "진로활동":"진로 탐색 활동에 열심히 참여함. 자신의 꿈에 대해 적극적으로 조사하고 발표하여 뛰어난 모습을 보임."
+    };
+    guideText.value=samples[kind];
     stats();
   });
 
