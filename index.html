@@ -43,6 +43,7 @@ a:hover{text-decoration:underline}
 .sidebar{background:var(--surface);border-bottom:1px solid var(--line);padding:26px 22px 18px}
 .brand .school{font-size:.85rem;font-weight:600;color:var(--muted)}
 .brand .name{font-weight:800;font-size:1.85rem;line-height:1.2;letter-spacing:-.03em;margin:4px 0 4px}
+.brand button.name{display:block;min-height:0;padding:0;border:none;background:none;text-align:left;cursor:pointer}
 .brand .name em{font-style:normal;color:var(--green)}
 .brand .who{margin:0;color:var(--muted);font-size:.94rem}
 .brand .who b{color:var(--ink)}
@@ -182,6 +183,24 @@ section.block{margin-top:clamp(72px,11vh,120px);scroll-margin-top:24px}
 .lede{color:var(--muted);margin:16px 0 36px;max-width:44em;
   font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.6}
 
+/* 탭 머리 사진 */
+.banner{position:relative;min-height:clamp(300px,46vh,460px);display:flex;align-items:flex-end;
+  overflow:hidden;background:#24332b;color:#fff}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.30) 70%,rgba(0,0,0,.18)),
+    linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,0) 65%)}
+.banner-inner{position:relative;z-index:1;width:100%;
+  padding:28px clamp(20px,4vw,64px) 34px;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.banner .crumb{color:#b9efcf}
+.banner h2{word-break:keep-all}
+.banner h2 .gray{color:rgba(255,255,255,.82)}
+.home-btn{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.6);
+  background:rgba(0,0,0,.32);color:#fff;border-radius:99px;padding:8px 18px;margin:0 0 26px;
+  font-weight:700;font-size:.95rem;cursor:pointer}
+.home-btn:hover{background:rgba(0,0,0,.55)}
+@media (min-width:920px){.banner-inner{padding-inline:clamp(44px,4.5vw,80px);padding-bottom:42px}}
+
 /* 수필집 카드 격자 */
 .essay-grid{display:grid;gap:16px;list-style:none;margin:0;padding:0}
 .essay-grid a{display:block;height:100%;background:var(--surface);border-radius:20px;
@@ -304,7 +323,7 @@ footer b{color:var(--ink)}
   <aside class="sidebar">
     <div class="brand">
       <div class="school">서서울생활과학고등학교 국어교사</div>
-      <div class="name">생각을 쓰는 <em>교실</em></div>
+      <button type="button" class="name" data-tab="about" title="홈으로">생각을 쓰는 <em>교실</em></button>
       <p class="who"><b>김경우</b> · 읽고, 질문하고, 근거로 쓰는 국어수업</p>
     </div>
 
@@ -352,7 +371,7 @@ footer b{color:var(--ink)}
     <div class="side-foot">
       지금은 <b>대외협력부장</b><br>
       2024년 교실혁명 선도교사 · 새싹연구교사<br>
-      다양한 국어 교과 및 글쓰기 관련 교원공동체 운영
+      다양한 국어 교과 및 글쓰기 관련 교원학습공동체 운영
     </div>
   </aside>
 
@@ -409,7 +428,7 @@ footer b{color:var(--ink)}
           </figure>
           <div>
         <p class="about-text">저는 서서울생활과학고등학교에서 국어를 가르치는 김경우입니다. 2010년부터 학생들을 가르치기 시작했고, 2014년 서서울생활과학고등학교에 임용되었습니다. 이 학교에서 학생들과 함께 읽고, 질문하고, 근거를 찾아 자기 생각을 쓰는 수업을 만들어 왔습니다. 조리·뷰티·제과제빵·실용음악·스포츠·IT경영, 손으로 미래를 만드는 아이들에게 문해력은 전공만큼 중요합니다. 레시피를 읽고, 작업 지시서를 이해하고, 자기 생각을 글로 남기는 힘. 국어 시간은 그 힘을 기르는 시간입니다.</p>
-        <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. 학생의 질문이 글이 되는 순간을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
+        <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. 학생의 질문이 글이 되는 순간을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원학습공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
         <p class="about-text">학교에서는 진로진학부장과 교육연구부장을 거쳐, 2026년 3월부터 대외협력부장을 맡고 있습니다. 학교자치협의회 담당으로 학생과 교사가 학교의 일을 함께 논의하는 자리도 맡아 왔습니다. 공모와 계획서, 운영계획과 결과보고서를 쓰는 일도 제 업무의 한 부분입니다. 문서를 쓰는 일과 수업을 설계하는 일은 결국 같은 일이라고 생각합니다. 무엇을, 왜, 어떤 근거로 할 것인가를 분명히 하는 일입니다.</p>
         <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, 학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
         <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 그 기록이 수필집 「계속 쓴 글」입니다. 잘 쓴 글보다, 계속 쓴 글을 모으고 있습니다. 이 홈페이지는 그 수업과 연구, 그리고 글을 한곳에 모아 둔 공간입니다. 학생은 이곳에서 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있으며, 글을 읽으러 온 사람은 「계속 쓴 글」에서 제 기록을 만날 수 있습니다.</p>
@@ -448,7 +467,7 @@ footer b{color:var(--ink)}
           </ol>
         </div>
         <div class="now-row">
-          <span>다양한 국어 교과 및 글쓰기 관련 교원공동체 운영</span>
+          <span>다양한 국어 교과 및 글쓰기 관련 교원학습공동체 운영</span>
           <span>「생각을 쓰는 교실」 운영</span>
           <span>학교 공모·계획서 작성 담당</span>
         </div>
@@ -458,11 +477,15 @@ footer b{color:var(--ink)}
 
     <!-- 수필집 -->
     <section class="panel" id="panel-essays">
-      <div class="page top">
-      <div class="sec-head">
+      <div class="banner">
+        <img src="assets/banner-essays.jpg" width="2400" height="500" loading="lazy" alt="">
+        <div class="banner-inner sec-head">
+          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">수필집</p>
         <h2>「계속 쓴 글」<br><span class="gray">잘 쓴 글보다, 계속 쓴 글.</span></h2>
+        </div>
       </div>
+      <div class="page top">
       <p class="lede">교실에서 있었던 일과 뒤늦게 올라오는 감정을 적어 두는 글입니다. 2026년 10월 18일 「프롤로그」부터 11월 13일 「별」까지 일곱 편이 실려 있습니다.</p>
       <ol class="essay-grid" id="essay-list" style="scroll-margin-top:24px">
         <li><a href="essays/#c01"><span class="no">01</span><span class="t">프롤로그</span><span class="first">일기를 쓰고 싶었다. 거창한 이유는 아니다.</span><time>2026. 10. 18.</time><span class="go">읽기 ›</span></a></li>
@@ -479,11 +502,15 @@ footer b{color:var(--ink)}
 
     <!-- 과제 제출 -->
     <section class="panel" id="panel-submit">
-      <div class="page top">
-      <div class="sec-head">
+      <div class="banner">
+        <img src="assets/banner-submit.jpg" width="1536" height="1024" loading="lazy" alt="">
+        <div class="banner-inner sec-head">
+          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">학생용</p>
         <h2>과제·수행 제출<br><span class="gray">인증하고, 내면 끝.</span></h2>
+        </div>
       </div>
+      <div class="page top">
       <p class="lede">선생님이 등록해 둔 반의 학생만 인증하고 제출할 수 있습니다. 제출물은 선생님 드라이브에 반·과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
       <p class="notice" role="note"><b>아직 준비 중입니다.</b> 지금은 화면만 볼 수 있고, 제출해도 선생님께 전달되지 않습니다.</p>
 
@@ -551,11 +578,15 @@ footer b{color:var(--ink)}
 
     <!-- 생활기록부 길잡이 -->
     <section class="panel" id="panel-guide">
-      <div class="page top">
-      <div class="sec-head">
+      <div class="banner">
+        <img src="assets/banner-guide.jpg" width="1536" height="1024" loading="lazy" alt="">
+        <div class="banner-inner sec-head">
+          <button type="button" class="home-btn" data-tab="about">← 홈으로</button>
         <p class="crumb">교사용</p>
         <h2>생활기록부 길잡이<br><span class="gray">칭찬은 장면으로, 평가는 관찰로.</span></h2>
+        </div>
       </div>
+      <div class="page top">
       <p class="lede">작성한 교과세특이나 행동특성을 넣으면 기재 기준에 맞춰 점검합니다.</p>
 
       <div class="guide-card" id="guide-check" style="scroll-margin-top:24px">
