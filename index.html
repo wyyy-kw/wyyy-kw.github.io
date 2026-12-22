@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="utf-8">
-<script>if(/^#c0[1-7]$/.test(location.hash))location.replace("essays/"+location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>생각을 쓰는 교실 — 김경우 국어교사</title>
-<meta name="description" content="서서울생활과학고등학교 국어교사 김경우의 홈페이지. 교사 소개·경력, 과제·수행 제출, 생활기록부 길잡이, 수필집 「계속 쓴 글」.">
+<meta name="description" content="서서울생활과학고등학교 국어교사 김경우의 홈페이지. 교사 소개·경력, 과제·수행 제출, 생활기록부 길잡이, 링크 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&amp;display=swap">
 <style>
@@ -18,7 +17,6 @@
 [data-tab="submit"],[data-view="submit"]{--c:#2459d3;--on:#fff;--ln:rgba(255,255,255,.5);--t:#1f4db8;--w:#edf2fd}
 [data-tab="guide"],[data-view="guide"]{--c:#ffc91f;--on:#17201c;--ln:rgba(23,32,28,.5);--t:#7a5400;--w:#fff8df}
 [data-tab="links"],[data-view="links"]{--c:#c8381a;--on:#fff;--ln:rgba(255,255,255,.5);--t:#b5310f;--w:#fdf0ec}
-[data-tab="essays"],[data-view="essays"]{--c:#ffb8c8;--on:#17201c;--ln:rgba(23,32,28,.5);--t:#a32650;--w:#fff1f4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
@@ -38,7 +36,6 @@ figure{margin:0}
 .brand .who{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
 .brand .who b{color:var(--ink)}
 .side-nav{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.nav-group:last-child{grid-column:1/-1}
 .nav-main{display:flex;align-items:center;gap:8px;width:100%;height:100%;min-height:3.1rem;padding:9px 12px 9px 18px;text-align:left;cursor:pointer;border:0;border-radius:4px;
   background:linear-gradient(var(--c),var(--c)) 0 0/8px 100% no-repeat,var(--w);font-weight:700;font-size:1rem;line-height:1.3;transition:background-size .22s ease}
 .nav-main:hover{background-size:14px 100%,auto}
@@ -134,16 +131,6 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 .link-list a::after{content:"새 창";grid-column:2;grid-row:1/3;align-self:center;font-size:.88rem;font-weight:600;color:var(--t)}
 .link-list a:hover .t{color:var(--t);text-decoration:underline;text-underline-offset:5px}
 
-/* ---------- 수필집: 책의 차례 ---------- */
-.essay-grid{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
-.essay-grid a{display:grid;grid-template-columns:2.6rem 1fr;gap:0 8px;padding:20px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-.essay-grid .no{grid-row:1/4;font-weight:700;color:var(--t);font-variant-numeric:tabular-nums;padding-top:.5em}
-.essay-grid .t{font-family:var(--title);font-weight:700;font-size:1.75rem;line-height:1.35;letter-spacing:-.04em}
-.essay-grid .first{font-size:1.02rem}
-.essay-grid time{color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
-.essay-grid .go{display:none}
-.essay-grid a:hover{background:var(--w)}
-
 /* ---------- 과제 제출 ---------- */
 .notice{margin:0 0 30px;padding:18px 20px;background:#ffe07a;font-size:1.05rem}
 .step{padding:28px 0 36px;border-top:3px solid var(--ink);scroll-margin-top:24px}
@@ -233,9 +220,6 @@ footer b{color:var(--ink)}
   .wr{padding-left:var(--pad);background-position:var(--pad) 0;margin-bottom:14px}
   .timeline li{grid-template-columns:8.4em 1fr;gap:14px}
   .seg{grid-template-columns:repeat(4,1fr)}
-  .essay-grid a{grid-template-columns:3.4rem minmax(7rem,.8fr) 1.5fr auto;gap:0 18px;align-items:baseline;padding:24px 8px}
-  .essay-grid .no{grid-row:1;padding:0}
-  .essay-grid .t{font-size:clamp(1.7rem,3vw,2.3rem)}
 }
 @media (min-width:1000px){
   .about-layout{grid-template-columns:minmax(190px,300px) minmax(0,1fr);gap:36px;align-items:start}
@@ -311,14 +295,6 @@ footer b{color:var(--ink)}
         </ul>
       </div>
 
-      <div class="nav-group">
-        <button type="button" class="nav-main" data-tab="essays" aria-selected="false">
-          <span class="label">수필집 「계속 쓴 글」</span></button>
-        <ul class="nav-subs">
-          <li><button type="button" class="nav-sub" data-tab="essays" data-target="essay-list">글 목록</button></li>
-          <li><a class="nav-sub" href="essays/">전문 읽기 ›</a></li>
-        </ul>
-      </div>
     </nav>
 
     <div class="side-qr"><button type="button" class="qr-open"><img src="assets/qr-about.svg" width="92" height="92" alt=""><span><b>이 화면 QR</b><span>누르면 크게 보입니다</span></span></button></div>
@@ -360,7 +336,7 @@ footer b{color:var(--ink)}
         <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. 학생의 질문이 글이 되는 순간을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원학습공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
         <p class="about-text">학교에서는 진로진학부장과 교육연구부장을 거쳐, 2026년 3월부터 대외협력부장을 맡고 있습니다. 학교자치협의회 담당으로 학생과 교사가 학교의 일을 함께 논의하는 자리도 맡아 왔습니다. 공모와 계획서, 운영계획과 결과보고서를 쓰는 일도 제 업무의 한 부분입니다. 문서를 쓰는 일과 수업을 설계하는 일은 결국 같은 일이라고 생각합니다. 무엇을, 왜, 어떤 근거로 할 것인가를 분명히 하는 일입니다.</p>
         <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, 학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
-        <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 그 기록이 수필집 「계속 쓴 글」입니다. 잘 쓴 글보다, 계속 쓴 글을 모으고 있습니다. 이 홈페이지는 그 수업과 연구, 그리고 글을 한곳에 모아 둔 공간입니다. 학생은 이곳에서 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있으며, 글을 읽으러 온 사람은 「계속 쓴 글」에서 제 기록을 만날 수 있습니다.</p>
+        <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 이 홈페이지는 그 수업과 연구를 한곳에 모아 둔 공간입니다. 학생은 이곳에서 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있습니다.</p>
           </div>
         </div>
       </section>
@@ -434,31 +410,6 @@ footer b{color:var(--ink)}
           <li><a href="https://www.kice.re.kr" target="_blank" rel="noopener"><span class="t">한국교육과정평가원</span><span class="d">평가와 수능 관련 자료</span></a></li>
           <li><a href="https://www.edunet.net" target="_blank" rel="noopener"><span class="t">에듀넷·티클리어</span><span class="d">수업 자료와 교육 정보</span></a></li>
         </ul></div>
-      </div>
-    </section>
-
-    <!-- 수필집 -->
-    <section class="panel" id="panel-essays">
-      <div class="head">
-        <img class="photo" src="assets/banner-essays.jpg" width="2400" height="500" loading="lazy" alt="">
-        <p class="crumb">수필집</p>
-        <h2 aria-label="계속 쓴 글">
-        <span class="wr" aria-hidden="true"><i>계</i><i>속</i></span>
-        <span class="wr" aria-hidden="true"><i>쓴</i><i> </i><i>글</i></span>
-        </h2>
-        <p class="sub">잘 쓴 글보다, 계속 쓴 글.</p></div>
-      <div class="page">
-      <p class="lede">교실에서 있었던 일과 뒤늦게 올라오는 감정을 적어 두는 글입니다. 2026년 10월 18일 「프롤로그」부터 11월 13일 「별」까지 일곱 편이 실려 있습니다.</p>
-      <ol class="essay-grid" id="essay-list" style="scroll-margin-top:24px">
-        <li><a href="essays/#c01"><span class="no">01</span><span class="t">프롤로그</span><span class="first">일기를 쓰고 싶었다. 거창한 이유는 아니다.</span><time>2026. 10. 18.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c02"><span class="no">02</span><span class="t">닫힌문</span><span class="first">교장실 문이 닫혀 있었다.</span><time>2026. 10. 19.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c03"><span class="no">03</span><span class="t">5700</span><span class="first">교무실에서 한숨이 나왔다.</span><time>2026. 10. 20.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c04"><span class="no">04</span><span class="t">홍보물</span><span class="first">홍보물을 챙겼다.</span><time>2026. 10. 22.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c05"><span class="no">05</span><span class="t">금요일</span><span class="first">교무실이 반쯤 비어 있었다.</span><time>2026. 10. 23.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c06"><span class="no">06</span><span class="t">생일</span><span class="first">비가 올 것 같았다. 오지 않았다. 맑다.</span><time>2026. 10. 30.</time><span class="go">읽기 ›</span></a></li>
-        <li><a href="essays/#c07"><span class="no">07</span><span class="t">별</span><span class="first">10개월이 지나가고 있다.</span><time>2026. 11. 13.</time><span class="go">읽기 ›</span></a></li>
-      </ol>
-      <p style="margin-top:28px"><a class="btn" href="essays/">전문 읽기</a></p>
       </div>
     </section>
 
@@ -603,7 +554,7 @@ footer b{color:var(--ink)}
   "use strict";
 
   /* 메뉴 전환: 왼쪽 대메뉴·하위 항목·카드·버튼 모두 같은 동작 */
-  var SITE="https://wyyy-kw.github.io/",TABS={about:"생각을 쓰는 교실",submit:"과제·수행 제출",guide:"생활기록부 길잡이",links:"링크 모음",essays:"수필집 「계속 쓴 글」"},view="about";
+  var SITE="https://wyyy-kw.github.io/",TABS={about:"생각을 쓰는 교실",submit:"과제·수행 제출",guide:"생활기록부 길잡이",links:"링크 모음"},view="about";
   function openTab(name,targetId,kindLink,fromUrl){
     if(!fromUrl&&name!==view)history.pushState(null,"",name==="about"?location.pathname+location.search:"#"+name);
     view=name;
