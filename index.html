@@ -134,7 +134,10 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 
 /* ---------- 생각 남기기: 쓰는 글자가 원고지 칸에 한 자씩 들어간다 ---------- */
 .sheet{--k:clamp(30px,8.4vw,52px);display:grid;grid-template-columns:repeat(auto-fill,var(--k));gap:10px 0;margin:22px 0 8px;padding-left:1.5px}
-.sheet i{height:var(--k);margin-left:-1.5px;display:grid;place-items:center;border:1.5px solid #d9869b;font-style:normal;font-family:var(--title);font-weight:600;font-size:calc(var(--k)*.62);line-height:1}
+.sheet i{height:var(--k);margin-left:-1.5px;display:grid;place-items:center;border:1.5px solid var(--cell,#d9869b);font-style:normal;font-family:var(--title);font-weight:600;font-size:calc(var(--k)*.62);line-height:1}
+.sheet.long{--k:clamp(24px,6.4vw,34px);gap:8px 0}
+#panel-submit .sheet{--cell:#8aa4e6}
+#panel-guide .sheet{--cell:#cfa53a}
 .sheet i.at{background:var(--c)}
 .sheet i.two{font-size:calc(var(--k)*.5);letter-spacing:-.08em}
 .sheet i.bad{color:#c8102e;background:#fff0f0;box-shadow:inset 0 -4px 0 #c8102e}
@@ -166,9 +169,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--c);outline-offse
 textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;background:repeating-linear-gradient(transparent 0 calc(2.4rem - 1px),color-mix(in srgb,var(--t) 24%,transparent) calc(2.4rem - 1px) 2.4rem) local,var(--field)}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1 1 140px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:var(--w);padding-left:14px;font-weight:600;border-radius:4px}
-.chip button{border:0;background:none;width:44px;height:44px;cursor:pointer;font-size:1.2rem;line-height:1}
+.code-msg{margin:8px 0 0;min-height:1.6em;font-weight:700;color:var(--err)}
+.code-msg.ok{color:#17663a}
+.due{margin-top:14px;padding:16px 18px;background:var(--w);border-radius:4px}
+.due b{display:block;font-size:1.1rem}
 .consent{display:flex;gap:14px;align-items:flex-start;background:var(--w);padding:18px;margin-top:22px;cursor:pointer;border-radius:4px}
 .consent input{width:30px;height:30px;margin:0;flex:none;accent-color:var(--c)}
 .consent small{display:block;font-size:.92rem;color:var(--muted);margin-top:2px}
@@ -294,7 +298,6 @@ footer b{color:var(--ink)}
         <button type="button" class="nav-main" data-tab="submit" aria-selected="false">
           <span class="label">과제·수행 제출</span><span class="for">학생</span></button>
         <ul class="nav-subs">
-          <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-register">반 등록 (선생님)</button></li>
           <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-auth">학생 인증</button></li>
           <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-task">수행과제 제출하기</button></li>
         </ul>
@@ -458,36 +461,25 @@ footer b{color:var(--ink)}
         </h2>
         <p class="sub">인증하고, 내면 끝.</p></div>
       <div class="page">
-      <p class="lede">선생님이 등록해 둔 반의 학생만 인증하고 제출할 수 있습니다. 제출물은 선생님 드라이브에 반·과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
+      <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반·과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
       <p class="notice" role="note"><b>아직 준비 중입니다.</b> 지금은 화면만 볼 수 있고, 제출해도 선생님께 전달되지 않습니다.</p>
 
       <div class="steps">
-        <div class="step" id="step-register">
-          <h3><span class="n">선</span>선생님: 가르치는 반 등록</h3>
-          <p class="hint">여기 등록한 반만 학생 화면에 보입니다. 아래 두 반은 흐름을 보여 주는 예시입니다.</p>
+        <div class="step wide" id="step-auth">
+          <h3><span class="n">1</span>학생 인증</h3>
+          <p class="hint">학년·반·번호·이름을 넣고 인증코드 숫자 네 자리를 쓰면 바로 인증됩니다.</p>
           <div class="row">
-            <div><label class="f" for="regGrade">학년</label>
-              <select id="regGrade"><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
-            <div><label class="f" for="regClass">반</label>
-              <input type="number" id="regClass" min="1" max="30" placeholder="예: 3"></div>
-            <div><label class="f" for="regSubject">과목</label>
-              <input type="text" id="regSubject" placeholder="예: 국어"></div>
+            <div><label class="f" for="stuGrade">학년도와 학년</label>
+              <select id="stuGrade"><option value="">골라 주세요</option><option>2027년 1학년</option><option>2027년 2학년</option><option>2027년 3학년</option></select></div>
+            <div><label class="f" for="stuClass">반</label><input type="number" id="stuClass" min="1" max="30" placeholder="예: 3"></div>
           </div>
-          <p style="margin:18px 0 0"><button class="btn plain" id="addClassBtn" type="button">반 등록하기</button></p>
-          <div class="chips" id="classChips"><span class="chip">1학년 3반 국어 (예시)<button type="button" aria-label="1학년 3반 국어 (예시) 등록 취소">×</button></span><span class="chip">2학년 5반 국어 (예시)<button type="button" aria-label="2학년 5반 국어 (예시) 등록 취소">×</button></span></div>
-        </div>
-
-        <div class="step" id="step-auth">
-          <h3><span class="n">1</span>반 선택과 학생 인증</h3>
-          <p class="hint">등록된 반을 고르고, 번호·이름·인증코드로 본인 확인을 합니다.</p>
-          <label class="f" for="stuClass">내 반</label>
-          <select id="stuClass"><option value="1학년 3반 국어">1학년 3반 국어 (예시)</option><option value="2학년 5반 국어">2학년 5반 국어 (예시)</option></select>
           <div class="row">
             <div><label class="f" for="stuNo">번호</label><input type="number" id="stuNo" min="1" max="50" placeholder="예: 12"></div>
             <div><label class="f" for="stuName">이름</label><input type="text" id="stuName" placeholder="이름"></div>
           </div>
           <label class="f" for="stuCode">인증코드 <span style="color:var(--muted);font-weight:400">(선생님이 수업 시간에 알려 줍니다)</span></label>
-          <input type="password" id="stuCode" placeholder="인증코드 입력">
+          <input type="password" id="stuCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 네 자리" aria-describedby="codeMsg">
+          <p class="code-msg" id="codeMsg" role="status"></p>
           <label class="consent" for="consent">
             <input type="checkbox" id="consent">
             <span><b>개인정보 수집·이용에 동의합니다.</b>
@@ -499,20 +491,19 @@ footer b{color:var(--ink)}
           <h3><span class="n">2</span>수행과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
           <label class="f" for="taskName">과제·수행 이름</label>
-          <select id="taskName">
-            <option>질문 만들기 수행</option>
-            <option>근거 찾아 고쳐 쓰기</option>
-            <option>시 감상 글쓰기</option>
-            <option>토론 준비 자료</option>
-          </select>
+          <select id="taskName"></select>
+          <div class="due" id="taskDue" role="status"></div>
           <label class="f" for="taskText">글로 제출 (1,500바이트, 한글 약 500자까지)</label>
-          <textarea id="taskText" aria-describedby="tkLeft" placeholder="여기에 글을 쓰세요."></textarea>
+          <textarea id="taskText" aria-describedby="tkLeft" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
           <div class="gauge" id="tkGauge"><i></i></div>
-          <div class="stats" id="tkStats" style="margin-bottom:22px">
+          <div class="stats" id="tkStats">
             <span><b class="by" id="tkBytes">0</b> / 1,500바이트</span>
             <span>띄어쓰기 포함 <b id="tkChars">0</b>자</span>
             <span class="left" id="tkLeft"></span>
           </div>
+          <div class="sheet long" id="taskSheet" aria-hidden="true"></div>
+          <button type="button" class="btn plain" id="taskPenBtn">맞춤법 살펴보기</button>
+          <div class="pen" id="taskPen" role="status" hidden></div>
           <label class="f" for="taskFile">파일로 제출</label>
           <input type="file" id="taskFile" style="width:100%">
           <p class="err" id="submitErr" role="alert"></p>
@@ -549,7 +540,7 @@ footer b{color:var(--ink)}
           <button type="button" data-kind="진로활동" aria-pressed="false">진로활동</button>
         </div>
         <label class="f" for="guideText" id="guideLabel">과목별 세부능력 및 특기사항 문장 붙여넣기</label>
-        <textarea id="guideText" aria-describedby="stLeft stRule" placeholder="첨삭받을 문장을 여기에 붙여넣으세요."></textarea>
+        <textarea id="guideText" aria-describedby="stLeft stRule" placeholder="첨삭받을 문장을 여기에 붙여넣으세요. 아래 원고지에 들어갑니다."></textarea>
         <div class="gauge" id="stGauge"><i></i></div>
         <div class="stats" id="stStats">
           <span><b class="by" id="stBytes">0</b> / <span id="stMax">1,500</span>바이트</span>
@@ -558,6 +549,9 @@ footer b{color:var(--ink)}
           <span class="left" id="stLeft"></span>
         </div>
         <p class="hint" id="stRule" style="margin:10px 0 0"></p>
+        <div class="sheet long" id="guideSheet" aria-hidden="true"></div>
+        <button type="button" class="btn plain" id="guidePenBtn">맞춤법 살펴보기</button>
+        <div class="pen" id="guidePen" role="status" hidden></div>
         <p class="row" style="margin-top:20px;max-width:640px">
           <button class="btn" id="checkBtn" type="button">기준으로 점검하기</button>
           <button class="btn plain" id="sampleBtn" type="button">예시 문장 넣어 보기</button>
@@ -567,7 +561,7 @@ footer b{color:var(--ink)}
 
       <section class="block log" id="guide-log">
         <h3>첨삭 기록</h3>
-        <p>점검할 때마다 원문과 지적이 기록으로 남습니다. 어떤 지적이 자주 나오는지 보고 기준을 다듬습니다.</p>
+        <p>점검할 때마다 종류, 글자 수, 지적 건수와 시각이 남습니다. 화면을 새로 고치면 사라집니다.</p>
         <ul class="log-list" id="logList">
           <li class="empty">아직 기록이 없습니다. 위에서 한 번 점검해 보세요.</li>
         </ul>
@@ -641,7 +635,7 @@ footer b{color:var(--ink)}
       b.parentNode.classList.toggle("open",b.getAttribute("data-tab")===name);
     });
     document.querySelectorAll(".nav-sub[data-target]").forEach(function(b){
-      if(targetId&&b.getAttribute("data-target")===targetId)b.setAttribute("aria-current","true");
+      if(targetId&&b.getAttribute("data-target")===targetId&&(!kindLink||b.getAttribute("data-kind-link")===kindLink))b.setAttribute("aria-current","true");
       else b.removeAttribute("aria-current");
     });
     document.querySelectorAll(".panel").forEach(function(p){
@@ -682,40 +676,53 @@ footer b{color:var(--ink)}
     });
   });
 
-  /* 반 등록 (선생님) -> 학생 반 선택에 반영 */
-  var classes=[
-    {label:"1학년 3반 국어 (예시)"},
-    {label:"2학년 5반 국어 (예시)"}
-  ];
-  var chips=document.getElementById("classChips");
-  var stuClass=document.getElementById("stuClass");
-  function renderClasses(){
-    chips.innerHTML=""; stuClass.innerHTML="";
-    if(!classes.length){
-      var o=document.createElement("option");o.textContent="등록된 반이 없습니다";stuClass.appendChild(o);
-    }
-    classes.forEach(function(c,i){
-      var chip=document.createElement("span");chip.className="chip";
-      chip.appendChild(document.createTextNode(c.label));
-      var x=document.createElement("button");x.type="button";x.textContent="×";
-      x.setAttribute("aria-label",c.label+" 등록 취소");
-      x.addEventListener("click",function(){classes.splice(i,1);renderClasses();});
-      chip.appendChild(x);chips.appendChild(chip);
-      var opt=document.createElement("option");opt.value=c.label.replace(" (예시)","");opt.textContent=c.label;
-      stuClass.appendChild(opt);
-    });
+  /* 학생 인증: 네 자리를 다 쓰면 바로 확인한다 */
+  var CODE="1720",stuCode=document.getElementById("stuCode"),codeMsg=document.getElementById("codeMsg");
+  function codeOk(){return stuCode.value===CODE;}
+  function whole(id,max){var v=document.getElementById(id).value.trim();return /^\d+$/.test(v)&&+v>=1&&+v<=max;}
+  /* 학년도·학년, 반, 번호, 이름 가운데 잘못된 첫 칸을 알려 준다. 모두 맞으면 빈 글 */
+  function whoErr(){
+    if(!document.getElementById("stuGrade").value)return "학년도와 학년을 골라 주세요.";
+    if(!whole("stuClass",30))return "반을 1부터 30까지의 숫자로 써 주세요.";
+    if(!whole("stuNo",50))return "번호를 1부터 50까지의 숫자로 써 주세요.";
+    if(!document.getElementById("stuName").value.trim())return "이름을 써 주세요.";
+    return "";
   }
-  renderClasses();
-  document.getElementById("addClassBtn").addEventListener("click",function(){
-    var g=document.getElementById("regGrade").value;
-    var n=document.getElementById("regClass").value.trim();
-    var s=document.getElementById("regSubject").value.trim()||"국어";
-    if(!n){document.getElementById("regClass").focus();return;}
-    classes.push({label:g+" "+n+"반 "+s});
-    document.getElementById("regClass").value="";
-    renderClasses();
-  });
+  function showAuth(){
+    var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:stuCode.value.length===4?"인증코드가 다릅니다. 다시 확인해 주세요.":"";
+    codeMsg.classList.toggle("ok",ok);
+    if(codeMsg.textContent!==msg)codeMsg.textContent=msg;
+  }
+  stuCode.addEventListener("input",function(){stuCode.value=stuCode.value.replace(/\D/g,"");});
+  document.getElementById("step-auth").addEventListener("input",showAuth);
 
+  /* 과제와 제출 기간: from 0시부터 to 밤 11시 59분까지(한국 시각). 비어 있으면 제출할 수 없다. 예: from:"2027-03-15",to:"2027-03-26" */
+  var TASKS=[
+    {name:"질문 만들기 수행",from:"",to:""},
+    {name:"근거 찾아 고쳐 쓰기",from:"",to:""},
+    {name:"시 감상 글쓰기",from:"",to:""},
+    {name:"토론 준비 자료",from:"",to:""}
+  ];
+  var taskName=document.getElementById("taskName"),taskDue=document.getElementById("taskDue"),submitBtn=document.getElementById("submitBtn");
+  TASKS.forEach(function(k){var o=document.createElement("option");o.textContent=k.name;taskName.appendChild(o);});
+  function day(s){var p=s.split("-");return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일";}
+  var dueSeen=null;
+  function showDue(){
+    var k=TASKS[taskName.selectedIndex],now=Date.now(),state,open=false,a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5,set=z>a;
+    if(!set)state="제출 기간을 아직 정하지 않았습니다.";
+    else if(now<a)state="아직 제출 기간이 아닙니다.";
+    else if(now>=z)state="제출 기간이 끝났습니다.";
+    else{state="지금 제출할 수 있습니다.";open=true;}
+    submitBtn.disabled=!open;
+    if(dueSeen===taskName.value+state)return open;
+    dueSeen=taskName.value+state;
+    var html=document.createElement("b");html.textContent=state;
+    taskDue.textContent="";taskDue.appendChild(html);
+    if(set)taskDue.appendChild(document.createTextNode("제출 기간: "+day(k.from)+"부터 "+day(k.to)+" 밤 11시 59분까지. "));
+    taskDue.appendChild(document.createTextNode("기간 안에 제출하지 못하면 최하점의 차하점을 받습니다."));
+    return open;
+  }
+  taskName.addEventListener("change",showDue);showDue();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
   /* 바이트 세기: 한글 3, 영문·숫자·띄어쓰기·줄바꿈 1. 넘쳐도 글을 자르지 않고 알려 준다 */
   function bytes(t){return new TextEncoder().encode(t).length;}
   function gauge(id,t,max){
@@ -732,28 +739,31 @@ footer b{color:var(--ink)}
   function taskGauge(){return gauge("tk",taskText.value,1500);}
   taskText.addEventListener("input",taskGauge);taskGauge();
 
+  /* 내용을 바꾸면 지난 미리보기와 오류를 지운다 */
+  function oldReceipt(){document.getElementById("receipt").classList.remove("show");document.getElementById("submitErr").textContent="";}
+  ["input","change"].forEach(function(e){document.querySelector("#panel-submit .steps").addEventListener(e,oldReceipt);});
+
   /* 학생 제출 미리보기 */
-  document.getElementById("submitBtn").addEventListener("click",function(){
+  submitBtn.addEventListener("click",function(){
     var err=document.getElementById("submitErr");
-    var cls=stuClass.value, no=document.getElementById("stuNo").value.trim(),
+    var grade=document.getElementById("stuGrade").value, ban=document.getElementById("stuClass").value.trim(), no=document.getElementById("stuNo").value.trim(),
         name=document.getElementById("stuName").value.trim(),
-        code=document.getElementById("stuCode").value.trim(),
         consent=document.getElementById("consent").checked,
-        task=document.getElementById("taskName").value,
+        task=taskName.value,
         text=document.getElementById("taskText").value.trim(),
         file=document.getElementById("taskFile").files[0];
     function fail(msg){err.textContent=msg;document.getElementById("receipt").classList.remove("show");}
-    if(!classes.length||!cls)return fail("먼저 선생님이 등록한 반을 골라 주세요.");
-    if(!no||!name)return fail("번호와 이름을 입력해 주세요.");
-    if(!code)return fail("인증코드를 입력해 주세요. 코드는 선생님이 수업 시간에 알려 줍니다.");
+    if(!showDue())return fail("지금은 제출 기간이 아닙니다.");
+    if(whoErr())return fail(whoErr());
+    if(!codeOk())return fail("인증코드를 확인해 주세요. 코드는 선생님이 수업 시간에 알려 줍니다.");
     if(!consent)return fail("개인정보 수집·이용 동의에 체크해야 제출할 수 있습니다.");
     if(!text&&!file)return fail("글을 쓰거나 파일을 올려 주세요.");
     if(taskGauge()<0)return fail("글이 1,500바이트를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
     err.textContent="";
-    var pad=("0"+no).slice(-2);
+    var cls=grade+" "+ban+"반", pad=("0"+no).slice(-2);
     var fileName=pad+"_"+name+"_"+task+(file?("_"+file.name):".txt");
     document.getElementById("receiptLine").textContent=
-      cls+" "+no+"번 "+name+" 학생, 「"+task+"」 제출 화면은 이렇게 보입니다."+(file?" 파일: "+file.name:" 글로 제출 "+text.length+"자");
+      cls+" "+no+"번 "+name+" 학생, 「"+task+"」 제출 화면은 이렇게 보입니다."+(file?" 파일: "+file.name:" 글로 제출 "+Array.from(text).length+"자");
     document.getElementById("receiptPath").textContent=
       "구글 드라이브 / 국어 과제·수행 / "+cls+" / "+task+" / "+fileName;
     var receipt=document.getElementById("receipt");
@@ -761,8 +771,7 @@ footer b{color:var(--ink)}
     receipt.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 
-  /* 생각 남기기: 쓴 만큼 늘어나는 원고지에 바로 보여 준다. 저장하거나 보내지 않는다 */
-  var lineText=document.getElementById("lineText"),lineSheet=document.getElementById("lineSheet"),pen=document.getElementById("pen"),penOn=false,penKeep={};
+  /* 원고지: 쓴 만큼 늘어나는 원고지에 바로 보여 준다. 저장하거나 보내지 않는다. 과제 제출, 길잡이, 생각 남기기가 함께 쓴다 */
   /* 빨간 펜: 자주 틀리는 표현만 이 화면 안에서 찾는다. 고칠지는 쓴 사람이 고른다 */
   var PEN=[
     [/됬/g,"됐","'되었'을 줄이면 '됐'입니다."],
@@ -786,18 +795,21 @@ footer b{color:var(--ink)}
       return (c.charCodeAt(0)-44032)%28===8&&!/[실필홀별술철칠월일물]/.test(c)?c+" 수 ":m;},"'수'는 앞뒤를 띄어 씁니다."],
     [/([것거])같(?=다|은|아|았|습|네|고)/g,"$1 같","'것'과 '같다'는 띄어 씁니다."]
   ];
-  function findPen(t){
+  function findPen(t,keep){
     var f=[];
     PEN.forEach(function(p){
       t.replace(p[0],function(m){
         var at=arguments[arguments.length-2],to=typeof p[1]==="function"?p[1].apply(null,arguments):p[1].replace("$1",arguments[1]);
-        if(to!==m&&!penKeep[m])f.push({at:at,from:m,to:to,why:p[2]});
+        if(to!==m&&keep.indexOf(at)<0)f.push({at:at,from:m,to:to,why:p[2]});
         return m;
       });
     });
     return f.sort(function(a,b){return a.at-b.at;});
   }
   function add(p,tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;p.appendChild(e);return e;}
+  /* o: tab 탭 이름, text·sheet·pen·btn 칸 이름, max 넘기면 안 되는 글자 수(없으면 0), after(글자 수) 다시 그린 뒤 할 일 */
+  function manuscript(o){
+  var lineText=document.getElementById(o.text),lineSheet=document.getElementById(o.sheet),pen=document.getElementById(o.pen),penOn=false,penKeep=[]; /* 그대로 두기로 한 자리 */
   function drawPen(found){
     pen.hidden=!penOn;pen.textContent="";
     if(!penOn)return;
@@ -808,16 +820,16 @@ footer b{color:var(--ink)}
       add(w,"del",x.from);add(w,"b",x.to);add(w,"small",x.why);
       add(li,"button","고치기","fix").onclick=function(){
         var v=lineText.value.slice(0,x.at)+x.to+lineText.value.slice(x.at+x.from.length);
-        if(v.length>300){w.lastChild.textContent="고치면 300자를 넘습니다. 글을 조금 줄인 뒤 다시 살펴보세요.";return;}
-        lineText.value=v;drawLine();
+        if(o.max&&v.length>o.max){w.lastChild.textContent="고치면 "+o.max+"자를 넘습니다. 글을 조금 줄인 뒤 다시 살펴보세요.";return;}
+        penKeep=penKeep.map(function(p){return p>x.at?p+x.to.length-x.from.length:p;});lineText.value=v;oldReceipt();drawLine();
       };
-      add(li,"button","그대로 두기").onclick=function(){penKeep[x.from]=1;drawLine();};
+      add(li,"button","그대로 두기").onclick=function(){penKeep.push(x.at);drawLine();};
     });
   }
   function drawLine(){
     var cols=getComputedStyle(lineSheet).gridTemplateColumns.split(" ").length,out=[],bad=[],n=0,pos=0;
     if(cols<2)return; /* 다른 탭을 보고 있을 때 */
-    var found=penOn?findPen(lineText.value):[];
+    var found=penOn?findPen(lineText.value,penKeep):[];
     /* 원고지 쓰는 법: 문단 첫 칸은 비우고, 줄 첫 칸에는 띄어쓰기와 마침표·쉼표를 두지 않는다 */
     if(lineText.value)out.push("");
     Array.from(lineText.value).forEach(function(c){
@@ -834,15 +846,19 @@ footer b{color:var(--ink)}
       c.textContent=out[i]||"";
       c.className=(i===at?"at":(out[i]||"").length>1&&/[.,]$/.test(out[i])?"two":"")+(bad[i]?" bad":"");
     });
-    document.getElementById("lineCount").textContent=n;
+    if(o.after)o.after(n);
     drawPen(found);
   }
   lineText.addEventListener("input",function(){penOn=false;drawLine();});
-  document.getElementById("penBtn").addEventListener("click",function(){penOn=true;penKeep={};drawLine();});
+  document.getElementById(o.btn).addEventListener("click",function(){penOn=true;penKeep=[];drawLine();});
   window.addEventListener("resize",drawLine);
   window.addEventListener("popstate",function(){setTimeout(drawLine,0);});
-  document.querySelectorAll('[data-tab="note"]').forEach(function(b){b.addEventListener("click",drawLine);});
+  document.querySelectorAll('[data-tab="'+o.tab+'"]').forEach(function(b){b.addEventListener("click",drawLine);});
   drawLine();
+  return function(){penOn=false;drawLine();};
+  }
+  manuscript({tab:"note",text:"lineText",sheet:"lineSheet",pen:"pen",btn:"penBtn",max:300,after:function(n){document.getElementById("lineCount").textContent=n;}});
+  manuscript({tab:"submit",text:"taskText",sheet:"taskSheet",pen:"taskPen",btn:"taskPenBtn",max:0,after:taskGauge});
 
   /* 생활기록부 길잡이 */
   /* 2026 학교생활기록부 기재요령(고) 208쪽 영역별 최대 글자수. 해마다 바뀌므로 새 학년도에 확인할 것 */
@@ -856,6 +872,7 @@ footer b{color:var(--ink)}
   var guideText=document.getElementById("guideText");
   document.querySelectorAll(".seg button").forEach(function(b){
     b.addEventListener("click",function(){
+      if(kind===b.getAttribute("data-kind"))return;
       kind=b.getAttribute("data-kind");
       document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
       document.getElementById("guideLabel").textContent=kind+" 문장 붙여넣기";stats();
@@ -873,6 +890,8 @@ footer b{color:var(--ink)}
     document.getElementById("stSents").textContent=t.trim()?s:0;
   }
   guideText.addEventListener("input",stats); stats();
+  /* 맞춤법을 고쳐 글이 바뀐 때에만 지난 점검 결과를 지운다 */
+  var guideSeen="",drawGuide=manuscript({tab:"guide",text:"guideText",sheet:"guideSheet",pen:"guidePen",btn:"guidePenBtn",max:0,after:function(){if(guideText.value!==guideSeen){guideSeen=guideText.value;stats();}}});
 
   document.getElementById("sampleBtn").addEventListener("click",function(){
     var samples={
@@ -882,7 +901,7 @@ footer b{color:var(--ink)}
       "진로활동":"진로 탐색 활동에 열심히 참여함. 자신의 꿈에 대해 적극적으로 조사하고 발표하여 뛰어난 모습을 보임."
     };
     guideText.value=samples[kind];
-    stats();
+    drawGuide();
   });
 
   var logCount=0;
@@ -915,7 +934,7 @@ footer b{color:var(--ink)}
     else items.push({cls:"good",title:"명사형으로 끝났습니다",body:"끝 글자의 받침으로 본 결과입니다. 문맥이 자연스러운지는 한 번 더 읽어 보세요."});
     var over=bytes(guideText.value)-LIMIT[kind][0]*3;
     if(over>0)items.push({cls:"warn",title:"분량을 넘었습니다",body:"기준 "+(LIMIT[kind][0]*3).toLocaleString("ko-KR")+"바이트보다 "+over.toLocaleString("ko-KR")+"바이트 많습니다. 한글로 약 "+Math.ceil(over/3)+"자를 줄여야 합니다."});
-    if(t.length<80)items.push({cls:"warn",title:"분량이 짧습니다",body:"지금 "+t.length+"자입니다. 활동 과정과 변화가 드러나도록 장면을 한두 개 더 넣어 보세요."});
+    if(t.length<80)items.push({cls:"warn",title:"분량이 짧습니다",body:"지금 "+Array.from(t).length+"자입니다. 활동 과정과 변화가 드러나도록 장면을 한두 개 더 넣어 보세요."});
     items.forEach(function(it){
       var li=document.createElement("li");li.className=it.cls;
       var b=document.createElement("b");b.textContent=it.title;
@@ -929,7 +948,7 @@ footer b{color:var(--ink)}
     var now=new Date();
     var hh=("0"+now.getHours()).slice(-2), mm=("0"+now.getMinutes()).slice(-2);
     var warnN=items.filter(function(i){return i.cls==="warn";}).length;
-    li.innerHTML="<span>기록 "+logCount+" · "+kind+" · "+t.length+"자</span><span>지적 "+warnN+"건 · "+hh+":"+mm+"</span>";
+    li.innerHTML="<span>기록 "+logCount+" · "+kind+" · "+Array.from(t).length+"자</span><span>지적 "+warnN+"건 · "+hh+":"+mm+"</span>";
     log.insertBefore(li,log.firstChild);
   });
 })();
