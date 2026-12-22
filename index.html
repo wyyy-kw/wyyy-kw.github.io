@@ -314,7 +314,7 @@ footer b{color:var(--ink)}
           <span class="label">과제·수행 제출</span><span class="for">학생</span></button>
         <ul class="nav-subs">
           <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-auth">학생 인증</button></li>
-          <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-task">수행과제 제출하기</button></li>
+          <li><button type="button" class="nav-sub" data-tab="submit" data-target="step-task">수행 과제 제출하기</button></li>
         </ul>
       </div>
 
@@ -389,7 +389,7 @@ footer b{color:var(--ink)}
         <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. 학생의 질문이 글이 되는 순간을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원학습공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
         <p class="about-text">학교에서는 진로진학부장과 교육연구부장을 거쳐, 2026년 3월부터 대외협력부장을 맡고 있습니다. 학교자치협의회 담당으로 학생과 교사가 학교의 일을 함께 논의하는 자리도 맡아 왔습니다. 공모와 계획서, 운영계획과 결과보고서를 쓰는 일도 제 업무의 한 부분입니다. 문서를 쓰는 일과 수업을 설계하는 일은 결국 같은 일이라고 생각합니다. 무엇을, 왜, 어떤 근거로 할 것인가를 분명히 하는 일입니다.</p>
         <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, 학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
-        <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 이 홈페이지는 그 수업과 연구를 한곳에 모아 둔 공간입니다. 학생은 이곳에서 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있습니다.</p>
+        <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 이 홈페이지는 그 수업과 연구를 한곳에 모아 둔 공간입니다. 학생은 이곳에서 수행 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있습니다.</p>
           </div>
         </div>
       </section>
@@ -476,7 +476,7 @@ footer b{color:var(--ink)}
         </h2>
         <p class="sub">인증하고, 내면 끝.</p></div>
       <div class="page">
-      <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반·과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
+      <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반별·수행 과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
 
       <div class="steps">
         <div class="step wide" id="step-auth">
@@ -497,7 +497,7 @@ footer b{color:var(--ink)}
           <label class="consent" for="consent">
             <input type="checkbox" id="consent">
             <span><b>개인정보 수집·이용에 동의합니다.</b>
-            <small>학년·반·번호·이름과 제출물을 과제 확인과 교과세특 작성에만 쓰고, 선생님 구글 드라이브에 보관합니다.</small></span>
+            <small>학년·반·번호·이름과 제출물을 수행 과제 확인과 교과세특 작성에만 쓰고, 선생님 구글 드라이브에 보관합니다.</small></span>
           </label>
         </div>
 
@@ -552,17 +552,16 @@ footer b{color:var(--ink)}
         </div>
 
         <div class="step wide" id="step-task">
-          <h3><span class="n">2</span>수행과제 제출하기</h3>
+          <h3><span class="n">2</span>수행 과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
-          <label class="f" for="taskName">과제·수행 이름</label>
+          <label class="f" for="taskName">수행 과제 이름</label>
           <select id="taskName"></select>
           <div class="due" id="taskDue" role="status"></div>
-          <label class="f" for="taskText">글로 제출 (1,500바이트, 한글 약 500자까지)</label>
+          <label class="f" for="taskText">글로 제출 (띄어쓰기 포함 1,000자 이내)</label>
           <textarea id="taskText" aria-describedby="tkLeft" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
           <div class="gauge" id="tkGauge"><i></i></div>
           <div class="stats" id="tkStats">
-            <span><b class="by" id="tkBytes">0</b> / 1,500바이트</span>
-            <span>띄어쓰기 포함 <b id="tkChars">0</b>자</span>
+            <span>띄어쓰기 포함 <b class="by" id="tkChars">0</b> / 1,000자</span>
             <span class="left" id="tkLeft"></span>
           </div>
           <div class="sheet long" id="taskSheet" aria-hidden="true"></div>
@@ -580,7 +579,7 @@ footer b{color:var(--ink)}
         <h3>제출했습니다.</h3>
         <p style="margin:0 0 12px" id="receiptLine"></p>
         <code id="receiptPath"></code>
-        <p style="margin:12px 0 0;color:var(--muted);font-size:.92rem">접수 번호를 적어 두거나 화면을 찍어 두세요. 다시 내면 새 과제로 하나 더 접수됩니다.</p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:.92rem">접수 번호를 적어 두거나 화면을 찍어 두세요. 다시 내면 제출물이 하나 더 접수됩니다.</p>
       </div>
       </div>
     </section>
@@ -794,7 +793,7 @@ footer b{color:var(--ink)}
   var dueSeen=null;
   function showDue(){
     var k=TASKS[taskName.selectedIndex]||{},now=Date.now(),state,open=false,a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5,set=z>a;
-    if(!k.name)state=loadState==="bad"?"과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 과제가 없습니다.":"과제를 불러오고 있습니다.";
+    if(!k.name)state=loadState==="bad"?"수행 과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 수행 과제가 없습니다.":"수행 과제를 불러오고 있습니다.";
     else if(!set)state="제출 기간을 아직 정하지 않았습니다.";
     else if(now<a)state="아직 제출 기간이 아닙니다.";
     else if(now>=z)state="제출 기간이 끝났습니다.";
@@ -822,7 +821,15 @@ footer b{color:var(--ink)}
     return left;
   }
   var taskText=document.getElementById("taskText");
-  function taskGauge(){return gauge("tk",taskText.value,1500);}
+  /* 수행 과제 글은 글자 수로 센다: 띄어쓰기와 줄바꿈도 한 글자 */
+  function taskGauge(){
+    var n=Array.from(taskText.value).length,left=1000-n,over=left<0,g=document.getElementById("tkGauge"),say=document.getElementById("tkLeft");
+    document.getElementById("tkChars").textContent=n.toLocaleString("ko-KR");
+    say.textContent=over?(-left).toLocaleString("ko-KR")+"자 넘었습니다. 줄여 주세요.":left.toLocaleString("ko-KR")+"자 더 쓸 수 있습니다.";
+    document.getElementById("tkStats").classList.toggle("over",over);say.setAttribute("aria-live",over?"polite":"off");
+    g.classList.toggle("over",over);g.firstChild.style.width=Math.min(100,n/10)+"%";
+    return left;
+  }
   taskText.addEventListener("input",taskGauge);taskGauge();
 
   /* 내용을 바꾸면 지난 접수 내용과 오류를 지운다 */
@@ -844,14 +851,14 @@ footer b{color:var(--ink)}
     if(!codeOk())return fail("인증코드를 확인해 주세요. 코드는 선생님이 수업 시간에 알려 줍니다.");
     if(!consent)return fail("개인정보 수집·이용 동의에 체크해야 제출할 수 있습니다.");
     if(!text&&!file)return fail("글을 쓰거나 파일을 올려 주세요.");
-    if(taskGauge()<0)return fail("글이 1,500바이트를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
+    if(taskGauge()<0)return fail("글이 1,000자를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
     if(file&&file.size>20*1024*1024)return fail("파일은 20MB까지 낼 수 있습니다.");
     err.textContent="";
     sending=true;steps.inert=true;submitBtn.disabled=true;submitBtn.textContent="제출하는 중입니다. 한꺼번에 내면 1분쯤 걸릴 수 있으니 화면을 닫지 마세요.";
     var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,task:task,text:text};
     (file?readFile(file).then(function(data){body.file={name:file.name,data:data};}):Promise.resolve()).then(function(){return call(body);}).then(function(r){
       if(!r.ok)return fail(r.msg);
-      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+task+"」 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
+      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+task+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
       document.getElementById("receiptPath").textContent="접수 번호 "+r.receipt;
       taskText.value="";document.getElementById("taskFile").value="";drawTask();
       /* 같은 기기를 쓰는 다음 학생에게 앞 학생의 정보가 남지 않게 한다 */
