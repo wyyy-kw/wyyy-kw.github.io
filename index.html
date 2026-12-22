@@ -270,6 +270,21 @@ footer b{color:var(--ink)}
   #panel-submit .step.wide{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-main,.home-fab{transition:none}}
 @media print{.home-fab,.side-qr,.foot-qr{display:none}}
+.brief>p,.brief li,.brief .last{max-width:44em}
+.brief p{margin:6px 0 0}
+.brief h4{margin:32px 0 10px;font-size:1.15rem}
+.brief ul{margin:8px 0 0;padding-left:1.2em}
+.brief ul li{margin:5px 0}
+.brief .flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.brief .flow>li{position:relative;padding:0 0 18px 46px;counter-increment:f}
+.brief .flow>li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--c);border-radius:50%;color:var(--t);font-weight:700}
+.brief .flow b{font-size:1.08rem}
+.brief table{width:100%;border-collapse:collapse}
+.brief th,.brief td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.brief th{background:var(--w)}
+.brief td:first-child{font-weight:700}
+.brief .last{margin-top:32px;padding:18px;background:var(--w);border-radius:4px}
+@media (max-width:600px){.brief thead{display:none}.brief table,.brief tbody,.brief tr,.brief td{display:block}.brief tr{padding:12px 0;border-bottom:1px solid var(--line)}.brief td{padding:3px 0;border:0}.brief td::before{content:attr(data-l);display:block;font-size:.9rem;font-weight:400;color:var(--muted)}}
 </style>
 </head>
 <body data-view="about">
@@ -486,6 +501,56 @@ footer b{color:var(--ink)}
           </label>
         </div>
 
+        <!-- 글쓰기 안내: 학생 인증이 끝나고 '질문 만들기 수행'을 골랐을 때만 보인다 -->
+        <div class="step wide brief" id="brief" hidden>
+          <h3>읽고, 질문하고, 생각하며 글쓰기</h3>
+          <p>글을 읽고 떠오른 의문을 하나의 질문으로 만들어 보세요. 그 질문에 대한 자신의 생각을 풀어 쓰고, 구체적인 상황에 적용해 보는 활동입니다.</p>
+          <h4>글의 짜임</h4>
+          <ol class="flow">
+            <li><b>주목하기 — 무엇이 눈길을 끌었나요?</b>
+              <p>지문이나 작품에서 인상 깊거나, 궁금하거나, 동의하기 어려운 내용을 하나 골라 소개하세요. 구절을 인용할 때는 큰따옴표(“ ”)를 사용하세요.</p></li>
+            <li><b>질문하기 — 어떤 의문이 들었나요?</b>
+              <p>고른 내용을 바탕으로 깊이 생각해 볼 만한 질문을 하나 만드세요.</p>
+              <ul><li>왜 그렇게 행동했을까?</li><li>과연 항상 그럴까?</li><li>만약 상황이 달라진다면 어떨까?</li><li>다른 관점에서 바라보면 어떨까?</li><li>이것이 정말 바람직한 일일까?</li></ul></li>
+            <li><b>생각 펼치기 — 나는 어떻게 생각하나요?</b>
+              <p>자신이 만든 질문에 답하고, 그렇게 생각한 이유와 근거를 구체적으로 쓰세요. 읽은 내용이나 자신의 경험, 알고 있는 사실 등을 활용해도 좋습니다.</p></li>
+            <li><b>적용하기 — 실제 상황이라면 어떨까요?</b>
+              <p>자신의 생각을 일상생활, 학교생활, 사회 문제 등 구체적인 상황에 적용해 보세요. 그 상황에서 자신이라면 어떻게 판단하고 행동할지, 그 이유는 무엇인지 쓰세요.</p></li>
+            <li><b>돌아보기 — 무엇을 새롭게 생각하게 되었나요?</b>
+              <p>처음과 달라진 생각, 새롭게 깨달은 점, 더 생각해 보고 싶은 문제 등을 정리하세요.</p></li>
+          </ol>
+          <h4>질문과 적용의 예시</h4>
+          <table>
+            <thead><tr><th scope="col">읽은 내용</th><th scope="col">내가 만든 질문</th><th scope="col">적용할 상황</th></tr></thead>
+            <tbody>
+              <tr><td data-l="읽은 내용">소설 속 인물의 거짓말</td><td data-l="내가 만든 질문">상대방을 위한 거짓말은 괜찮을까?</td><td data-l="적용할 상황">친구의 잘못을 선생님께 말해야 하는 상황</td></tr>
+              <tr><td data-l="읽은 내용">공정한 사회에 관한 글</td><td data-l="내가 만든 질문">모두를 똑같이 대하는 것이 공정할까?</td><td data-l="적용할 상황">참여도가 다른 모둠원들에게 같은 점수를 주는 상황</td></tr>
+              <tr><td data-l="읽은 내용">인공지능에 관한 글</td><td data-l="내가 만든 질문">AI의 도움을 어디까지 받아도 될까?</td><td data-l="적용할 상황">수행평가에서 AI를 활용하는 상황</td></tr>
+            </tbody>
+          </table>
+          <h4>유의 사항</h4>
+          <ul>
+            <li>지문에서 답을 그대로 찾을 수 있는 질문보다 자신의 생각이 필요한 질문을 만드세요.</li>
+            <li>여러 질문을 나열하지 말고 하나의 질문을 깊이 파고드세요.</li>
+            <li>생각에는 이유를, 이유에는 구체적인 근거나 사례를 덧붙이세요.</li>
+            <li>지문을 요약하는 데 그치지 마세요. ③ 생각 펼치기와 ④ 적용하기가 글의 절반 이상이 되도록 쓰세요.</li>
+            <li>내용이 달라지면 문단을 나누고, 글의 흐름이 자연스럽게 이어지도록 쓰세요.</li>
+            <li>인터넷 해설이나 다른 사람의 글을 옮겨 쓰지 마세요. 서툴러도 내 문장이 더 좋은 글입니다.</li>
+          </ul>
+          <h4>평가 관점</h4>
+          <table>
+            <thead><tr><th scope="col">평가 항목</th><th scope="col">스스로 점검하기</th></tr></thead>
+            <tbody>
+              <tr><td data-l="평가 항목">질문의 적절성</td><td data-l="스스로 점검하기">읽은 내용을 정확히 이해하고 생각할 만한 질문을 만들었는가?</td></tr>
+              <tr><td data-l="평가 항목">생각의 깊이</td><td data-l="스스로 점검하기">자신의 생각을 타당한 이유와 근거를 들어 충분히 설명했는가?</td></tr>
+              <tr><td data-l="평가 항목">구체성과 적용력</td><td data-l="스스로 점검하기">자신의 생각을 구체적인 상황에 적용하고 판단의 이유를 밝혔는가?</td></tr>
+              <tr><td data-l="평가 항목">짜임과 표현</td><td data-l="스스로 점검하기">글의 흐름이 자연스럽고 자신의 생각을 분명하게 표현했는가?</td></tr>
+            </tbody>
+          </table>
+          <div class="last"><b>좋은 질문에서 좋은 글이 시작됩니다.</b>
+            <p>정답을 찾는 데만 집중하지 마세요. 내가 왜 그렇게 생각하는지, 다른 상황에서도 내 생각이 통하는지 스스로 묻고 답해 보세요.</p></div>
+        </div>
+
         <div class="step wide" id="step-task">
           <h3><span class="n">2</span>수행과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
@@ -693,9 +758,12 @@ footer b{color:var(--ink)}
     if(!document.getElementById("stuName").value.trim())return "이름을 써 주세요.";
     return "";
   }
+  /* 글쓰기 안내: 인증이 끝나고 이 과제를 골랐을 때만 보여 준다 */
+  var BRIEF="질문 만들기 수행";
+  function showBrief(){document.getElementById("brief").hidden=!(codeOk()&&!whoErr()&&document.getElementById("taskName").value===BRIEF);}
   function showAuth(){
     var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:CODE_SAY[codeState]||"";
-    codeMsg.classList.toggle("ok",ok);
+    codeMsg.classList.toggle("ok",ok);showBrief();
     if(codeMsg.textContent!==msg)codeMsg.textContent=msg;
   }
   stuCode.addEventListener("input",function(){
@@ -731,7 +799,7 @@ footer b{color:var(--ink)}
     else if(now<a)state="아직 제출 기간이 아닙니다.";
     else if(now>=z)state="제출 기간이 끝났습니다.";
     else{state="지금 제출할 수 있습니다.";open=true;}
-    submitBtn.disabled=!open||sending;
+    submitBtn.disabled=!open||sending;showBrief();
     if(dueSeen===taskName.value+state)return open;
     dueSeen=taskName.value+state;
     var html=document.createElement("b");html.textContent=state;
