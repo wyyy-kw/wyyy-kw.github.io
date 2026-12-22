@@ -60,6 +60,8 @@ figure{margin:0}
 .hero-inner{position:relative;z-index:1;padding:clamp(44px,9vh,104px) 20px 0;text-shadow:0 2px 22px rgba(4,24,40,.45)}
 .hero .kicker{font-weight:600;font-size:clamp(.95rem,2.2cqw,1.1rem);margin:0 0 14px}
 .hero h1{font-family:var(--title);font-weight:700;font-size:clamp(2rem,8cqw,5.4rem);line-height:1.2;letter-spacing:-.05em;margin:0 0 16px}
+.hero h1 em{font-style:normal}.hero .c1,.hero .kicker b{color:#ffd84a}.hero .c2{color:#9df2c4}.hero .c3{color:#ffb8c8}
+.hero .kicker b{font-size:1.22em;font-weight:800;margin-left:.15em}
 .hero .intro{margin:0;font-size:clamp(1.08rem,2.6cqw,1.45rem);font-weight:500}
 .logo3d{appearance:none;background:none;border:0;padding:0;cursor:pointer;position:relative;z-index:1;flex:1 1 0;min-height:250px;width:min(92%,560px);max-height:540px;
   margin:clamp(12px,3vh,36px) auto clamp(20px,5vh,56px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 18px 26px rgba(0,0,0,.34))}
@@ -270,21 +272,38 @@ footer b{color:var(--ink)}
   #panel-submit .step.wide{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-main,.home-fab{transition:none}}
 @media print{.home-fab,.side-qr,.foot-qr{display:none}}
-.brief>p,.brief li,.brief .last{max-width:44em}
-.brief p{margin:6px 0 0}
-.brief h4{margin:32px 0 10px;font-size:1.15rem}
-.brief ul{margin:8px 0 0;padding-left:1.2em}
-.brief ul li{margin:5px 0}
-.brief .flow{list-style:none;margin:0;padding:0;counter-reset:f}
-.brief .flow>li{position:relative;padding:0 0 18px 46px;counter-increment:f}
-.brief .flow>li::before{content:counter(f);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--c);border-radius:50%;color:var(--t);font-weight:700}
-.brief .flow b{font-size:1.08rem}
-.brief table{width:100%;border-collapse:collapse}
-.brief th,.brief td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.brief th{background:var(--w)}
-.brief td:first-child{font-weight:700}
-.brief .last{margin-top:32px;padding:18px;background:var(--w);border-radius:4px}
-@media (max-width:600px){.brief thead{display:none}.brief table,.brief tbody,.brief tr,.brief td{display:block}.brief tr{padding:12px 0;border-bottom:1px solid var(--line)}.brief td{padding:3px 0;border:0}.brief td::before{content:attr(data-l);display:block;font-size:.9rem;font-weight:400;color:var(--muted)}}
+.brief{padding-bottom:52px}
+.brief h3{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.3;letter-spacing:-.05em;margin:6px 0 14px}
+.brief p{margin:0}
+.brief .say{max-width:38em;font-size:1.12rem;line-height:1.75}
+.brief h4{font-family:var(--title);font-weight:700;font-size:1.45rem;line-height:1.35;letter-spacing:-.04em;margin:52px 0 16px}
+.brief ul{list-style:none;margin:0;padding:0}
+/* 글의 짜임: 번호는 원고지 한 칸에 쓴다. 글의 절반 이상을 쓸 ③④는 칸을 채운다 */
+.brief .flow{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.brief .flow>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px;padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.brief .no{grid-row:1/3;width:52px;height:52px;display:grid;place-items:center;border:1.5px solid #8aa4e6;font-family:var(--title);font-weight:700;font-size:1.75rem;line-height:1;color:var(--t)}
+.brief .main .no{background:var(--c);border-color:var(--c);color:var(--on)}
+.brief .key b{display:block;font-family:var(--title);font-size:1.35rem;line-height:1.35;letter-spacing:-.04em}
+.brief .key span{color:var(--t);font-weight:600}
+.brief .how{grid-column:2;max-width:38em}
+.brief .ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.brief .ask li{padding:6px 14px;background:var(--w);border-radius:4px}
+.brief .eg{display:grid;gap:14px}
+.brief .eg li{padding:20px 22px 22px;background:var(--w);border-radius:4px}
+.brief .eg small{display:block;font-size:.92rem;color:var(--muted)}
+.brief .eg strong{display:block;margin:2px 0 14px;padding-top:12px;font-family:var(--title);font-size:1.3rem;line-height:1.45;letter-spacing:-.04em;color:var(--t)}
+.brief .eg strong small{font-family:var(--sans);font-weight:400;letter-spacing:-.012em}
+.brief .care li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--line)}
+.brief .care li::before{content:"";position:absolute;left:2px;top:1.35em;width:8px;height:8px;background:var(--c)}
+.brief .check li{position:relative;padding:11px 0 13px 40px;border-bottom:1px solid var(--line)}
+.brief .check li::before{content:"";position:absolute;left:0;top:15px;width:22px;height:22px;border:1.5px solid #8aa4e6}
+.brief .check b{display:block}
+.brief .last{margin-top:52px;padding:30px 28px 32px;background:var(--c);color:var(--on);border-radius:4px}
+.brief .last b{display:block;margin-bottom:10px;font-family:var(--title);font-size:clamp(1.45rem,3vw,2rem);line-height:1.4;letter-spacing:-.045em}
+.brief .last p{max-width:40em;font-size:1.06rem;line-height:1.75}
+@media (max-width:600px){.brief .flow>li{grid-template-columns:42px minmax(0,1fr);column-gap:14px}.brief .no{width:42px;height:42px;font-size:1.45rem}}
+@media (min-width:1100px){.brief .flow>li{grid-template-columns:52px 17em minmax(0,1fr);column-gap:24px}.brief .no{grid-row:1}.brief .how{grid-column:3}
+  .brief .eg{grid-template-columns:repeat(3,1fr)}.brief .two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
 </style>
 </head>
 <body data-view="about">
@@ -367,8 +386,8 @@ footer b{color:var(--ink)}
       <div class="hero">
         <div class="hero-bg"><img src="assets/school-hero.jpg?v=5" width="2400" height="1382" alt="서서울생활과학고등학교 전경"></div>
         <div class="hero-inner">
-          <p class="kicker">서서울생활과학고등학교 국어교사 김경우</p>
-          <h1>읽고, 질문하고,<br>근거로 쓰는 국어수업</h1>
+          <p class="kicker">서서울생활과학고등학교 국어교사 <b>김경우</b></p>
+          <h1><em class="c1">읽고</em>, <em class="c2">질문</em>하고,<br><em class="c3">근거</em>로 쓰는 국어수업</h1>
           <p class="intro">학생의 질문이 글이 되는 수업입니다.</p>
         </div>
         <button type="button" class="logo3d" id="logo3d" aria-label="서서울생활과학고등학교 로고 돌리기" title="누르면 돌거나 멈춥니다"><canvas></canvas><img src="assets/school-logo-large.png" alt=""></button>
@@ -479,6 +498,56 @@ footer b{color:var(--ink)}
       <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반별·수행 과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
 
       <div class="steps">
+        <!-- 글쓰기 안내: 인증하지 않아도 처음부터 모두 보인다 -->
+        <div class="step wide brief" id="brief">
+          <h3>읽고, 질문하고, 생각하며 글쓰기</h3>
+          <p class="say">글을 읽고 떠오른 의문을 하나의 질문으로 만들어 보세요. 그 질문에 대한 자신의 생각을 풀어 쓰고, 구체적인 상황에 적용해 보는 활동입니다.</p>
+          <h4>글의 짜임</h4>
+          <ol class="flow">
+            <li><span class="no" aria-hidden="true">1</span><div class="key"><b>주목하기</b><span>무엇이 눈길을 끌었나요?</span></div>
+              <div class="how"><p>지문이나 작품에서 인상 깊거나, 궁금하거나, 동의하기 어려운 내용을 하나 골라 소개하세요. 구절을 인용할 때는 큰따옴표(“ ”)를 사용하세요.</p></div></li>
+            <li><span class="no" aria-hidden="true">2</span><div class="key"><b>질문하기</b><span>어떤 의문이 들었나요?</span></div>
+              <div class="how"><p>고른 내용을 바탕으로 깊이 생각해 볼 만한 질문을 하나 만드세요.</p>
+              <ul class="ask"><li>왜 그렇게 행동했을까?</li><li>과연 항상 그럴까?</li><li>만약 상황이 달라진다면 어떨까?</li><li>다른 관점에서 바라보면 어떨까?</li><li>이것이 정말 바람직한 일일까?</li></ul></div></li>
+            <li class="main"><span class="no" aria-hidden="true">3</span><div class="key"><b>생각 펼치기</b><span>나는 어떻게 생각하나요?</span></div>
+              <div class="how"><p>자신이 만든 질문에 답하고, 그렇게 생각한 이유와 근거를 구체적으로 쓰세요. 읽은 내용이나 자신의 경험, 알고 있는 사실 등을 활용해도 좋습니다.</p></div></li>
+            <li class="main"><span class="no" aria-hidden="true">4</span><div class="key"><b>적용하기</b><span>실제 상황이라면 어떨까요?</span></div>
+              <div class="how"><p>자신의 생각을 일상생활, 학교생활, 사회 문제 등 구체적인 상황에 적용해 보세요. 그 상황에서 자신이라면 어떻게 판단하고 행동할지, 그 이유는 무엇인지 쓰세요.</p></div></li>
+            <li><span class="no" aria-hidden="true">5</span><div class="key"><b>돌아보기</b><span>무엇을 새롭게 생각하게 되었나요?</span></div>
+              <div class="how"><p>처음과 달라진 생각, 새롭게 깨달은 점, 더 생각해 보고 싶은 문제 등을 정리하세요.</p></div></li>
+          </ol>
+          <h4>질문과 적용의 예시</h4>
+          <ul class="eg">
+            <li><small>읽은 내용</small>소설 속 인물의 거짓말<strong><small>내가 만든 질문</small>상대방을 위한 거짓말은 괜찮을까?</strong><small>적용할 상황</small>친구의 잘못을 선생님께 말해야 하는 상황</li>
+            <li><small>읽은 내용</small>공정한 사회에 관한 글<strong><small>내가 만든 질문</small>모두를 똑같이 대하는 것이 공정할까?</strong><small>적용할 상황</small>참여도가 다른 모둠원들에게 같은 점수를 주는 상황</li>
+            <li><small>읽은 내용</small>인공지능에 관한 글<strong><small>내가 만든 질문</small>AI의 도움을 어디까지 받아도 될까?</strong><small>적용할 상황</small>수행평가에서 AI를 활용하는 상황</li>
+          </ul>
+          <div class="two">
+            <div>
+              <h4>유의 사항</h4>
+              <ul class="care">
+                <li>지문에서 답을 그대로 찾을 수 있는 질문보다 자신의 생각이 필요한 질문을 만드세요.</li>
+                <li>여러 질문을 나열하지 말고 하나의 질문을 깊이 파고드세요.</li>
+                <li>생각에는 이유를, 이유에는 구체적인 근거나 사례를 덧붙이세요.</li>
+                <li>지문을 요약하는 데 그치지 마세요. ③ 생각 펼치기와 ④ 적용하기가 글의 절반 이상이 되도록 쓰세요.</li>
+                <li>내용이 달라지면 문단을 나누고, 글의 흐름이 자연스럽게 이어지도록 쓰세요.</li>
+                <li>인터넷 해설이나 다른 사람의 글을 옮겨 쓰지 마세요. 서툴러도 내 문장이 더 좋은 글입니다.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>평가 관점: 스스로 점검하기</h4>
+              <ul class="check">
+                <li><b>질문의 적절성</b>읽은 내용을 정확히 이해하고 생각할 만한 질문을 만들었는가?</li>
+                <li><b>생각의 깊이</b>자신의 생각을 타당한 이유와 근거를 들어 충분히 설명했는가?</li>
+                <li><b>구체성과 적용력</b>자신의 생각을 구체적인 상황에 적용하고 판단의 이유를 밝혔는가?</li>
+                <li><b>짜임과 표현</b>글의 흐름이 자연스럽고 자신의 생각을 분명하게 표현했는가?</li>
+              </ul>
+            </div>
+          </div>
+          <div class="last"><b>좋은 질문에서 좋은 글이 시작됩니다.</b>
+            <p>정답을 찾는 데만 집중하지 마세요. 내가 왜 그렇게 생각하는지, 다른 상황에서도 내 생각이 통하는지 스스로 묻고 답해 보세요.</p></div>
+        </div>
+
         <div class="step wide" id="step-auth">
           <h3><span class="n">1</span>학생 인증</h3>
           <p class="hint">학년·반·번호·이름을 넣고 인증코드 숫자 여섯 자리를 쓰면 바로 인증됩니다.</p>
@@ -501,62 +570,12 @@ footer b{color:var(--ink)}
           </label>
         </div>
 
-        <!-- 글쓰기 안내: 학생 인증이 끝나고 '질문 만들기 수행'을 골랐을 때만 보인다 -->
-        <div class="step wide brief" id="brief" hidden>
-          <h3>읽고, 질문하고, 생각하며 글쓰기</h3>
-          <p>글을 읽고 떠오른 의문을 하나의 질문으로 만들어 보세요. 그 질문에 대한 자신의 생각을 풀어 쓰고, 구체적인 상황에 적용해 보는 활동입니다.</p>
-          <h4>글의 짜임</h4>
-          <ol class="flow">
-            <li><b>주목하기 — 무엇이 눈길을 끌었나요?</b>
-              <p>지문이나 작품에서 인상 깊거나, 궁금하거나, 동의하기 어려운 내용을 하나 골라 소개하세요. 구절을 인용할 때는 큰따옴표(“ ”)를 사용하세요.</p></li>
-            <li><b>질문하기 — 어떤 의문이 들었나요?</b>
-              <p>고른 내용을 바탕으로 깊이 생각해 볼 만한 질문을 하나 만드세요.</p>
-              <ul><li>왜 그렇게 행동했을까?</li><li>과연 항상 그럴까?</li><li>만약 상황이 달라진다면 어떨까?</li><li>다른 관점에서 바라보면 어떨까?</li><li>이것이 정말 바람직한 일일까?</li></ul></li>
-            <li><b>생각 펼치기 — 나는 어떻게 생각하나요?</b>
-              <p>자신이 만든 질문에 답하고, 그렇게 생각한 이유와 근거를 구체적으로 쓰세요. 읽은 내용이나 자신의 경험, 알고 있는 사실 등을 활용해도 좋습니다.</p></li>
-            <li><b>적용하기 — 실제 상황이라면 어떨까요?</b>
-              <p>자신의 생각을 일상생활, 학교생활, 사회 문제 등 구체적인 상황에 적용해 보세요. 그 상황에서 자신이라면 어떻게 판단하고 행동할지, 그 이유는 무엇인지 쓰세요.</p></li>
-            <li><b>돌아보기 — 무엇을 새롭게 생각하게 되었나요?</b>
-              <p>처음과 달라진 생각, 새롭게 깨달은 점, 더 생각해 보고 싶은 문제 등을 정리하세요.</p></li>
-          </ol>
-          <h4>질문과 적용의 예시</h4>
-          <table>
-            <thead><tr><th scope="col">읽은 내용</th><th scope="col">내가 만든 질문</th><th scope="col">적용할 상황</th></tr></thead>
-            <tbody>
-              <tr><td data-l="읽은 내용">소설 속 인물의 거짓말</td><td data-l="내가 만든 질문">상대방을 위한 거짓말은 괜찮을까?</td><td data-l="적용할 상황">친구의 잘못을 선생님께 말해야 하는 상황</td></tr>
-              <tr><td data-l="읽은 내용">공정한 사회에 관한 글</td><td data-l="내가 만든 질문">모두를 똑같이 대하는 것이 공정할까?</td><td data-l="적용할 상황">참여도가 다른 모둠원들에게 같은 점수를 주는 상황</td></tr>
-              <tr><td data-l="읽은 내용">인공지능에 관한 글</td><td data-l="내가 만든 질문">AI의 도움을 어디까지 받아도 될까?</td><td data-l="적용할 상황">수행평가에서 AI를 활용하는 상황</td></tr>
-            </tbody>
-          </table>
-          <h4>유의 사항</h4>
-          <ul>
-            <li>지문에서 답을 그대로 찾을 수 있는 질문보다 자신의 생각이 필요한 질문을 만드세요.</li>
-            <li>여러 질문을 나열하지 말고 하나의 질문을 깊이 파고드세요.</li>
-            <li>생각에는 이유를, 이유에는 구체적인 근거나 사례를 덧붙이세요.</li>
-            <li>지문을 요약하는 데 그치지 마세요. ③ 생각 펼치기와 ④ 적용하기가 글의 절반 이상이 되도록 쓰세요.</li>
-            <li>내용이 달라지면 문단을 나누고, 글의 흐름이 자연스럽게 이어지도록 쓰세요.</li>
-            <li>인터넷 해설이나 다른 사람의 글을 옮겨 쓰지 마세요. 서툴러도 내 문장이 더 좋은 글입니다.</li>
-          </ul>
-          <h4>평가 관점</h4>
-          <table>
-            <thead><tr><th scope="col">평가 항목</th><th scope="col">스스로 점검하기</th></tr></thead>
-            <tbody>
-              <tr><td data-l="평가 항목">질문의 적절성</td><td data-l="스스로 점검하기">읽은 내용을 정확히 이해하고 생각할 만한 질문을 만들었는가?</td></tr>
-              <tr><td data-l="평가 항목">생각의 깊이</td><td data-l="스스로 점검하기">자신의 생각을 타당한 이유와 근거를 들어 충분히 설명했는가?</td></tr>
-              <tr><td data-l="평가 항목">구체성과 적용력</td><td data-l="스스로 점검하기">자신의 생각을 구체적인 상황에 적용하고 판단의 이유를 밝혔는가?</td></tr>
-              <tr><td data-l="평가 항목">짜임과 표현</td><td data-l="스스로 점검하기">글의 흐름이 자연스럽고 자신의 생각을 분명하게 표현했는가?</td></tr>
-            </tbody>
-          </table>
-          <div class="last"><b>좋은 질문에서 좋은 글이 시작됩니다.</b>
-            <p>정답을 찾는 데만 집중하지 마세요. 내가 왜 그렇게 생각하는지, 다른 상황에서도 내 생각이 통하는지 스스로 묻고 답해 보세요.</p></div>
-        </div>
-
         <div class="step wide" id="step-task">
           <h3><span class="n">2</span>수행 과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
-          <label class="f" for="taskName">수행 과제 이름</label>
-          <select id="taskName"></select>
           <div class="due" id="taskDue" role="status"></div>
+          <label class="f" for="taskTitle">제목</label>
+          <input type="text" id="taskTitle" maxlength="50" autocomplete="off" placeholder="제목을 직접 써 보세요(50자까지)">
           <label class="f" for="taskText">글로 제출 (띄어쓰기 포함 1,000자 이내)</label>
           <textarea id="taskText" aria-describedby="tkLeft" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
           <div class="gauge" id="tkGauge"><i></i></div>
@@ -757,12 +776,9 @@ footer b{color:var(--ink)}
     if(!document.getElementById("stuName").value.trim())return "이름을 써 주세요.";
     return "";
   }
-  /* 글쓰기 안내: 인증이 끝나고 이 과제를 골랐을 때만 보여 준다 */
-  var BRIEF="질문 만들기 수행";
-  function showBrief(){document.getElementById("brief").hidden=!(codeOk()&&!whoErr()&&document.getElementById("taskName").value===BRIEF);}
   function showAuth(){
     var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:CODE_SAY[codeState]||"";
-    codeMsg.classList.toggle("ok",ok);showBrief();
+    codeMsg.classList.toggle("ok",ok);
     if(codeMsg.textContent!==msg)codeMsg.textContent=msg;
   }
   stuCode.addEventListener("input",function(){
@@ -777,13 +793,18 @@ footer b{color:var(--ink)}
 
   /* 과제와 제출 기간: '과제 제출 대장'의 '설정' 시트에서 가져온다. 시작일 0시부터 마감일 밤 11시 59분까지(한국 시각) */
   var TASKS=[],loadState="",sending=false;
-  var taskName=document.getElementById("taskName"),taskDue=document.getElementById("taskDue"),submitBtn=document.getElementById("submitBtn");
+  /* 지금 받는 수행 과제. 없으면 기간을 정해 둔 것, 그것도 없으면 맨 위의 것 */
+  function span(k){var a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5;return {a:a,z:z,set:z>a};}
+  function nowTask(){
+    var now=Date.now(),list=TASKS||[];
+    return list.filter(function(k){var s=span(k);return s.set&&now>=s.a&&now<s.z;})[0]||list.filter(function(k){return span(k).set&&now<span(k).a;})[0]||list.filter(function(k){return span(k).set;}).pop()||list[0]||{};
+  }
+  var taskTitle=document.getElementById("taskTitle"),taskDue=document.getElementById("taskDue"),submitBtn=document.getElementById("submitBtn");
   function loadTasks(){
     if(view!=="submit"||loadState==="wait"||loadState==="ok")return;
     loadState="wait";showDue();
     call().then(function(r){
-      TASKS=r.tasks;loadState="ok";taskName.textContent="";
-      TASKS.forEach(function(k){var o=document.createElement("option");o.textContent=k.name;taskName.appendChild(o);});
+      TASKS=r.tasks;loadState="ok";
       showDue();
     }).catch(function(){loadState="bad";showDue();});
   }
@@ -792,22 +813,22 @@ footer b{color:var(--ink)}
   function day(s){var p=s.split("-");return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일";}
   var dueSeen=null;
   function showDue(){
-    var k=TASKS[taskName.selectedIndex]||{},now=Date.now(),state,open=false,a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5,set=z>a;
+    var k=nowTask(),now=Date.now(),state,open=false,s=span(k),a=s.a,z=s.z,set=s.set;
     if(!k.name)state=loadState==="bad"?"수행 과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 수행 과제가 없습니다.":"수행 과제를 불러오고 있습니다.";
     else if(!set)state="제출 기간을 아직 정하지 않았습니다.";
     else if(now<a)state="아직 제출 기간이 아닙니다.";
     else if(now>=z)state="제출 기간이 끝났습니다.";
     else{state="지금 제출할 수 있습니다.";open=true;}
-    submitBtn.disabled=!open||sending;showBrief();
-    if(dueSeen===taskName.value+state)return open;
-    dueSeen=taskName.value+state;
+    submitBtn.disabled=!open||sending;
+    if(dueSeen===k.name+state)return open;
+    dueSeen=k.name+state;
     var html=document.createElement("b");html.textContent=state;
     taskDue.textContent="";taskDue.appendChild(html);
     if(set)taskDue.appendChild(document.createTextNode("제출 기간: "+day(k.from)+"부터 "+day(k.to)+" 밤 11시 59분까지. "));
     taskDue.appendChild(document.createTextNode("기간 안에 제출하지 못하면 최하점의 차하점을 받습니다."));
     return open;
   }
-  taskName.addEventListener("change",showDue);showDue();loadTasks();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
+  showDue();loadTasks();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
   /* 바이트 세기: 한글 3, 영문·숫자·띄어쓰기·줄바꿈 1. 넘쳐도 글을 자르지 않고 알려 준다 */
   function bytes(t){return new TextEncoder().encode(t).length;}
   function gauge(id,t,max){
@@ -842,7 +863,7 @@ footer b{color:var(--ink)}
     var grade=document.getElementById("stuGrade").value, ban=document.getElementById("stuClass").value.trim(), no=document.getElementById("stuNo").value.trim(),
         name=document.getElementById("stuName").value.trim(),
         consent=document.getElementById("consent").checked,
-        task=taskName.value,
+        title=taskTitle.value.trim(),
         text=document.getElementById("taskText").value.trim(),
         file=document.getElementById("taskFile").files[0];
     function fail(msg){err.textContent=msg;document.getElementById("receipt").classList.remove("show");}
@@ -850,17 +871,18 @@ footer b{color:var(--ink)}
     if(whoErr())return fail(whoErr());
     if(!codeOk())return fail("인증코드를 확인해 주세요. 코드는 선생님이 수업 시간에 알려 줍니다.");
     if(!consent)return fail("개인정보 수집·이용 동의에 체크해야 제출할 수 있습니다.");
+    if(!title)return fail("제목을 써 주세요.");
     if(!text&&!file)return fail("글을 쓰거나 파일을 올려 주세요.");
     if(taskGauge()<0)return fail("글이 1,000자를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
     if(file&&file.size>20*1024*1024)return fail("파일은 20MB까지 낼 수 있습니다.");
     err.textContent="";
     sending=true;steps.inert=true;submitBtn.disabled=true;submitBtn.textContent="제출하는 중입니다. 한꺼번에 내면 1분쯤 걸릴 수 있으니 화면을 닫지 마세요.";
-    var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,task:task,text:text};
+    var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,title:title,text:text};
     (file?readFile(file).then(function(data){body.file={name:file.name,data:data};}):Promise.resolve()).then(function(){return call(body);}).then(function(r){
       if(!r.ok)return fail(r.msg);
-      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+task+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
+      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+title+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
       document.getElementById("receiptPath").textContent="접수 번호 "+r.receipt;
-      taskText.value="";document.getElementById("taskFile").value="";drawTask();
+      taskTitle.value="";taskText.value="";document.getElementById("taskFile").value="";drawTask();
       /* 같은 기기를 쓰는 다음 학생에게 앞 학생의 정보가 남지 않게 한다 */
       ["stuNo","stuName","stuCode"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("consent").checked=false;codeState="";showAuth();
       var receipt=document.getElementById("receipt");
