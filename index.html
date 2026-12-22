@@ -574,6 +574,10 @@ footer b{color:var(--ink)}
         <div class="step wide" id="step-task">
           <h3><span class="n">2</span>수행 과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
+          <div id="startBox" hidden>
+            <label class="f" for="startDay">시작일 (수행 과제를 하는 날)</label>
+            <select id="startDay"></select>
+          </div>
           <div class="due" id="taskDue" role="status"></div>
           <label class="f" for="taskTitle">제목</label>
           <input type="text" id="taskTitle" maxlength="50" autocomplete="off" placeholder="제목을 직접 써 보세요(50자까지)">
@@ -812,21 +816,40 @@ footer b{color:var(--ink)}
   document.querySelectorAll('[data-tab="submit"]').forEach(function(b){b.addEventListener("click",loadTasks);});
   window.addEventListener("popstate",loadTasks);
   function day(s){var p=s.split("-");return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일";}
-  var dueSeen=null;
+  /* 시작일은 학생이 고른다. 고른 날 하루(0시부터 밤 11시 59분까지)만 낼 수 있다. 고를 수 있는 날은 선생님이 정한 기간 가운데 오늘부터다 */
+  var dueSeen=null,startBox=document.getElementById("startBox"),startDay=document.getElementById("startDay"),startSeen=null,note=null; /* note: 시작일 칸이 비었을 때 보여 줄 말(마감됨, 제출함) */
+  function iso(ms){return new Date(ms+324e5).toISOString().slice(0,10);} /* 한국 날짜 */
+  function week(s){return "일월화수목금토".charAt(new Date(s+"T00:00:00Z").getUTCDay());}
+  function startDays(s){var list=[],t=Math.max(s.a,Date.parse(iso(Date.now())+"T00:00:00+09:00"));for(;s.set&&t<s.z&&list.length<366;t+=864e5)list.push(iso(t));return list;}
+  function drawStart(list){
+    startBox.hidden=!list.length;
+    if(startSeen===list.join())return;
+    startSeen=list.join();
+    var had=startDay.value;startDay.textContent="";
+    [""].concat(list).forEach(function(d){var o=document.createElement("option");o.value=d;o.textContent=d?day(d)+"("+week(d)+")":"골라 주세요";startDay.appendChild(o);});
+    startDay.value=list.indexOf(had)<0?"":had;
+    if(had&&!startDay.value)note={b:"고른 시작일의 제출 기간이 끝났습니다.",t:"마감: "+day(had)+"("+week(had)+") 밤 11시 59분."};
+  }
+  startDay.addEventListener("change",function(){note=null;showDue();});
   function showDue(){
-    var k=nowTask(),now=Date.now(),state,open=false,s=span(k),a=s.a,z=s.z,set=s.set;
+    var k=nowTask(),s=span(k),list=startDays(s),state,more="",open=false;
+    drawStart(list);
+    var pick=startDay.value;
     if(!k.name)state=loadState==="bad"?"수행 과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 수행 과제가 없습니다.":"수행 과제를 불러오고 있습니다.";
-    else if(!set)state="아직 나온 수행 과제가 없습니다.";
-    else if(now<a)state="아직 제출 기간이 아닙니다.";
-    else if(now>=z)state="제출 기간이 끝났습니다.";
-    else{state="지금 제출할 수 있습니다.";open=true;}
+    else if(!s.set){state="아직 나온 수행 과제가 없습니다.";more="선생님이 수행 과제를 내면 여기에서 시작일을 고릅니다.";}
+    else if(!list.length)state="제출 기간이 끝났습니다.";
+    else if(!pick){state=note?note.b:"시작일을 골라 주세요.";more=note?note.t:"고른 날 밤 11시 59분에 저절로 마감됩니다.";}
+    else{
+      open=pick===iso(Date.now());
+      state=open?"지금 제출할 수 있습니다.":"아직 제출할 수 없습니다.";
+      more="제출 기간: "+day(pick)+"("+week(pick)+") 0시부터 밤 11시 59분까지.";
+    }
     submitBtn.disabled=!open||sending;
-    if(dueSeen===k.name+state)return open;
-    dueSeen=k.name+state;
+    if(dueSeen===state+more)return open;
+    dueSeen=state+more;
     var html=document.createElement("b");html.textContent=state;
     taskDue.textContent="";taskDue.appendChild(html);
-    if(set)taskDue.appendChild(document.createTextNode("제출 기간: "+day(k.from)+"부터 "+day(k.to)+" 밤 11시 59분까지. "));
-    else if(k.name)taskDue.appendChild(document.createTextNode("선생님이 수행 과제를 내면 제출 기간을 여기에 알려 드립니다."));
+    if(more)taskDue.appendChild(document.createTextNode(more));
     return open;
   }
   showDue();loadTasks();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
@@ -855,7 +878,7 @@ footer b{color:var(--ink)}
   taskText.addEventListener("input",taskGauge);taskGauge();
 
   /* 내용을 바꾸면 지난 접수 내용과 오류를 지운다 */
-  function oldReceipt(){document.getElementById("receipt").classList.remove("show");document.getElementById("submitErr").textContent="";}
+  function oldReceipt(){document.getElementById("receipt").classList.remove("show");document.getElementById("submitErr").textContent="";if(note&&note.sent){note=null;showDue();}}
   ["input","change"].forEach(function(e){document.querySelector("#panel-submit .steps").addEventListener(e,oldReceipt);});
 
   /* 학생 제출 */
@@ -878,14 +901,14 @@ footer b{color:var(--ink)}
     if(file&&file.size>20*1024*1024)return fail("파일은 20MB까지 낼 수 있습니다.");
     err.textContent="";
     sending=true;steps.inert=true;submitBtn.disabled=true;submitBtn.textContent="제출하는 중입니다. 한꺼번에 내면 1분쯤 걸릴 수 있으니 화면을 닫지 마세요.";
-    var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,title:title,text:text};
+    var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,start:startDay.value,title:title,text:text};
     (file?readFile(file).then(function(data){body.file={name:file.name,data:data};}):Promise.resolve()).then(function(){return call(body);}).then(function(r){
       if(!r.ok)return fail(r.msg);
       document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+title+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
       document.getElementById("receiptPath").textContent="접수 번호 "+r.receipt;
       taskTitle.value="";taskText.value="";document.getElementById("taskFile").value="";drawTask();
       /* 같은 기기를 쓰는 다음 학생에게 앞 학생의 정보가 남지 않게 한다 */
-      ["stuNo","stuName","stuCode"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("consent").checked=false;codeState="";showAuth();
+      ["stuNo","stuName","stuCode"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("consent").checked=false;startDay.value="";note={b:"제출했습니다.",t:"다른 제출물을 내려면 시작일을 다시 골라 주세요.",sent:true};codeState="";showAuth();
       var receipt=document.getElementById("receipt");
       receipt.classList.add("show");receipt.scrollIntoView({behavior:"smooth",block:"nearest"});
     }).catch(function(){fail("제출됐는지 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 제출해 주세요. 쓴 글은 그대로 있습니다.");
