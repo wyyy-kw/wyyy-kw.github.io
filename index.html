@@ -478,6 +478,7 @@ footer b{color:var(--ink)}
 
         <div class="link-sec"><h3 class="link-h" id="link-teacher">교사·수업</h3>
         <ul class="link-list">
+          <li><a href="https://star.moe.go.kr/web/main/index.do" target="_blank" rel="noopener"><span class="t">학교생활기록부 종합지원포털</span><span class="d">생활기록부 기재요령과 법령·규정</span></a></li>
           <li><a href="https://www.ncic.re.kr" target="_blank" rel="noopener"><span class="t">국가교육과정정보센터</span><span class="d">교육과정과 성취기준</span></a></li>
           <li><a href="https://www.kice.re.kr" target="_blank" rel="noopener"><span class="t">한국교육과정평가원</span><span class="d">평가와 수능 관련 자료</span></a></li>
           <li><a href="https://www.edunet.net" target="_blank" rel="noopener"><span class="t">에듀넷·티클리어</span><span class="d">수업 자료와 교육 정보</span></a></li>
@@ -815,7 +816,7 @@ footer b{color:var(--ink)}
   function showDue(){
     var k=nowTask(),now=Date.now(),state,open=false,s=span(k),a=s.a,z=s.z,set=s.set;
     if(!k.name)state=loadState==="bad"?"수행 과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 수행 과제가 없습니다.":"수행 과제를 불러오고 있습니다.";
-    else if(!set)state="제출 기간을 아직 정하지 않았습니다.";
+    else if(!set)state="아직 나온 수행 과제가 없습니다.";
     else if(now<a)state="아직 제출 기간이 아닙니다.";
     else if(now>=z)state="제출 기간이 끝났습니다.";
     else{state="지금 제출할 수 있습니다.";open=true;}
@@ -825,7 +826,7 @@ footer b{color:var(--ink)}
     var html=document.createElement("b");html.textContent=state;
     taskDue.textContent="";taskDue.appendChild(html);
     if(set)taskDue.appendChild(document.createTextNode("제출 기간: "+day(k.from)+"부터 "+day(k.to)+" 밤 11시 59분까지. "));
-    taskDue.appendChild(document.createTextNode("기간 안에 제출하지 못하면 최하점의 차하점을 받습니다."));
+    else if(k.name)taskDue.appendChild(document.createTextNode("선생님이 수행 과제를 내면 제출 기간을 여기에 알려 드립니다."));
     return open;
   }
   showDue();loadTasks();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
