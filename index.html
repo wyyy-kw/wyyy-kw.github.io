@@ -462,7 +462,6 @@ footer b{color:var(--ink)}
         <p class="sub">인증하고, 내면 끝.</p></div>
       <div class="page">
       <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반·과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
-      <p class="notice" role="note"><b>아직 준비 중입니다.</b> 지금은 화면만 볼 수 있고, 제출해도 선생님께 전달되지 않습니다.</p>
 
       <div class="steps">
         <div class="step wide" id="step-auth">
@@ -505,17 +504,18 @@ footer b{color:var(--ink)}
           <button type="button" class="btn plain" id="taskPenBtn">맞춤법 살펴보기</button>
           <div class="pen" id="taskPen" role="status" hidden></div>
           <label class="f" for="taskFile">파일로 제출</label>
-          <input type="file" id="taskFile" style="width:100%">
+          <input type="file" id="taskFile" style="width:100%" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.heic" aria-describedby="fileHint">
+          <p class="hint" id="fileHint">한글, PDF, 워드, 파워포인트, 엑셀, 텍스트(txt), 사진 파일 하나. 20MB까지. 영상은 받지 않습니다.</p>
           <p class="err" id="submitErr" role="alert"></p>
           <button class="btn" id="submitBtn" type="button" style="width:100%">제출하기</button>
         </div>
       </div>
 
-      <div class="receipt" id="receipt">
-        <h3>미리보기입니다. 아직 제출되지 않았습니다.</h3>
+      <div class="receipt" id="receipt" role="status">
+        <h3>제출했습니다.</h3>
         <p style="margin:0 0 12px" id="receiptLine"></p>
         <code id="receiptPath"></code>
-        <p style="margin:12px 0 0;color:var(--muted);font-size:.92rem">지금은 화면 시안이라 실제로 저장되지는 않습니다. 연결이 끝나면 이 경로로 구글 드라이브에 자동 저장되고 접수 번호가 발급됩니다.</p>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:.92rem">접수 번호를 적어 두거나 화면을 찍어 두세요. 다시 내면 새 과제로 하나 더 접수됩니다.</p>
       </div>
       </div>
     </section>
@@ -676,9 +676,14 @@ footer b{color:var(--ink)}
     });
   });
 
+  /* 과제 저장: 선생님 구글 드라이브로 보낸다. 인증코드와 제출 기간은 그쪽에서 확인한다 */
+  var API="https://script.google.com/macros/s/AKfycbwd9YMqAc0Es8xKhOEbbCEfpfzbWI97yidfY5gOfilz1S-mgvXVT8W_LF8YVIdYCnSSoQ/exec";
+  function call(body){return fetch(API,body?{method:"POST",body:JSON.stringify(body)}:{}).then(function(r){return r.json();});}
+
   /* 학생 인증: 네 자리를 다 쓰면 바로 확인한다 */
-  var CODE="1720",stuCode=document.getElementById("stuCode"),codeMsg=document.getElementById("codeMsg");
-  function codeOk(){return stuCode.value===CODE;}
+  var codeState="",stuCode=document.getElementById("stuCode"),codeMsg=document.getElementById("codeMsg");
+  var CODE_SAY={wait:"확인하고 있습니다.",bad:"인증코드가 다릅니다. 다시 확인해 주세요.",net:"인터넷 연결을 확인한 뒤 인증코드를 다시 써 주세요."};
+  function codeOk(){return codeState==="ok";}
   function whole(id,max){var v=document.getElementById(id).value.trim();return /^\d+$/.test(v)&&+v>=1&&+v<=max;}
   /* 학년도·학년, 반, 번호, 이름 가운데 잘못된 첫 칸을 알려 준다. 모두 맞으면 빈 글 */
   function whoErr(){
@@ -689,31 +694,44 @@ footer b{color:var(--ink)}
     return "";
   }
   function showAuth(){
-    var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:stuCode.value.length===4?"인증코드가 다릅니다. 다시 확인해 주세요.":"";
+    var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:CODE_SAY[codeState]||"";
     codeMsg.classList.toggle("ok",ok);
     if(codeMsg.textContent!==msg)codeMsg.textContent=msg;
   }
-  stuCode.addEventListener("input",function(){stuCode.value=stuCode.value.replace(/\D/g,"");});
+  stuCode.addEventListener("input",function(){
+    var v=stuCode.value=stuCode.value.replace(/\D/g,"");
+    codeState="";
+    if(v.length<4)return;
+    codeState="wait";
+    function done(state){if(stuCode.value===v&&codeState==="wait"){codeState=state;showAuth();}}
+    call({action:"auth",code:v}).then(function(r){done(r.ok?"ok":"bad");},function(){done("net");});
+  });
   document.getElementById("step-auth").addEventListener("input",showAuth);
 
-  /* 과제와 제출 기간: from 0시부터 to 밤 11시 59분까지(한국 시각). 비어 있으면 제출할 수 없다. 예: from:"2027-03-15",to:"2027-03-26" */
-  var TASKS=[
-    {name:"질문 만들기 수행",from:"",to:""},
-    {name:"근거 찾아 고쳐 쓰기",from:"",to:""},
-    {name:"시 감상 글쓰기",from:"",to:""},
-    {name:"토론 준비 자료",from:"",to:""}
-  ];
+  /* 과제와 제출 기간: '과제 제출 대장'의 '설정' 시트에서 가져온다. 시작일 0시부터 마감일 밤 11시 59분까지(한국 시각) */
+  var TASKS=[],loadState="",sending=false;
   var taskName=document.getElementById("taskName"),taskDue=document.getElementById("taskDue"),submitBtn=document.getElementById("submitBtn");
-  TASKS.forEach(function(k){var o=document.createElement("option");o.textContent=k.name;taskName.appendChild(o);});
+  function loadTasks(){
+    if(view!=="submit"||loadState==="wait"||loadState==="ok")return;
+    loadState="wait";showDue();
+    call().then(function(r){
+      TASKS=r.tasks;loadState="ok";taskName.textContent="";
+      TASKS.forEach(function(k){var o=document.createElement("option");o.textContent=k.name;taskName.appendChild(o);});
+      showDue();
+    }).catch(function(){loadState="bad";showDue();});
+  }
+  document.querySelectorAll('[data-tab="submit"]').forEach(function(b){b.addEventListener("click",loadTasks);});
+  window.addEventListener("popstate",loadTasks);
   function day(s){var p=s.split("-");return Number(p[0])+"년 "+Number(p[1])+"월 "+Number(p[2])+"일";}
   var dueSeen=null;
   function showDue(){
-    var k=TASKS[taskName.selectedIndex],now=Date.now(),state,open=false,a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5,set=z>a;
-    if(!set)state="제출 기간을 아직 정하지 않았습니다.";
+    var k=TASKS[taskName.selectedIndex]||{},now=Date.now(),state,open=false,a=Date.parse(k.from+"T00:00:00+09:00"),z=Date.parse(k.to+"T00:00:00+09:00")+864e5,set=z>a;
+    if(!k.name)state=loadState==="bad"?"과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 과제가 없습니다.":"과제를 불러오고 있습니다.";
+    else if(!set)state="제출 기간을 아직 정하지 않았습니다.";
     else if(now<a)state="아직 제출 기간이 아닙니다.";
     else if(now>=z)state="제출 기간이 끝났습니다.";
     else{state="지금 제출할 수 있습니다.";open=true;}
-    submitBtn.disabled=!open;
+    submitBtn.disabled=!open||sending;
     if(dueSeen===taskName.value+state)return open;
     dueSeen=taskName.value+state;
     var html=document.createElement("b");html.textContent=state;
@@ -722,7 +740,7 @@ footer b{color:var(--ink)}
     taskDue.appendChild(document.createTextNode("기간 안에 제출하지 못하면 최하점의 차하점을 받습니다."));
     return open;
   }
-  taskName.addEventListener("change",showDue);showDue();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
+  taskName.addEventListener("change",showDue);showDue();loadTasks();setInterval(showDue,20000);document.addEventListener("visibilitychange",showDue);
   /* 바이트 세기: 한글 3, 영문·숫자·띄어쓰기·줄바꿈 1. 넘쳐도 글을 자르지 않고 알려 준다 */
   function bytes(t){return new TextEncoder().encode(t).length;}
   function gauge(id,t,max){
@@ -739,13 +757,13 @@ footer b{color:var(--ink)}
   function taskGauge(){return gauge("tk",taskText.value,1500);}
   taskText.addEventListener("input",taskGauge);taskGauge();
 
-  /* 내용을 바꾸면 지난 미리보기와 오류를 지운다 */
+  /* 내용을 바꾸면 지난 접수 내용과 오류를 지운다 */
   function oldReceipt(){document.getElementById("receipt").classList.remove("show");document.getElementById("submitErr").textContent="";}
   ["input","change"].forEach(function(e){document.querySelector("#panel-submit .steps").addEventListener(e,oldReceipt);});
 
-  /* 학생 제출 미리보기 */
+  /* 학생 제출 */
   submitBtn.addEventListener("click",function(){
-    var err=document.getElementById("submitErr");
+    var err=document.getElementById("submitErr"),steps=document.querySelector("#panel-submit .steps");
     var grade=document.getElementById("stuGrade").value, ban=document.getElementById("stuClass").value.trim(), no=document.getElementById("stuNo").value.trim(),
         name=document.getElementById("stuName").value.trim(),
         consent=document.getElementById("consent").checked,
@@ -759,18 +777,23 @@ footer b{color:var(--ink)}
     if(!consent)return fail("개인정보 수집·이용 동의에 체크해야 제출할 수 있습니다.");
     if(!text&&!file)return fail("글을 쓰거나 파일을 올려 주세요.");
     if(taskGauge()<0)return fail("글이 1,500바이트를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
+    if(file&&file.size>20*1024*1024)return fail("파일은 20MB까지 낼 수 있습니다.");
     err.textContent="";
-    var cls=grade+" "+ban+"반", pad=("0"+no).slice(-2);
-    var fileName=pad+"_"+name+"_"+task+(file?("_"+file.name):".txt");
-    document.getElementById("receiptLine").textContent=
-      cls+" "+no+"번 "+name+" 학생, 「"+task+"」 제출 화면은 이렇게 보입니다."+(file?" 파일: "+file.name:" 글로 제출 "+Array.from(text).length+"자");
-    document.getElementById("receiptPath").textContent=
-      "구글 드라이브 / 국어 과제·수행 / "+cls+" / "+task+" / "+fileName;
-    var receipt=document.getElementById("receipt");
-    receipt.classList.add("show");
-    receipt.scrollIntoView({behavior:"smooth",block:"nearest"});
+    sending=true;steps.inert=true;submitBtn.disabled=true;submitBtn.textContent="제출하는 중입니다. 한꺼번에 내면 1분쯤 걸릴 수 있으니 화면을 닫지 마세요.";
+    var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,task:task,text:text};
+    (file?readFile(file).then(function(data){body.file={name:file.name,data:data};}):Promise.resolve()).then(function(){return call(body);}).then(function(r){
+      if(!r.ok)return fail(r.msg);
+      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+task+"」 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
+      document.getElementById("receiptPath").textContent="접수 번호 "+r.receipt;
+      taskText.value="";document.getElementById("taskFile").value="";drawTask();
+      /* 같은 기기를 쓰는 다음 학생에게 앞 학생의 정보가 남지 않게 한다 */
+      ["stuNo","stuName","stuCode"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("consent").checked=false;codeState="";showAuth();
+      var receipt=document.getElementById("receipt");
+      receipt.classList.add("show");receipt.scrollIntoView({behavior:"smooth",block:"nearest"});
+    }).catch(function(){fail("제출됐는지 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 제출해 주세요. 쓴 글은 그대로 있습니다.");
+    }).then(function(){sending=false;steps.inert=false;submitBtn.textContent="제출하기";showDue();});
   });
-
+  function readFile(f){return new Promise(function(ok,bad){var r=new FileReader();r.onload=function(){ok(r.result.split(",")[1]||"");};r.onerror=bad;r.readAsDataURL(f);});}
   /* 원고지: 쓴 만큼 늘어나는 원고지에 바로 보여 준다. 저장하거나 보내지 않는다. 과제 제출, 길잡이, 생각 남기기가 함께 쓴다 */
   /* 빨간 펜: 자주 틀리는 표현만 이 화면 안에서 찾는다. 고칠지는 쓴 사람이 고른다 */
   var PEN=[
@@ -858,7 +881,7 @@ footer b{color:var(--ink)}
   return function(){penOn=false;drawLine();};
   }
   manuscript({tab:"note",text:"lineText",sheet:"lineSheet",pen:"pen",btn:"penBtn",max:300,after:function(n){document.getElementById("lineCount").textContent=n;}});
-  manuscript({tab:"submit",text:"taskText",sheet:"taskSheet",pen:"taskPen",btn:"taskPenBtn",max:0,after:taskGauge});
+  var drawTask=manuscript({tab:"submit",text:"taskText",sheet:"taskSheet",pen:"taskPen",btn:"taskPenBtn",max:0,after:taskGauge});
 
   /* 생활기록부 길잡이 */
   /* 2026 학교생활기록부 기재요령(고) 208쪽 영역별 최대 글자수. 해마다 바뀌므로 새 학년도에 확인할 것 */
