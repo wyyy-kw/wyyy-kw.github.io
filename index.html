@@ -125,7 +125,7 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 .link-list li:last-child a{border-bottom:0}
 .link-list .t{font-weight:700;font-size:1.2rem}
 .link-list .d{grid-column:1;color:var(--muted)}
-.link-list a::after{content:"새 창";grid-column:2;grid-row:1/3;align-self:center;font-size:.88rem;font-weight:600;color:var(--t)}
+.link-list a::after{content:"클릭";padding:2px 11px;border-radius:999px;background:#c8102e;grid-column:2;grid-row:1/3;align-self:center;font-size:.86rem;font-weight:700;color:#fff}
 .link-list a:hover .t{color:var(--t);text-decoration:underline;text-underline-offset:5px}
 
 /* ---------- 생각 남기기: 쓰는 글자가 원고지 칸에 한 자씩 들어간다 ---------- */
@@ -133,21 +133,55 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 .sheet i{height:var(--k);margin-left:-1.5px;display:grid;place-items:center;border:1.5px solid var(--cell,#d9869b);font-style:normal;font-family:var(--title);font-weight:600;font-size:calc(var(--k)*.62);line-height:1}
 .sheet.long{--k:clamp(24px,6.4vw,34px);gap:8px 0}
 #panel-submit .sheet{--cell:#8aa4e6}
-#panel-guide .sheet{--cell:#cfa53a}
 .sheet i.at{background:var(--c)}
 .sheet i.two{font-size:calc(var(--k)*.5);letter-spacing:-.08em}
-.sheet i.bad{color:#c8102e;background:#fff0f0;box-shadow:inset 0 -4px 0 #c8102e}
-.pen{margin:14px 0 22px}
-.pen-msg{margin:0 0 10px}
-.pen ul{list-style:none;margin:0;padding:0}
-.pen li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}
-.pen .w{flex:1 1 220px}
-.pen del{color:#c8102e;text-decoration-thickness:2px}
-.pen .w b{margin-left:.5em}
-@media (max-width:600px){.pen .w{flex-basis:100%}}
-.pen small{display:block;color:var(--muted);font-size:.92rem}
-.pen button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.pen button.fix{background:var(--ink);color:#fff}
+.order{max-width:640px;margin:22px 0 34px;border:2px solid var(--ink);border-radius:6px;padding:20px 18px 8px}
+.order h3{margin:0 0 12px}
+.order ol{list-style:none;margin:0;padding:0}
+.order li{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.order li>div{flex:1;min-width:0}
+.order p{margin:0 0 8px;line-height:1.6}
+.order strong{font-size:1.12rem;color:var(--o)}
+.order em{font-style:normal;font-weight:700;color:var(--o)}
+.order .hint{margin:10px 0 0}
+.o1{--o:#0f6b4a}.o2{--o:#1f4fc4}.o3{--o:#c8102e}
+.num{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:700}
+.here{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-weight:700;color:var(--o)}
+.tap{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#c8102e;color:#fff;font-size:.86em;font-weight:700;white-space:nowrap}
+.crit summary{color:#1f4fc4}
+.crit .shut,.crit[open] .open{display:none}
+.crit[open] .shut{display:inline-block;background:#5b6460}
+/* 영역마다 다른 색. 고른 영역은 진하게 채운다 */
+#panel-guide .seg button{background:var(--sl);color:var(--s);border:2px solid var(--s)}
+#panel-guide .seg button[aria-pressed="true"]{background:var(--s);color:#fff}
+#panel-guide .seg button[aria-pressed="true"]::before{content:"✓ "}
+#panel-guide .seg button:nth-child(1){--s:#6b3fa0;--sl:#f3ecfb}
+#panel-guide .seg button:nth-child(2){--s:#0b6f7a;--sl:#e6f5f6}
+#panel-guide .seg button:nth-child(3){--s:#a84b00;--sl:#fdf0e4}
+#panel-guide .seg button:nth-child(4){--s:#b0256f;--sl:#fdebf4}
+/* 다른 탭의 색깔 포인트 */
+.pt1,.k1{color:#0f6b4a}.pt2,.k2{color:#1f4fc4}.pt3,.k3{color:#c8102e}.pt4{color:#6b3fa0}
+.brief h3 em{font-style:normal}
+.step h3.o2,.step h3.o3{color:var(--o)}
+.step h3.o2 .n,.step h3.o3 .n{background:var(--o);color:#fff;border-radius:50%}
+.fold{margin:12px 0 0;border:2px solid var(--s);border-radius:6px;padding:0 18px;background:#fff}
+.fold summary{margin:0 -18px;padding:16px 18px;cursor:pointer;font-weight:700;font-size:1.15rem;color:var(--s);background:var(--sl);border-radius:4px}
+.fold[open]{padding-bottom:20px}
+.fold[open] summary{margin-bottom:18px}
+.fold{--t:var(--s);--w:var(--sl);--c:var(--s)}
+.fold .flow .no,.fold .check li::before{border-color:var(--s)}
+.fold .shut,.fold[open] .open{display:none}
+.fold[open] .shut{display:inline-block;background:#5b6460}
+.f1{--s:#6b3fa0;--sl:#f3ecfb}.f2{--s:#0b6f7a;--sl:#e6f5f6}.f3{--s:#a84b00;--sl:#fdf0e4}.f4{--s:#b0256f;--sl:#fdebf4}
+.l1{--s:#0f6b4a}.l2{--s:#1f4fc4}.l3{--s:#6b3fa0}
+.link-sec.l1,.link-sec.l2,.link-sec.l3{border-top-color:var(--s)}
+.link-sec .link-h,.link-sec .link-list .t{color:var(--s)}
+.timeline li:nth-child(4n+1){--t:#0f6b4a}.timeline li:nth-child(4n+2){--t:#1f4fc4}.timeline li:nth-child(4n+3){--t:#a84b00}.timeline li:nth-child(4n){--t:#6b3fa0}
+.press{max-width:640px;margin:0}
+.press .btn{display:block;width:100%}
+.press .btn+.btn{margin-top:10px}
+.advice{margin:34px 0 10px;color:var(--o)}
+.checks:not(:empty)+.advice-empty{display:none}
 .line-count{margin:0 0 6px;color:var(--muted);font-variant-numeric:tabular-nums}
 .btn:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed;box-shadow:none}
 .line-list{list-style:none;margin:0;padding:18px 0;border-top:3px solid var(--ink);color:var(--muted)}
@@ -189,11 +223,18 @@ textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;bac
 .gauge i{display:block;height:100%;width:0;background:var(--t)}
 .gauge.over i{background:#c8102e}
 .stats b{color:var(--ink);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.crit{max-width:640px;margin:22px 0 0}
+.crit{border:1px solid var(--line);border-radius:4px;padding:0 16px}
+.crit[open]{padding-bottom:16px}
+.crit summary{cursor:pointer;padding:14px 0;font-weight:700}
+.crit p{margin:0 0 8px;line-height:1.7}
+.crit ol{margin:0;padding-left:1.4em;line-height:1.8}
 .checks{list-style:none;margin:28px 0 0;padding:0}
 .checks li{padding:18px 0 18px 46px;border-top:1px solid var(--line);position:relative}
 .checks li::before{position:absolute;left:0;top:15px;width:30px;height:30px;display:grid;place-items:center;font-weight:800;color:#fff}
 .checks li.warn::before{content:"V";background:#d6401f}
 .checks li.good::before{content:"○";background:#0c6b45}
+.checks li.ask::before{content:"?";background:#17201c}
 .checks b{display:block;font-size:1.1rem}
 .log p{margin:0 0 14px;color:var(--muted)}
 .log-list{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
@@ -392,14 +433,14 @@ footer b{color:var(--ink)}
         <p class="intro-big">학생이 읽고, 질문하고, 근거를 살피고, 자기 생각을 표현하게 돕는 것. <span>그게 제 수업의 전부입니다.</span></p>
         <div class="about-layout">
           <figure class="portrait">
-            <div class="frame"><img src="assets/portrait.jpg?v=3" width="640" height="800" loading="lazy" alt="국어교사 김경우"></div>
+            <div class="frame"><img src="assets/portrait.jpg?v=3" width="640" height="800" alt="국어교사 김경우"></div>
             <figcaption>김경우<span>서서울생활과학고등학교 국어교사 · 대외협력부장</span></figcaption>
           </figure>
           <div>
-        <p class="about-text">저는 서서울생활과학고등학교에서 국어를 가르치는 김경우입니다. 2010년부터 학생들을 가르치기 시작했고, 2014년 서서울생활과학고등학교에 임용되었습니다. 이 학교에서 학생들과 함께 읽고, 질문하고, 근거를 찾아 자기 생각을 쓰는 수업을 만들어 왔습니다. 조리·뷰티·제과제빵·실용음악·스포츠·IT경영, 손으로 미래를 만드는 아이들에게 문해력은 전공만큼 중요합니다. 레시피를 읽고, 작업 지시서를 이해하고, 자기 생각을 글로 남기는 힘. 국어 시간은 그 힘을 기르는 시간입니다.</p>
-        <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. 학생의 질문이 글이 되는 순간을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원학습공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
-        <p class="about-text">학교에서는 진로진학부장과 교육연구부장을 거쳐, 2026년 3월부터 대외협력부장을 맡고 있습니다. 학교자치협의회 담당으로 학생과 교사가 학교의 일을 함께 논의하는 자리도 맡아 왔습니다. 공모와 계획서, 운영계획과 결과보고서를 쓰는 일도 제 업무의 한 부분입니다. 문서를 쓰는 일과 수업을 설계하는 일은 결국 같은 일이라고 생각합니다. 무엇을, 왜, 어떤 근거로 할 것인가를 분명히 하는 일입니다.</p>
-        <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, 학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
+        <p class="about-text">저는 서서울생활과학고등학교에서 국어를 가르치는 김경우입니다. 2010년부터 학생들을 가르치기 시작했고, 2014년 서서울생활과학고등학교에 임용되었습니다. 이 학교에서 학생들과 함께 <b class="pt1">읽고, 질문하고, 근거를 찾아 자기 생각을 쓰는 수업</b>을 만들어 왔습니다. 조리·뷰티·제과제빵·실용음악·스포츠·IT경영, 손으로 미래를 만드는 아이들에게 문해력은 전공만큼 중요합니다. 레시피를 읽고, 작업 지시서를 이해하고, 자기 생각을 글로 남기는 힘. 국어 시간은 그 힘을 기르는 시간입니다.</p>
+        <p class="about-text">제 수업의 중심은 정답을 빨리 찾는 일이 아닙니다. 글을 천천히 읽고, 궁금한 것을 질문으로 바꾸고, 본문에서 근거를 확인한 뒤, 자기 말로 다시 쓰는 과정입니다. <b class="pt2">학생의 질문이 글이 되는 순간</b>을 수업에서 가장 중요하게 봅니다. 다양한 국어 교과 및 글쓰기 관련 교원학습공동체를 운영하며, 국어와 국사를 잇는 융합 수업처럼 과목의 경계를 넘는 읽기·쓰기 수업도 시도하고 있습니다.</p>
+        <p class="about-text">학교에서는 진로진학부장과 교육연구부장을 거쳐, 2026년 3월부터 대외협력부장을 맡고 있습니다. 학교자치협의회 담당으로 학생과 교사가 학교의 일을 함께 논의하는 자리도 맡아 왔습니다. 공모와 계획서, 운영계획과 결과보고서를 쓰는 일도 제 업무의 한 부분입니다. <b class="pt3">문서를 쓰는 일과 수업을 설계하는 일은 결국 같은 일</b>이라고 생각합니다. 무엇을, 왜, 어떤 근거로 할 것인가를 분명히 하는 일입니다.</p>
+        <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, <b class="pt4">학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구</b>라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
         <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 이 홈페이지는 그 수업과 연구를 한곳에 모아 둔 공간입니다. 학생은 이곳에서 수행 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있습니다.</p>
           </div>
         </div>
@@ -454,21 +495,21 @@ footer b{color:var(--ink)}
         </h2>
         <p class="sub">자주 찾는 곳. 바로 열어 보세요.</p></div>
       <div class="page">
-        <p class="lede">학교, 국어 공부, 수업 준비에 쓰는 누리집을 모았습니다. 누르면 새 창에서 열립니다.</p>
+        <p class="lede">학교, 국어 공부, 수업 준비에 쓰는 누리집을 모았습니다. <b class="pt3">제목을 클릭하면</b> 새 창에서 열립니다.</p>
 
-        <div class="link-sec"><h3 class="link-h" id="link-school">학교</h3>
+        <div class="link-sec l1"><h3 class="link-h" id="link-school">학교</h3>
         <ul class="link-list">
           <li><a href="http://ssls.sen.hs.kr" target="_blank" rel="noopener"><span class="t">서서울생활과학고등학교 누리집</span><span class="d">학교 소식과 안내</span></a></li>
         </ul></div>
 
-        <div class="link-sec"><h3 class="link-h" id="link-student">학생: 국어 공부</h3>
+        <div class="link-sec l2"><h3 class="link-h" id="link-student">학생: 국어 공부</h3>
         <ul class="link-list">
           <li><a href="https://stdict.korean.go.kr" target="_blank" rel="noopener"><span class="t">표준국어대사전</span><span class="d">낱말 뜻과 쓰임을 찾아봅니다</span></a></li>
           <li><a href="https://opendict.korean.go.kr" target="_blank" rel="noopener"><span class="t">우리말샘</span><span class="d">표준국어대사전에 없는 말까지 함께 찾아봅니다</span></a></li>
           <li><a href="https://www.ebsi.co.kr" target="_blank" rel="noopener"><span class="t">EBSi</span><span class="d">강의와 학습 자료</span></a></li>
         </ul></div>
 
-        <div class="link-sec"><h3 class="link-h" id="link-teacher">교사·수업</h3>
+        <div class="link-sec l3"><h3 class="link-h" id="link-teacher">교사·수업</h3>
         <ul class="link-list">
           <li><a href="https://star.moe.go.kr/web/main/index.do" target="_blank" rel="noopener"><span class="t">학교생활기록부 종합지원포털</span><span class="d">생활기록부 기재요령과 법령·규정</span></a></li>
           <li><a href="https://www.ncic.re.kr" target="_blank" rel="noopener"><span class="t">국가교육과정정보센터</span><span class="d">교육과정과 성취기준</span></a></li>
@@ -490,12 +531,28 @@ footer b{color:var(--ink)}
       <div class="page">
       <p class="lede">선생님이 수업 시간에 알려 준 인증코드를 넣고, 정해진 기간 안에 제출합니다. 제출물은 선생님 드라이브에 반별·수행 과제별로 모이고, 교과세특을 쓸 때 근거 자료가 됩니다.</p>
 
+      <div class="order">
+        <h3>이 순서대로 하세요</h3>
+        <ol>
+          <li class="o1"><b class="num">1</b><div>
+            <p><strong>먼저 글쓰기 안내 읽기</strong></p>
+            <p>빨간 <em>「클릭하세요」</em>를 누르면 펼쳐집니다.</p></div></li>
+          <li class="o2"><b class="num">2</b><div>
+            <p><strong>학생 인증하기</strong></p>
+            <p>학년·반·번호·이름과 <em>인증코드</em>를 넣고, 개인정보 동의에 체크합니다.</p></div></li>
+          <li class="o3"><b class="num">3</b><div>
+            <p><strong>글을 쓰고 「제출하기」 클릭</strong></p>
+            <p><em>접수 번호</em>가 나올 때까지 화면을 닫지 마세요.</p></div></li>
+        </ol>
+      </div>
+
       <div class="steps">
         <!-- 글쓰기 안내: 인증하지 않아도 처음부터 모두 보인다 -->
         <div class="step wide brief" id="brief">
-          <h3>읽고, 질문하고, 생각하며 글쓰기</h3>
+          <p class="here o1"><b class="num">1</b>아래 네 가지를 클릭해서 읽어 보세요</p>
+          <h3><em class="k1">읽고</em>, <em class="k2">질문하고</em>, <em class="k3">생각하며</em> 글쓰기</h3>
           <p class="say">글을 읽고 떠오른 의문을 하나의 질문으로 만들어 보세요. 그 질문에 대한 자신의 생각을 풀어 쓰고, 구체적인 상황에 적용해 보는 활동입니다.</p>
-          <h4>글의 짜임</h4>
+          <details class="fold f1"><summary>글의 짜임 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
           <ol class="flow">
             <li><span class="no" aria-hidden="true">1</span><div class="key"><b>주목하기</b><span>무엇이 눈길을 끌었나요?</span></div>
               <div class="how"><p>지문이나 작품에서 인상 깊거나, 궁금하거나, 동의하기 어려운 내용을 하나 골라 소개하세요. 구절을 인용할 때는 큰따옴표(“ ”)를 사용하세요.</p></div></li>
@@ -508,16 +565,14 @@ footer b{color:var(--ink)}
               <div class="how"><p>자신의 생각을 일상생활, 학교생활, 사회 문제 등 구체적인 상황에 적용해 보세요. 그 상황에서 자신이라면 어떻게 판단하고 행동할지, 그 이유는 무엇인지 쓰세요.</p></div></li>
             <li><span class="no" aria-hidden="true">5</span><div class="key"><b>돌아보기</b><span>무엇을 새롭게 생각하게 되었나요?</span></div>
               <div class="how"><p>처음과 달라진 생각, 새롭게 깨달은 점, 더 생각해 보고 싶은 문제 등을 정리하세요.</p></div></li>
-          </ol>
-          <h4>질문과 적용의 예시</h4>
+          </ol></details>
+          <details class="fold f2"><summary>질문과 적용의 예시 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
           <ul class="eg">
             <li><small>읽은 내용</small>소설 속 인물의 거짓말<strong><small>내가 만든 질문</small>상대방을 위한 거짓말은 괜찮을까?</strong><small>적용할 상황</small>친구의 잘못을 선생님께 말해야 하는 상황</li>
             <li><small>읽은 내용</small>공정한 사회에 관한 글<strong><small>내가 만든 질문</small>모두를 똑같이 대하는 것이 공정할까?</strong><small>적용할 상황</small>참여도가 다른 모둠원들에게 같은 점수를 주는 상황</li>
             <li><small>읽은 내용</small>인공지능에 관한 글<strong><small>내가 만든 질문</small>AI의 도움을 어디까지 받아도 될까?</strong><small>적용할 상황</small>수행평가에서 AI를 활용하는 상황</li>
-          </ul>
-          <div class="two">
-            <div>
-              <h4>유의 사항</h4>
+          </ul></details>
+          <details class="fold f3"><summary>유의 사항 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
               <ul class="care">
                 <li>지문에서 답을 그대로 찾을 수 있는 질문보다 자신의 생각이 필요한 질문을 만드세요.</li>
                 <li>여러 질문을 나열하지 말고 하나의 질문을 깊이 파고드세요.</li>
@@ -525,24 +580,21 @@ footer b{color:var(--ink)}
                 <li>지문을 요약하는 데 그치지 마세요. ③ 생각 펼치기와 ④ 적용하기가 글의 절반 이상이 되도록 쓰세요.</li>
                 <li>내용이 달라지면 문단을 나누고, 글의 흐름이 자연스럽게 이어지도록 쓰세요.</li>
                 <li>인터넷 해설이나 다른 사람의 글을 옮겨 쓰지 마세요. 서툴러도 내 문장이 더 좋은 글입니다.</li>
-              </ul>
-            </div>
-            <div>
-              <h4>평가 관점: 스스로 점검하기</h4>
+              </ul></details>
+          <details class="fold f4"><summary>평가 관점: 스스로 점검하기 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
               <ul class="check">
                 <li><b>질문의 적절성</b>읽은 내용을 정확히 이해하고 생각할 만한 질문을 만들었는가?</li>
                 <li><b>생각의 깊이</b>자신의 생각을 타당한 이유와 근거를 들어 충분히 설명했는가?</li>
                 <li><b>구체성과 적용력</b>자신의 생각을 구체적인 상황에 적용하고 판단의 이유를 밝혔는가?</li>
                 <li><b>짜임과 표현</b>글의 흐름이 자연스럽고 자신의 생각을 분명하게 표현했는가?</li>
-              </ul>
-            </div>
-          </div>
+                <li><b>맞춤법과 띄어쓰기</b>맞춤법과 띄어쓰기를 규정에 맞게 썼는가?</li>
+              </ul></details>
           <div class="last"><b>좋은 질문에서 좋은 글이 시작됩니다.</b>
             <p>정답을 찾는 데만 집중하지 마세요. 내가 왜 그렇게 생각하는지, 다른 상황에서도 내 생각이 통하는지 스스로 묻고 답해 보세요.</p></div>
         </div>
 
         <div class="step wide" id="step-auth">
-          <h3><span class="n">1</span>학생 인증</h3>
+          <h3 class="o2"><span class="n">2</span>학생 인증</h3>
           <p class="hint">학년·반·번호·이름을 넣고 인증코드 숫자 여섯 자리를 쓰면 바로 인증됩니다.</p>
           <div class="row">
             <div><label class="f" for="stuGrade">학년도와 학년</label>
@@ -564,7 +616,7 @@ footer b{color:var(--ink)}
         </div>
 
         <div class="step wide" id="step-task">
-          <h3><span class="n">2</span>수행 과제 제출하기</h3>
+          <h3 class="o3"><span class="n">3</span>수행 과제 제출하기</h3>
           <p class="hint">글을 직접 쓰거나 파일을 올립니다. 둘 다 해도 됩니다.</p>
           <div id="startBox" hidden>
             <label class="f" for="startDay">시작일 (수행 과제를 하는 날)</label>
@@ -572,17 +624,16 @@ footer b{color:var(--ink)}
           </div>
           <div class="due" id="taskDue" role="status"></div>
           <label class="f" for="taskTitle">제목</label>
-          <input type="text" id="taskTitle" maxlength="50" autocomplete="off" placeholder="제목을 직접 써 보세요(50자까지)">
+          <input type="text" id="taskTitle" maxlength="50" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="제목을 직접 써 보세요(50자까지)">
           <label class="f" for="taskText">글로 제출 (띄어쓰기 포함 1,000자 이내)</label>
-          <textarea id="taskText" aria-describedby="tkLeft" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
+          <textarea id="taskText" aria-describedby="tkLeft" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
           <div class="gauge" id="tkGauge"><i></i></div>
           <div class="stats" id="tkStats">
             <span>띄어쓰기 포함 <b class="by" id="tkChars">0</b> / 1,000자</span>
             <span class="left" id="tkLeft"></span>
           </div>
           <div class="sheet long" id="taskSheet" aria-hidden="true"></div>
-          <button type="button" class="btn plain" id="taskPenBtn">맞춤법 살펴보기</button>
-          <div class="pen" id="taskPen" role="status" hidden></div>
+          <p class="hint">쓴 그대로 제출됩니다. 맞춤법과 띄어쓰기도 평가하니 내기 전에 한 번 더 읽어 보세요.</p>
           <label class="f" for="taskFile">파일로 제출</label>
           <input type="file" id="taskFile" style="width:100%" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.heic" aria-describedby="fileHint">
           <p class="hint" id="fileHint">한글, PDF, 워드, 파워포인트, 엑셀, 텍스트(txt), 사진 파일 하나. 20MB까지. 영상은 받지 않습니다.</p>
@@ -612,15 +663,78 @@ footer b{color:var(--ink)}
       <div class="page">
       <p class="lede">작성한 교과세특이나 행동특성을 넣으면 기재 기준에 맞춰 점검합니다.</p>
 
+      <div class="order">
+        <h3>이 순서대로 하세요</h3>
+        <ol>
+          <li class="o1"><b class="num">1</b><div>
+            <p><strong>먼저 네이버로 자신의 글 점검</strong></p>
+            <p>오류를 확인하고 고칩니다. 고친 글이 <em>점검한 글</em>입니다.</p>
+            <a class="btn plain" id="naverPen" href="https://search.naver.com/search.naver?query=%EB%A7%9E%EC%B6%A4%EB%B2%95%20%EA%B2%80%EC%82%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer">네이버 맞춤법 검사기 열기 <span class="tap">클릭</span></a>
+            <p class="hint">붙여 넣은 글은 네이버로 나갑니다. 학생 이름과 개인정보는 지우고 넣으세요.</p></div></li>
+          <li class="o2"><b class="num">2</b><div>
+            <p><strong>점검한 글을 아래 칸에 붙여넣기</strong></p>
+            <p>영역을 먼저 클릭하고, <em>「<span id="orderKind">과목별 세부능력 및 특기사항</span> 문장 붙여넣기」</em> 칸에 넣습니다.</p></div></li>
+          <li class="o3"><b class="num">3</b><div>
+            <p><strong>마지막으로 「기준에 맞게 점검하기」 클릭</strong></p>
+            <p>단추 바로 아래에 <em>조언</em>이 나옵니다.</p></div></li>
+        </ol>
+      </div>
+
       <div id="guide-check" style="scroll-margin-top:24px">
+        <p class="here o2"><b class="num">2</b>영역을 클릭하세요</p>
         <div class="seg" role="group" aria-label="첨삭 종류">
           <button type="button" data-kind="과목별 세부능력 및 특기사항" aria-pressed="true">과목별 세부능력 및 특기사항</button>
           <button type="button" data-kind="행동특성 및 종합의견" aria-pressed="false">행동특성 및 종합의견</button>
           <button type="button" data-kind="자율활동" aria-pressed="false">자율활동</button>
           <button type="button" data-kind="진로활동" aria-pressed="false">진로활동</button>
         </div>
+        <details class="crit" data-for="과목별 세부능력 및 특기사항">
+          <summary>관련 정보: 세특에서 중요한 것 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
+          <p><b>세특은 학생마다 달라야 합니다.</b> 같은 문장을 여러 학생에게 돌려 쓰지 않습니다.</p>
+          <ol>
+            <li>학생의 구체적인 경험과 사고 과정 제시</li>
+            <li>실제 작성한 글에서 확인되는 역량만 평가</li>
+            <li>상투적인 칭찬과 추상적인 표현 최소화</li>
+            <li>분량을 줄이더라도 학생 고유의 특성 보존</li>
+            <li>나이스 바이트 제한 준수</li>
+          </ol>
+        </details>
+        <details class="crit" data-for="행동특성 및 종합의견" hidden>
+          <summary>관련 정보: 행동특성에서 중요한 것 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
+          <p><b>학생이 읽었을 때 '선생님이 나의 이런 모습까지 보고 계셨구나'라는 생각이 드는 기록이어야 합니다.</b></p>
+          <ol>
+            <li>성격은 행동으로 보여주기</li>
+            <li>평범한 일상에서 되풀이해 본 모습 쓰기</li>
+            <li>부족한 점은 실제로 달라진 과정과 함께 쓰기</li>
+            <li>조용한 학생도 충분히 가치 있게 기록하기</li>
+            <li>확인하지 못한 감정, 동기, 가정환경은 짐작하지 않기</li>
+          </ol>
+        </details>
+        <details class="crit" data-for="자율활동" hidden>
+          <summary>관련 정보: 자율·자치활동(3학년은 자율활동)에서 중요한 것 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
+          <p><b>공동체에서 무엇을 생각하고 어떻게 행동했는지 씁니다.</b></p>
+          <ol>
+            <li>활동 이름보다 학생이 실제로 한 일과 맡은 역할</li>
+            <li>무엇을 문제로 보고 어떻게 해결하려 했는지</li>
+            <li>교육을 받기 전과 뒤에 생각이 어떻게 달라졌는지</li>
+            <li>다짐을 실천으로, 제안을 해결로 부풀리지 않기</li>
+            <li>임원은 전교·학년·학급과 재임기간을 함께 적기</li>
+          </ol>
+        </details>
+        <details class="crit" data-for="진로활동" hidden>
+          <summary>관련 정보: 진로활동에서 중요한 것 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
+          <p><b>자신과 관심 분야를 어떻게 탐색했는지 씁니다.</b> 진로를 정하지 못한 학생의 기록도 똑같이 가치 있습니다.</p>
+          <ol>
+            <li>관심을 가지게 된 구체적인 경험이나 까닭</li>
+            <li>무엇을 궁금해했고 무엇을 알아보았는지</li>
+            <li>직업이나 분야를 견주어 본 기준과 결과</li>
+            <li>진로에 대한 생각이 달라진 계기</li>
+            <li>실제로 한 일과 앞으로의 계획을 나누어 적기</li>
+          </ol>
+        </details>
+        <p class="here o2"><b class="num">2</b>점검한 글을 여기에 붙여 넣으세요</p>
         <label class="f" for="guideText" id="guideLabel">과목별 세부능력 및 특기사항 문장 붙여넣기</label>
-        <textarea id="guideText" aria-describedby="stLeft stRule" placeholder="첨삭받을 문장을 여기에 붙여넣으세요. 아래 원고지에 들어갑니다."></textarea>
+        <textarea id="guideText" aria-describedby="stLeft stRule" placeholder="네이버로 점검한 글을 여기에 붙여넣으세요."></textarea>
         <div class="gauge" id="stGauge"><i></i></div>
         <div class="stats" id="stStats">
           <span><b class="by" id="stBytes">0</b> / <span id="stMax">1,500</span>바이트</span>
@@ -629,16 +743,16 @@ footer b{color:var(--ink)}
           <span class="left" id="stLeft"></span>
         </div>
         <p class="hint" id="stRule" style="margin:10px 0 0"></p>
-        <div class="sheet long" id="guideSheet" aria-hidden="true"></div>
-        <button type="button" class="btn plain" id="guidePenBtn">맞춤법 살펴보기</button>
-        <div class="pen" id="guidePen" role="status" hidden></div>
-        <p class="row" style="margin-top:20px;max-width:640px">
-          <button class="btn" id="checkBtn" type="button">기준으로 점검하기</button>
-          <button class="btn plain" id="sampleBtn" type="button">예시 문장 넣어 보기</button>
+        <p class="here o3"><b class="num">3</b>점검한 글을 넣었으면 클릭하세요</p>
+        <p class="press">
+          <button class="btn" id="checkBtn" type="button">기준에 맞게 점검하기 <span class="tap">클릭</span></button>
+          <button class="btn plain" id="sampleBtn" type="button">고칠 점이 있는 문장으로 연습하기</button>
         </p>
-        <ul class="checks" id="checks"></ul>
+        <h3 class="advice o3">조언</h3>
+        <ul class="checks" id="checks" aria-live="polite"></ul>
+        <p class="hint advice-empty">점검하면 여기에 조언이 나옵니다.</p>
+        <p class="hint">정해 둔 낱말을 찾아 묻는 점검입니다. 마지막 판단은 선생님이 하세요.</p>
       </div>
-
       <section class="block log" id="guide-log">
         <h3>첨삭 기록</h3>
         <p>점검할 때마다 종류, 글자 수, 지적 건수와 시각이 남습니다. 화면을 새로 고치면 사라집니다.</p>
@@ -661,17 +775,26 @@ footer b{color:var(--ink)}
       <div class="page">
       <p class="lede">수업 이야기, 궁금한 것, 하고 싶은 말 모두 좋습니다. 남긴 글은 선생님이 읽은 뒤에 보입니다.</p>
       <p class="notice" role="note"><b>아직 준비 중입니다.</b> 지금은 써 볼 수만 있고, 남겨지지는 않습니다.</p>
+      <div class="order">
+        <h3>이 순서대로 하세요</h3>
+        <ol>
+          <li class="o1"><b class="num">1</b><div><p><strong>별명 쓰기</strong></p><p>이름, 학번, 전화번호는 적지 마세요.</p></div></li>
+          <li class="o2"><b class="num">2</b><div><p><strong>떠오른 생각 쓰기</strong></p><p>쓰는 대로 <em>원고지</em>에 한 자씩 들어갑니다. 틀려도 괜찮습니다.</p></div></li>
+          <li class="o3"><b class="num">3</b><div><p><strong>「남기기」 클릭</strong></p><p>아직 <em>준비 중</em>이라 눌러지지 않습니다.</p></div></li>
+        </ol>
+      </div>
+
       <div class="step" id="note-write">
         <h3>쓰기</h3>
-        <p class="hint">이름, 학번, 전화번호는 적지 마세요.</p>
+        <p class="here o1"><b class="num">1</b>별명을 쓰세요</p>
         <label class="f" for="lineName">별명</label>
         <input type="text" id="lineName" maxlength="10" autocomplete="off" placeholder="예: 창가 셋째 줄" style="max-width:320px">
+        <p class="here o2"><b class="num">2</b>떠오른 생각을 쓰세요</p>
         <label class="f" for="lineText">남길 글 (300자까지)</label>
         <textarea id="lineText" maxlength="300" rows="4" style="min-height:9.8rem" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
         <div class="sheet" id="lineSheet" aria-hidden="true"></div>
         <p class="line-count"><span id="lineCount">0</span> / 300자</p>
-        <button type="button" class="btn" id="penBtn">맞춤법 살펴보기</button>
-        <div class="pen" id="pen" role="status" hidden></div>
+        <p class="here o3"><b class="num">3</b>다 썼으면 남기세요</p>
         <button type="button" class="btn" disabled>남기기 (준비 중)</button>
       </div>
       <section class="block log" id="note-read" style="margin-top:24px">
@@ -907,256 +1030,39 @@ footer b{color:var(--ink)}
     }).then(function(){sending=false;steps.inert=false;submitBtn.textContent="제출하기";showDue();});
   });
   function readFile(f){return new Promise(function(ok,bad){var r=new FileReader();r.onload=function(){ok(r.result.split(",")[1]||"");};r.onerror=bad;r.readAsDataURL(f);});}
-  /* 원고지: 쓴 만큼 늘어나는 원고지에 바로 보여 준다. 저장하거나 보내지 않는다. 과제 제출, 길잡이, 생각 남기기가 함께 쓴다 */
-  /* 빨간 펜: 자주 틀리는 표현 목록과 한국어 분석기로 이 화면 안에서 찾는다. 고칠지는 쓴 사람이 고른다 */
-  var PEN=[
-    [/됬/g,"됐","'되었'을 줄이면 '됐'입니다."],
-    [/되요/g,"돼요","'되어요'를 줄이면 '돼요'입니다."],
-    [/되서/g,"돼서","'되어서'를 줄이면 '돼서'입니다."],
-    [/뵈요/g,"봬요","'뵈어요'를 줄이면 '봬요'입니다."],
-    [/않 ?([하해했한할합])/g,"안 $1","'하다' 앞에는 '안'을 띄어 씁니다."],
-    [/않 ?([되돼됐된될됩])/g,"안 $1","'되다' 앞에는 '안'을 씁니다."],
-    [/몇일/g,"며칠","'며칠'로 씁니다."],
-    [/어떻해/g,"어떡해","'어떻게 해'를 줄이면 '어떡해'입니다."],
-    [/([할갈줄볼올될쓸낼킬릴칠]|[^가\s]을)께(?=요|[\s.,!?~]|$)/g,"$1게","소리는 [께]로 나도 '게'로 씁니다."],
-    [/왠만/g,"웬만","'웬만하다'로 씁니다."],
-    [/왠일/g,"웬일","'웬일'로 씁니다."],
-    [/웬지/g,"왠지","'왜인지'를 줄인 말이라 '왠지'입니다."],
-    [/금새(?![를의])/g,"금세","'지금 바로'라는 뜻이면 '금세'입니다."],
-    [/오랫만/g,"오랜만","'오래간만'을 줄인 말이라 '오랜만'입니다."],
-    [/역활/g,"역할","'역할'로 씁니다."],
-    [/희안(?=[하한해할함])/g,"희한","'희한하다'로 씁니다."],
-    [/(일일|곰곰|깨끗|틈틈|가까|겹겹|누누)히/g,"$1이","이 말은 '이'로 끝납니다."],
-    [/([가-힣]) ?수 ?(?=[있없])/g,function(m,c){
-      return (c.charCodeAt(0)-44032)%28===8&&!/[실필홀별술철칠월일물]/.test(c)?c+" 수 ":m;},"'수'는 앞뒤를 띄어 씁니다."],
-    [/([것거])같(?=다|은|아|았|습|네|고)/g,"$1 같","'것'과 '같다'는 띄어 씁니다."],
-    [/날라(?= ?다[니닌닐녀녔님닙]|가[다고는며서지버]|갔|간다|왔|오[는고])/g,"날아","'날다'는 '날아'로 씁니다. '날라'는 물건을 나를 때 씁니다."],
-    [/되야/g,"돼야","'되어야'를 줄이면 '돼야'입니다."],
-    [/돼(?=[는고며면니어었던기게자겠려]|도록)/g,"되","'되어'로 바꿔 어색하면 '되'로 씁니다."],
-    [/되(?=\s*[.!?]|\s*$)/g,"돼","문장이 끝날 때는 '되어'를 줄인 '돼'로 씁니다."],
-    [/(^|\s)않(?= [^하해했한할합되돼됐된될됩])/g,"$1안","움직임을 나타내는 말 앞에는 '안'을 씁니다."],
-    [/지 ?안(?=는|은|았|아[서도요]|습니)/g,"지 않","'-지' 뒤에는 '않'을 씁니다."],
-    [/지않/g,"지 않","'-지'와 '않다'는 띄어 씁니다."],
-    [/(할|될|볼)(?=려[고면는])/g,function(m){return {"할":"하","될":"되","볼":"보"}[m];},"'-려고' 앞에는 'ㄹ'을 덧붙이지 않습니다."],
-    [/([할갈볼될줄올쓸])꺼(?=[야예다니라면고임])/g,"$1 거","소리는 [꺼]로 나도 '거'로 쓰고 띄어 씁니다."],
-    [/(^|\s)([내네])꺼/g,function(m,a,b){return a+b+" 거";},"'것'을 줄인 말은 '거'로 쓰고 띄어 씁니다."],
-    [/(^|[\s은는을할될일던갈볼줄쓸올먹읽인한])거에요/g,"$1거예요","'것이에요'를 줄이면 '거예요'입니다."],
-    [/뭐에요/g,"뭐예요","'무엇이에요'를 줄이면 '뭐예요'입니다."],
-    [/아니예요/g,"아니에요","'아니다'는 '아니에요'로 씁니다."],
-    [/것이예요/g,"것이에요","받침이 있으면 '이에요'로 씁니다."],
-    [/읍니다/g,"습니다","'-습니다'로 씁니다."],
-    [/([있없])슴/g,"$1음","'있음', '없음'으로 씁니다."],
-    [/(^|\s)왠(?=\s)/g,"$1웬","'어찌 된'이라는 뜻이면 '웬'입니다."],
-    [/몇 일/g,"며칠","'며칠'로 씁니다."],
-    [/오랜 ?동안/g,"오랫동안","'오랫동안'으로 씁니다."],
-    [/(^|\s)(?:구지|궂이)(?=\s)/g,"$1굳이","'굳이'로 씁니다."],
-    [/어떡게/g,"어떻게","'어떻게'로 씁니다."],
-    [/어의(?=(?:가|는|도)? ?없)/g,"어이","'어이없다'로 씁니다."],
-    [/떄/g,"때","잘못 누른 글자입니다. '때'로 씁니다."],
-    [/(^|[^색빛])바램/g,"$1바람","'바라다'에서 온 말은 '바람'입니다. 색이 바랜 것이면 그대로 둡니다."],
-    [/([기길]) ?바래/g,"$1 바라","'바라다'이므로 '바라'로 씁니다."],
-    [/설레임/g,"설렘","'설레다'에서 온 말은 '설렘'입니다."],
-    [/설레이(?=[는고며지다])/g,"설레","'설레다'로 씁니다."],
-    [/더 낳은(?= ?(?:방법|생각|삶|세상|미래|결과|선택|사람|내일|사회|글|것))/g,"더 나은","'더 좋다'는 뜻이면 '나은'입니다."],
-    [/((?:병|감기|상처)[이가] )낳/g,"$1낫","병이 없어지는 것은 '낫다'입니다."],
-    [/들어(?=났|난[다 ]|나[는고다지며])/g,"드러","'보이게 되다'는 뜻이면 '드러나다'입니다."],
-    [/뒤쳐(?=[지진졌질])/g,"뒤처","'뒤처지다'로 씁니다."],
-    [/치뤘/g,"치렀","'치르다'이므로 '치렀'입니다."],
-    [/치뤄/g,"치러","'치르다'이므로 '치러'입니다."],
-    [/치루(?=[는고다며기])/g,"치르","'치르다'로 씁니다."],
-    [/([담잠])궜/g,"$1갔","'담그다', '잠그다'이므로 '담갔', '잠갔'입니다."],
-    [/([담잠])궈/g,"$1가","'담그다', '잠그다'이므로 '담가', '잠가'입니다."],
-    [/바꼈/g,"바뀌었","'바뀌었'은 줄여 쓰지 않습니다."],
-    [/사겼/g,"사귀었","'사귀었'은 줄여 쓰지 않습니다."],
-    [/만듬/g,"만듦","'만들다'에서 온 말은 '만듦'입니다."],
-    [/힘듬/g,"힘듦","'힘들다'에서 온 말은 '힘듦'입니다."],
-    [/베품/g,"베풂","'베풀다'에서 온 말은 '베풂'입니다."],
-    [/모잘라/g,"모자라","'모자라다'로 씁니다."],
-    [/모자르(?=[다고지])/g,"모자라","'모자라다'로 씁니다."],
-    [/모자른/g,"모자란","'모자라다'이므로 '모자란'입니다."],
-    [/깜짝 놀랬/g,"깜짝 놀랐","스스로 놀란 것은 '놀랐'입니다."],
-    [/([알걸])맞는/g,"$1맞은","'알맞은', '걸맞은'으로 씁니다."],
-    [/(넉넉|서슴|익숙|생각|깨끗)치(?= ?[않못])/g,"$1지","이 말 뒤에는 '지'를 씁니다."],
-    [/(솔직|꼼꼼|특별)이(?=\s)/g,"$1히","이 말은 '히'로 끝납니다."],
-    [/일찌기/g,"일찍이","'일찍이'로 씁니다."],
-    [/더우기/g,"더욱이","'더욱이'로 씁니다."],
-    [/실증(?=[이을]? ?[나났난내냈])/g,"싫증","싫은 느낌은 '싫증'입니다."],
-    [/안밖/g,"안팎","'안팎'으로 씁니다."],
-    [/통채로/g,"통째로","'통째로'로 씁니다."],
-    [/댓가/g,"대가","'대가'로 씁니다."],
-    [/촛점/g,"초점","'초점'으로 씁니다."],
-    [/갯수/g,"개수","'개수'로 씁니다."],
-    [/헛점/g,"허점","'허점'으로 씁니다."],
-    [/햇님/g,"해님","'해님'으로 씁니다."],
-    [/폐쇠/g,"폐쇄","'폐쇄'로 씁니다."],
-    [/설겆이/g,"설거지","'설거지'로 씁니다."],
-    [/(김치|된장|부대|두부|동태|참치|고추장|청국장)( ?)찌게/g,"$1$2찌개","음식 이름은 '찌개'로 씁니다."],
-    [/떡볶기/g,"떡볶이","'떡볶이'로 씁니다."],
-    [/육계장/g,"육개장","'육개장'으로 씁니다."],
-    [/곱배기/g,"곱빼기","'곱빼기'로 씁니다."],
-    [/눈꼽/g,"눈곱","'눈곱'으로 씁니다."],
-    [/무릎(?=[쓰쓴썼써])/g,"무릅","'무릅쓰다'로 씁니다."],
-    [/빈털털이/g,"빈털터리","'빈털터리'로 씁니다."],
-    [/짜집기/g,"짜깁기","'짜깁기'로 씁니다."],
-    [/닥달/g,"닦달","'닦달'로 씁니다."],
-    [/널부러/g,"널브러","'널브러지다'로 씁니다."],
-    [/움추(?=[리린렸러])/g,"움츠","'움츠리다'로 씁니다."],
-    [/안절부절하/g,"안절부절못하","'안절부절못하다'로 씁니다."],
-    [/삼가하(?=[다고며기는])/g,"삼가","'삼가다'로 씁니다."],
-    [/삼가해(?= ?주)/g,"삼가","'삼가다'이므로 '삼가 주세요'로 씁니다."],
-    [/([가-힣])고싶/g,"$1고 싶","'-고'와 '싶다'는 띄어 씁니다."],
-    [/([는던])것(?=[이은을도과만])/g,"$1 것","'것'은 앞말과 띄어 씁니다."],
-    [/뿐만아니라/g,"뿐만 아니라","'아니라'는 띄어 씁니다."],
-    [/때 마다/g,"때마다","'마다'는 앞말에 붙여 씁니다."],
-    /* 붙여 쓴 말: 조사 뒤에 자주 쓰는 움직임말·상태말이 바로 오면 띄운다 */
-    [/([가-힣]+(?:[을를]))(?=(?:했|한다|하는|하고|하며|하였|하면|합니|해[서요야]|할 |먹[었는고으을습]|읽[었는고으을습어]|보[았고는면며]|봤|본다|봅니|쓰[고는면며]|썼|쓴다|씁니|쓸 |만들|만든|배[우운웠]|느[끼낀꼈]|생각|알[았고게아]|찾[았는고아으]|받[았는고아으]|주[었고는]|줬|준다|듣[고는]|들었|들으|들고|타고|탔|탄다|잡[았고는아]|좋아|싫어|가지고|가졌|가진|던[지졌진]|열[었고어]|닫[았고아]|그[렸린리]|부[르른]|불렀|지키|지켰|위해|위한|통해|통한|따라|향해|떠올|바라|바꾸|바꿨|도와|돕[고는]|잃|잊|얻|이해|표현|사랑|기다|버[리렸린]|입[었고는]|마[시셨신]|깨달|나누|나눴|남[기겼긴]|시작|선택|비교|설명|관찰|발견|정리))/g,"$1 ","'을/를' 뒤는 띄어 씁니다."],
-    [/([가-힣]+(?:에서|에게|에|으로|[이가은는도]))(?=(?:날아(?:다|가|갔|간|온|왔|올)|달려(?:가|갔|간|온|왔|들)|달린다|달렸|뛰어(?:가|갔|간|온|왔|다|놀|들|내)|걸어(?:가|갔|간|온|왔|다)|먹[었는고으을습]|읽[었는고으을습]|있[다었는고으을습어지]|없[다었는고으을습어지]|좋[다았은아고습]|싫[다었은어고습]|많[다았은아고습]|적었|만들|생각[하했한이]|느[끼낀꼈]|알[았게려]|배[우운웠]|공부|살[았고]|산다|웃[었는고으]|울[었고]|운다|아프|아팠|슬프|슬펐|기쁘|기뻤|예쁘|예뻤|예쁜|아름|무섭|무서|재미|어렵|어려|쉽[다게고]|크다|컸다|작[다았은]|높[다았은]|말[했한하]|자고 |잤다|놀[았고]|논다|앉[았아]|피었|핀다|흐[르른]|흘[러렀]|떨어|나타|사라|시작|필요|중요|매우|아주|정말|너무|함께|열심히|다시))/g,function(m,w){
-      return /^(?:어이|사이)$/.test(w)?m:w+" ";},"앞말의 조사 뒤는 띄어 씁니다."],
-    [/(^|[\s"'“‘(])(나는|저는|너는|우리는|그는|그녀는|나를|저를|우리를|내가|제가|네가|우리가)(?=[가-힣]{2})/g,function(m,a,b){
-      var s=arguments[arguments.length-1],n=s.substr(arguments[arguments.length-2]+m.length,2);
-      return /^(?:데|지|족|슴|방|락|죽|요|구|게)/.test(n)?m:a+b+" ";},"'나는', '내가' 같은 말 뒤는 띄어 씁니다."],
-    [/([가-힣]기)때문/g,"$1 때문","'때문'은 앞말과 띄어 씁니다."],
-    [/([할될볼갈올줄쓸]|[었았했겠]을|먹을|읽을|있을|없을)때(?=[가-힣]?(?:[\s.,!?]|$)|마다|부터|까지|에는)/g,"$1 때","'때'는 앞말과 띄어 씁니다."],
-    [/([가-힣][는은던])사람/g,"$1 사람","'사람'은 앞말과 띄어 씁니다."],
-    [/(그리고|그러나|그래서|하지만|그런데|그러면|왜냐하면|따라서)(?![는은도만인])(?=[가-힣]{2})/g,"$1 ","이어 주는 말 뒤는 띄어 씁니다."],
-    [/([다요까죠][.!?])(?=[가-힣])/g,"$1 ","문장이 끝나면 한 칸 띄어 씁니다."],
-    [/나르는 ?(?=새(?![벽로해])|나비|비행기|벌|잠자리|풍선|연[이을])/g,function(m){var n=arguments.length;var b=arguments[n-1].slice(0,arguments[n-2]);return /[을를]\s*$/.test(b)&&!/(하늘|공중|허공)을\s*$/.test(b)?m:"나는 ";},"하늘을 '날다'는 '나는'으로 씁니다. '나르다'는 물건을 옮길 때 씁니다."],
-    [/떠러(?=[지진질져졌뜨트])/g,"떨어","'떨어지다'로 씁니다."],
-    [/([가-힣]) (에서|에게|에는|에도|으로|를|을|에)(?=[\s.,!?]|$)/g,function(m,a,b){return a+b;},"조사는 앞말에 붙여 씁니다."],
-    [/([가-힣]) (에서|에게)(?=[가-힣])/g,function(m,a,b){return a+b+" ";},"조사는 앞말에 붙이고, 뒷말과는 띄어 씁니다."],
-    [/(친구|아버지|어머니|할머니|할아버지|엄마|아빠|동생|선생님|학생|주인공|인물|작가|아이|사람|나비|고양이|강아지)(들?)(이|가|은|는|께서)(?=[가-힣]{2})(?!들|다|라|나|니|었|에|고|며|면|지|야|데|커녕|든|므로|란|자|여|랑)/g,"$1$2$3 ","'이/가', '은/는' 뒤는 띄어 씁니다."],
-    [/(인물|주인공|작가|사람|친구|우리|학생|선생님|작품|사회|자신)의(?=[가-힣]{2})/g,"$1의 ","'의' 뒤는 띄어 씁니다."],
-    [/(비|눈)(가|이)(?=오[기는고면]|온다|왔|올|내리|내렸)/g,"$1$2 ","'이/가' 뒤는 띄어 씁니다."],
-    [/((?:학교|집|방|교실|도서관|공원|병원|회사|바다|산|밖|안|곳)(?:에|으로|로))(?=가[고서는면]|간다|갔|갈|오[고는면]|온다|왔|들어|도착)/g,"$1 ","'에', '로' 뒤는 띄어 씁니다."],
-    [/(읽고|먹고|듣고|만들고|배우고)(?=[가-힣]+[을를이가])/g,"$1 ","이어지는 말은 띄어 씁니다."],
-    [/(있는|없는|좋은|많은|같은|아름다운|새로운|읽은|읽는|먹은|먹는)(?=[가-힣])(?![데지가대다걸게건줄만이법커])/g,"$1 ","꾸며 주는 말 뒤는 띄어 씁니다."],
-    [/([가-힣])앗(?=[다습고는지던으어])/g,function(m,c){return /[빼씨]/.test(c)?m:c+"았";},"지난 일을 나타내는 '-았-'은 'ㅆ' 받침입니다."],
-    [/([가-힣])엇(?=[다습고는지던으어])/g,function(m,c){return c==="무"?m:c+"었";},"지난 일을 나타내는 '-었-'은 'ㅆ' 받침입니다."],
-    [/겟(?=[다습고는지던으어네])/g,"겠","'-겠-'으로 씁니다."],
-    [/(햇|됏|갓|왓|봣|줫|졋|혓|렷|녓|텃|섯)(?=다[\s.,!?고는]|습니)/g,function(m){return {"햇":"했","됏":"됐","갓":"갔","왓":"왔","봣":"봤","줫":"줬","졋":"졌","혓":"혔","렷":"렸","녓":"녔","텃":"텄","섯":"섰"}[m];},"지난 일을 나타내는 받침은 'ㅆ'입니다."],
-    [/([해아어가와봐써돼서])야(?=[할한하했합해돼된되됩됐])(?=(?:할|한다|하는|하고|했|합니|해|돼|된다|되는|되고|됩니|됐))/g,"$1야 ","'-야' 뒤의 '하다', '되다'는 띄어 씁니다."],
-    [/가르켜(?= ?[주줬준])/g,"가르쳐","지식을 알려 주는 것은 '가르치다'입니다."],
-    [/가르키/g,"가리키","손으로 집어 보이는 것은 '가리키다', 지식을 알려 주는 것은 '가르치다'입니다."],
-    [/(^|\s)조은(?=\s)/g,"$1좋은","'좋다'이므로 '좋은'입니다."],
-    [/눈쌀/g,"눈살","'눈살'로 씁니다."],
-    [/(가벼|새로)히/g,"$1이","이 말은 '이'로 끝납니다."],
-    [/꺼꾸로/g,"거꾸로","'거꾸로'로 씁니다."],
-    [/(파|노)랏다/g,"$1랗다","'파랗다', '노랗다'처럼 'ㅎ'을 받칩니다."]
-  ];
-  function findPen(t,keep){
-    var f=[];
-    PEN.forEach(function(p){
-      t.replace(p[0],function(m){
-        var a=arguments,at=a[a.length-2],to=typeof p[1]==="function"?p[1].apply(null,arguments):p[1].replace(/\$(\d)/g,function(z,n){return a[n]||"";});
-        var next=/\S $/.test(to)&&!/\s$/.test(m)?t.slice(at+m.length).match(/^\S{1,6}/):null; /* 띄는 자리가 보이게 뒷말까지 보여 준다 */
-        if(to!==m&&keep.indexOf(at)<0)f.push({at:at,from:m+(next?next[0]:""),to:to+(next?next[0]:""),why:p[2]});
-        return m;
-      });
-    });
-    return f.sort(function(a,b){return a.at-b.at;});
-  }
-  function add(p,tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;p.appendChild(e);return e;}
-  /* 한국어 분석기: 맞춤법 살펴보기를 처음 누를 때 받아 이 기기 안에서만 돌린다(assets/kiwi). 못 받으면 PEN 목록만 쓴다 */
-  var kiwi={state:"",at:0,wait:{},n:0,watch:[],
-    tell:function(){this.watch.forEach(function(f){f();});},
-    start:function(){
-      if(kiwi.state==="load"||kiwi.state==="on")return;
-      kiwi.state="load";kiwi.at=0;
-      var fail=kiwi.fail=function(){clearTimeout(kiwi.dog);kiwi.state="off";kiwi.wait={};if(kiwi.w)kiwi.w.terminate();kiwi.w=null;kiwi.tell();};
-      try{kiwi.w=new Worker("assets/kiwi/spell.js?v=1",{type:"module"});}catch(e){kiwi.state="off";return;}
-      kiwi.w.onerror=fail;
-      kiwi.w.onmessage=function(e){
-        var d=e.data;
-        if("progress" in d){kiwi.at=d.progress;kiwi.watchdog();kiwi.tell();return;}
-        if(d.error){fail();return;}
-        kiwi.state="on";var f=kiwi.wait[d.id];delete kiwi.wait[d.id];if(!Object.keys(kiwi.wait).length)clearTimeout(kiwi.dog);if(f)f(d.found);
-      };
-    },
-    /* 40초 동안 소식이 없으면 그만두고 목록만 쓴다. 단추를 다시 누르면 새로 시작한다 */
-    watchdog:function(){clearTimeout(kiwi.dog);kiwi.dog=setTimeout(function(){kiwi.fail();},kiwi.limit||40000);},
-    ask:function(text,done){kiwi.start();if(!kiwi.w)return;kiwi.watchdog();kiwi.wait[++kiwi.n]=done;kiwi.w.postMessage({id:kiwi.n,text:text});}
-  };
-  /* o: tab 탭 이름, text·sheet·pen·btn 칸 이름, max 넘기면 안 되는 글자 수(없으면 0), after(글자 수) 다시 그린 뒤 할 일 */
+  /* 원고지: 쓴 만큼 늘어나는 원고지에 쓴 그대로 보여 준다. 저장하거나 보내지 않는다. 과제 제출과 생각 남기기가 함께 쓴다 */
+  /* o: tab 탭 이름, text·sheet 칸 이름, after(글자 수) 다시 그린 뒤 할 일 */
   function manuscript(o){
-  var lineText=document.getElementById(o.text),lineSheet=document.getElementById(o.sheet),pen=document.getElementById(o.pen),penOn=false,penKeep=[],deep={text:null,asked:null,found:[]}; /* penKeep: 그대로 두기로 한 자리 */
-  /* 목록에서 찾은 것에 분석기가 찾은 것을 더한다. 겹치면 목록을 따른다 */
-  function look(){
-    var v=lineText.value,f=findPen(v,penKeep);
-    if(!v.trim())return f;
-    if(deep.text!==v){
-      if(deep.asked!==v&&kiwi.state!=="off"){deep.asked=v;kiwi.ask(v,function(r){if(lineText.value!==v)return;deep.text=v;deep.found=r;if(penOn)drawLine();});}
-      return f;
+    var lineText=document.getElementById(o.text),lineSheet=document.getElementById(o.sheet);
+    function drawLine(){
+      var cols=getComputedStyle(lineSheet).gridTemplateColumns.split(" ").length,out=[],n=0;
+      if(cols<2)return; /* 다른 탭을 보고 있을 때 */
+      /* 원고지 쓰는 법: 문단 첫 칸은 비우고, 줄 첫 칸에는 띄어쓰기와 마침표·쉼표를 두지 않는다 */
+      if(lineText.value)out.push("");
+      Array.from(lineText.value).forEach(function(c){
+        var first=out.length%cols===0;n++;
+        if(c==="\n"){while(out.length%cols)out.push("");out.push("");}
+        else if(first&&c===" ")return;
+        else if(first&&/[.,]/.test(c))out[out.length-1]+=c;
+        else out.push(c);
+      });
+      var at=out.length,total=Math.max(cols*3,(Math.floor(at/cols)+1)*cols);
+      while(lineSheet.children.length<total)lineSheet.appendChild(document.createElement("i"));
+      while(lineSheet.children.length>total)lineSheet.removeChild(lineSheet.lastChild);
+      Array.prototype.forEach.call(lineSheet.children,function(c,i){
+        c.textContent=out[i]||"";
+        c.className=i===at?"at":(out[i]||"").length>1&&/[.,]$/.test(out[i])?"two":"";
+      });
+      if(o.after)o.after(n);
     }
-    var bare=function(x){return x.from.replace(/\s/g,"")===x.to.replace(/\s/g,"");};
-    /* 띄어쓰기는 낱말을 통째로 보는 분석기를 앞세운다 */
-    f=f.filter(function(y){return !bare(y)||!deep.found.some(function(x){return bare(x)&&x.at<y.at+y.from.length&&y.at<x.at+x.from.length;});});
-    deep.found.forEach(function(x){
-      if(penKeep.indexOf(x.at)<0&&!f.some(function(y){return x.at<y.at+y.from.length&&y.at<x.at+x.from.length;}))f.push(x);
-    });
-    return f.sort(function(a,b){return a.at-b.at;});
-  }
-  function penSay(found){
-    if(!lineText.value.trim())return "글을 먼저 써 주세요.";
-    var n=found.length?"살펴볼 곳이 "+found.length+"군데 있습니다. 고칠지 직접 골라 보세요.":"";
-    if(kiwi.state==="off")return (n||"더 살펴볼 곳을 찾지 못했습니다.")+" 분석기를 불러오지 못해 자주 틀리는 표현만 찾았습니다.";
-    if(deep.text!==lineText.value)return (n?n+" ":"")+(kiwi.state==="load"?"맞춤법 분석기를 준비하고 있습니다("+kiwi.at+"%). 처음 한 번은 시간이 걸립니다.":"살펴보고 있습니다.");
-    return n||"더 살펴볼 곳을 찾지 못했습니다. 놓친 곳이 있을 수 있으니 한 번 더 읽어 보세요.";
-  }
-  kiwi.watch.push(function(){
-    if(!penOn)return;
-    if(kiwi.state==="off"){deep.asked=null;drawLine();return;}
-    var m=pen.querySelector(".pen-msg");if(m)m.textContent=penSay(findPen(lineText.value,penKeep));
-  });
-  function drawPen(found){
-    pen.hidden=!penOn;pen.textContent="";
-    if(!penOn)return;
-    add(pen,"p",penSay(found),"pen-msg");
-    var ul=add(pen,"ul","");
-    found.forEach(function(x){
-      var li=add(ul,"li",""),w=add(li,"div","","w");
-      add(w,"del",x.from);add(w,"b",x.to);add(w,"small",x.why);
-      add(li,"button","고치기","fix").onclick=function(){
-        if(lineText.value.substr(x.at,x.from.length)!==x.from){drawLine();return;} /* 그사이 글이 바뀌었으면 다시 찾는다 */
-        var v=lineText.value.slice(0,x.at)+x.to+lineText.value.slice(x.at+x.from.length);
-        if(o.max&&v.length>o.max){w.lastChild.textContent="고치면 "+o.max+"자를 넘습니다. 글을 조금 줄인 뒤 다시 살펴보세요.";return;}
-        penKeep=penKeep.map(function(p){return p>x.at?p+x.to.length-x.from.length:p;});lineText.value=v;oldReceipt();drawLine();
-      };
-      add(li,"button","그대로 두기").onclick=function(){penKeep.push(x.at);drawLine();};
-    });
-  }
-  function drawLine(){
-    var cols=getComputedStyle(lineSheet).gridTemplateColumns.split(" ").length,out=[],bad=[],n=0,pos=0;
-    if(cols<2)return; /* 다른 탭을 보고 있을 때 */
-    var found=penOn?look():[];
-    /* 원고지 쓰는 법: 문단 첫 칸은 비우고, 줄 첫 칸에는 띄어쓰기와 마침표·쉼표를 두지 않는다 */
-    if(lineText.value)out.push("");
-    Array.from(lineText.value).forEach(function(c){
-      var i=pos,first=out.length%cols===0;n++;pos+=c.length;
-      if(c==="\n"){while(out.length%cols)out.push("");out.push("");}
-      else if(first&&c===" ")return;
-      else if(first&&/[.,]/.test(c))out[out.length-1]+=c;
-      else{if(c!==" "&&found.some(function(x){return i>=x.at&&i<x.at+x.from.length;}))bad[out.length]=1;out.push(c);}
-    });
-    var at=out.length,total=Math.max(cols*3,(Math.floor(at/cols)+1)*cols);
-    while(lineSheet.children.length<total)lineSheet.appendChild(document.createElement("i"));
-    while(lineSheet.children.length>total)lineSheet.removeChild(lineSheet.lastChild);
-    Array.prototype.forEach.call(lineSheet.children,function(c,i){
-      c.textContent=out[i]||"";
-      c.className=(i===at?"at":(out[i]||"").length>1&&/[.,]$/.test(out[i])?"two":"")+(bad[i]?" bad":"");
-    });
-    if(o.after)o.after(n);
-    drawPen(found);
-  }
-  lineText.addEventListener("input",function(){penOn=false;drawLine();});
-  document.getElementById(o.btn).addEventListener("click",function(){if(kiwi.state==="off")kiwi.state="";penOn=true;penKeep=[];deep.asked=null;drawLine();});
-  window.addEventListener("resize",drawLine);
-  window.addEventListener("popstate",function(){setTimeout(drawLine,0);});
-  document.querySelectorAll('[data-tab="'+o.tab+'"]').forEach(function(b){b.addEventListener("click",drawLine);});
-  drawLine();
-  return function(){penOn=false;drawLine();};
-  }
-  manuscript({tab:"note",text:"lineText",sheet:"lineSheet",pen:"pen",btn:"penBtn",max:300,after:function(n){document.getElementById("lineCount").textContent=n;}});
-  var drawTask=manuscript({tab:"submit",text:"taskText",sheet:"taskSheet",pen:"taskPen",btn:"taskPenBtn",max:0,after:taskGauge});
+    lineText.addEventListener("input",drawLine);
+    window.addEventListener("resize",drawLine);
+    window.addEventListener("popstate",function(){setTimeout(drawLine,0);});
+    document.querySelectorAll('[data-tab="'+o.tab+'"]').forEach(function(b){b.addEventListener("click",drawLine);});
+    drawLine();
+    return drawLine;
+  }  manuscript({tab:"note",text:"lineText",sheet:"lineSheet",after:function(n){document.getElementById("lineCount").textContent=n;}});
+  var drawTask=manuscript({tab:"submit",text:"taskText",sheet:"taskSheet",after:taskGauge});
 
   /* 생활기록부 길잡이 */
   /* 2026 학교생활기록부 기재요령(고) 208쪽 영역별 최대 글자수. 해마다 바뀌므로 새 학년도에 확인할 것 */
@@ -1173,7 +1079,7 @@ footer b{color:var(--ink)}
       if(kind===b.getAttribute("data-kind"))return;
       kind=b.getAttribute("data-kind");
       document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
-      document.getElementById("guideLabel").textContent=kind+" 문장 붙여넣기";stats();
+      document.getElementById("guideLabel").textContent=kind+" 문장 붙여넣기";document.getElementById("orderKind").textContent=kind;document.querySelectorAll(".crit").forEach(function(x){x.hidden=x.getAttribute("data-for")!==kind;});stats();
     });
   });
   /* 3.5 같은 소수점에서는 문장을 나누지 않는다 */
@@ -1188,8 +1094,6 @@ footer b{color:var(--ink)}
     document.getElementById("stSents").textContent=t.trim()?s:0;
   }
   guideText.addEventListener("input",stats); stats();
-  /* 맞춤법을 고쳐 글이 바뀐 때에만 지난 점검 결과를 지운다 */
-  var guideSeen="",drawGuide=manuscript({tab:"guide",text:"guideText",sheet:"guideSheet",pen:"guidePen",btn:"guidePenBtn",max:0,after:function(){if(guideText.value!==guideSeen){guideSeen=guideText.value;stats();}}});
 
   document.getElementById("sampleBtn").addEventListener("click",function(){
     var samples={
@@ -1199,8 +1103,82 @@ footer b{color:var(--ink)}
       "진로활동":"진로 탐색 활동에 열심히 참여함. 자신의 꿈에 대해 적극적으로 조사하고 발표하여 뛰어난 모습을 보임."
     };
     guideText.value=samples[kind];
-    drawGuide();
+    stats();
   });
+
+  /* 세특 첨삭 기준 다섯 가지(욕망왕님 26.12.23). 학생 글과 맞는지는 기계가 알 수 없어 교사가 확인하도록 묻는다 */
+  function hits(t,list){return list.filter(function(w){return t.indexOf(w)>-1;});}
+  function quote(list){return "「"+list.join("」, 「")+"」";}
+  var DID=["읽고","읽은","읽으","발표","토론","조사","작성","실습","제작","인용","낭독","글을 씀","글을 써","설명","재구성","정리","인터뷰","만듦","만들"];
+  var THOUGHT=["질문","의문","근거","이유","비교","분석","해석","판단","관점","적용","고쳐","수정","깨달","연결","반박","추론","파악","발견","으로 보고","로 보고","새롭게","의미를","까닭"];
+  var STOCK=["열심히","적극적","훌륭","뛰어난","뛰어나","우수","탁월","모범적","성실","돋보","인상적","남다른","풍부한","깊이 있는","다양한","기대됨","잠재력","최선을 다"];
+  var SKILL=["이해력","사고력","표현력","분석력","논리력","창의력","창의성","해결력","어휘력","통찰력","탐구력","독해력","능력","역량","소양"];
+  function checkFive(t,items){
+    var put=function(cls,title,body){items.push({cls:cls,title:title,body:body});};
+    var bare=SKILL.reduce(function(a,w){return a.split(w).join("");},t); /* '분석력'의 '분석'을 생각한 과정으로 세지 않는다 */
+    var did=hits(bare,DID),th=hits(bare,THOUGHT),stock=hits(t,STOCK),skill=hits(t,SKILL);
+    if(did.length&&th.length)put("good","1. 구체적인 경험과 사고 과정","한 일("+quote(did)+")과 생각한 과정("+quote(th)+")을 나타내는 말이 모두 있습니다. 어떤 작품이나 자료였는지, 생각이 어떻게 이어졌는지도 드러나는지 보세요.");
+    else put("ask","1. 구체적인 경험과 사고 과정",(did.length?"한 일을 나타내는 말은 있지만, 생각한 과정을 나타내는 말은 찾지 못했습니다.":th.length?"생각한 과정을 나타내는 말은 있지만, 무엇을 했는지는 찾지 못했습니다.":"한 일과 생각한 과정을 나타내는 말을 찾지 못했습니다.")+" 무엇을 읽고, 어떤 질문을 하고, 어떤 근거로 판단했는지 보이나요?");
+    put("ask","2. 작성한 글에서 확인되는 역량만",(skill.length?"평가한 역량: "+quote(skill)+". ":"")+"학생이 낸 글에서 근거가 되는 구절을 찾을 수 있나요? 찾을 수 없는 평가는 빼세요. 이 화면은 학생 글을 보지 못하므로 선생님이 직접 확인해야 합니다.");
+    if(stock.length)put("ask","3. 상투적인 칭찬과 추상적인 표현","누구에게나 쓸 수 있는 말: "+quote(stock)+". 이 학생에게서만 본 장면이 있나요?");
+    else put("good","3. 상투적인 칭찬과 추상적인 표현","흔히 쓰는 칭찬 표현을 찾지 못했습니다. 다른 학생에게 붙여도 말이 되는 문장이면 이 학생만의 내용으로 바꾸세요.");
+    var b=bytes(guideText.value),max=LIMIT[kind][0]*3,over=b-max;
+    if(over>0)put("warn","4. 줄여도 학생 고유의 특성은 그대로",(stock.length?"먼저 줄일 말: "+quote(stock)+". ":"겹치는 말과 꾸미는 말부터 줄이세요. ")+"학생이 던진 질문, 고른 근거, 생각이 바뀐 대목은 남기세요.");
+    else put("good","4. 줄여도 학생 고유의 특성은 그대로","지금은 줄이지 않아도 됩니다. 줄일 때는 칭찬하는 말부터 빼고, 학생이 던진 질문과 고른 근거는 남기세요.");
+    put(over>0?"warn":"good","5. 나이스 바이트 제한",b.toLocaleString("ko-KR")+" / "+max.toLocaleString("ko-KR")+"바이트입니다. "+(over>0?over.toLocaleString("ko-KR")+"바이트 넘었으니 한글로 약 "+Math.ceil(over/3)+"자를 줄여야 합니다.":"제한 안에 있습니다.")+" 공통과목은 1학기와 2학기를 합친 바이트로 보세요.");
+  }
+
+  /* 행동특성 및 종합의견 작성 기준(욕망왕님 26.12.23). 관찰 근거가 있는지는 담임교사만 알 수 있어 묻는다 */
+  function checkBehavior(t,items){
+    var put=function(cls,title,body){items.push({cls:cls,title:title,body:body});};
+    var stock=hits(t,STOCK.concat(["배려심","책임감","밝고","예의 바르","잘 어울","교우관계가 원만","성격이 원만","원만한 성격","원만한 교우","모범"]));
+    if(stock.length)put("ask","구체성 · 진정성","성격이나 태도를 평가한 말: "+quote(stock)+". 그렇게 본 행동이 바로 곁에 적혀 있나요? 없으면 행동으로 바꾸세요. 예: '배려심이 깊음' 대신, 말하지 못하는 친구에게 먼저 생각을 물어본 일.");
+    else put("good","구체성 · 진정성","흔히 쓰는 칭찬 표현을 찾지 못했습니다. 행동이 머릿속에 그려지는지 한 번 더 읽어 보세요.");
+    /* 한 문장에 모든 기준을 담을 수는 없으므로, 보이지 않는 기준은 지적하지 않고 묻는다 */
+    var last=hits(" "+t,["꾸준히","평소","매일","날마다","습관","때마다","항상"," 늘 ","반복"]),grow=hits(t,["학기 초","처음에는","점차","달라진","달라짐","나아진","나아짐","변화","개선"]);
+    if(last.length||grow.length)put("good","지속성 · 성장성","이어지는 모습이나 변화를 나타내는 말: "+quote(last.concat(grow))+". 실제로 여러 번 본 일인지 확인하세요.");
+    else put("ask","지속성 · 성장성","한 번 본 일인가요, 자주 본 모습인가요? 일상에서 되풀이해 본 행동이나 학기 초와 달라진 모습이 있으면 적어 보세요.");
+    put("ask","관계성 · 자발성 · 공동체 기여","친구, 교사, 학급과 어떻게 지냈는지, 그 학생이 스스로 한 일인지, 주변에 어떤 영향을 주었는지 보이나요? 모두 담을 필요는 없습니다. 본 일이 없으면 지어내지 마세요.");
+    var claim=hits(t,["신뢰를 얻","신뢰를 받","분위기 조성","분위기를","리더십","귀감","모범이 되"]);
+    if(claim.length)put("ask","근거 없이 쓰기 쉬운 표현",quote(claim)+": 실제로 본 일이 함께 적혀 있나요?");
+    var guess=hits(t,["가정환경","가정 형편","부모","외로","상처","속마음","불안해","우울","때문인지","듯함","것으로 보임","것으로 짐작"]);
+    if(guess.length)put("ask","객관성",quote(guess)+": 직접 확인한 내용인가요? 감정, 동기, 가정환경을 짐작한 것은 아닌가요?");
+    var trait=hits(t,["내성적","내향적","소극적","조용하","조용한 성격","조용한 학생","조용한 편","산만","말수가 적"]);
+    if(trait.length)put("ask","조용함과 부족한 점",quote(trait)+": 조용한 성격은 부족한 점이 아닙니다. 그 학생이 한 행동이나 실제로 달라진 과정이 보이나요?");
+    var b=bytes(guideText.value),max=LIMIT[kind][0]*3,over=b-max;
+    put(over>0?"warn":"good","나이스 바이트 제한",b.toLocaleString("ko-KR")+" / "+max.toLocaleString("ko-KR")+"바이트입니다. "+(over>0?"한글로 약 "+Math.ceil(over/3)+"자를 줄여야 합니다. 칭찬하는 말부터 빼고 행동은 남기세요.":"제한 안에 있습니다. 관찰한 것이 없으면 분량을 억지로 채우지 마세요."));
+    put("ask","가장 중요한 질문","학생이 훗날 읽었을 때 자신을 세심하게 관찰해 주었다고 느낄 수 있나요? 이름을 가려도 누구인지 알아볼 수 있나요?");
+  }
+
+  /* 자율·자치활동과 진로활동(욕망왕님 26.12.23, 기재요령 82~85쪽) */
+  function checkActivity(t,items,career){
+    var put=function(cls,title,body){items.push({cls:cls,title:title,body:body});};
+    var stock=hits(t,STOCK);
+    if(stock.length)put("ask","누구에게나 쓸 수 있는 말",quote(stock)+". 이 학생이 실제로 한 일이 함께 보이나요?");
+    else put("good","누구에게나 쓸 수 있는 말","흔히 쓰는 칭찬 표현을 찾지 못했습니다. 이름을 가려도 이 학생의 글인지 한 번 더 보세요.");
+    if(career){
+      put("ask","관심의 계기와 탐색 과정","무엇을 계기로 관심을 가졌고, 무엇을 궁금해했고, 무엇을 알아보았는지 보이나요? 달라진 생각이 있으면 그 까닭도 적으세요.");
+      if(/결정하지 못|정하지 못|미정|찾아가는/.test(t))put("ask","진로를 정하지 못한 학생","정하지 못했다는 말보다 흥미를 느낀 일, 좋아하는 활동, 견주어 본 직업을 적어 보세요.");
+      if(/계획|예정|포부|다짐|하겠다/.test(t))put("ask","한 일과 할 일","실제로 한 일과 앞으로의 계획이 나뉘어 있나요?");
+    }else{
+      put("ask","실제 역할과 생각","활동 이름이 아니라 이 학생이 맡아서 한 일이 보이나요? 무엇을 문제로 보았는지, 생각이 어떻게 달라졌는지 가운데 두드러진 것을 살리세요.");
+      if(/회장|반장|임원|(^|[^가-힣]|[가-힣]{2})부장(?!품)/.test(t))put("ask","임원 기록","전교, 학년, 학급 가운데 무엇인지와 재임기간을 괄호 안에 적었나요? (기재요령 83쪽)");
+      if(/축제/.test(t))put("ask","학교 축제","축제 이름처럼 재학 학교를 알 수 있는 말은 쓸 수 없습니다. (기재요령 19쪽)");
+    }
+    if(/특강|강사|강연/.test(t))put("ask","강사와 기관 이름","강사, 대학, 회사 이름은 쓸 수 없습니다. 교육청 같은 교육관련기관은 쓸 수 있습니다. (기재요령 19쪽)");
+    if(/논문|자율탐구|연구 ?보고서|탐구 ?보고서/.test(t))put("ask","자율탐구활동","자율탐구활동이라면 제목, 연구 주제, 참여 인원, 걸린 시간은 쓸 수 없고 학생의 특성만 쓸 수 있습니다. (기재요령 82쪽)");
+    var b=bytes(guideText.value),max=LIMIT[kind][0]*3,over=b-max;
+    put(over>0?"warn":"good","나이스 바이트 제한",b.toLocaleString("ko-KR")+" / "+max.toLocaleString("ko-KR")+"바이트입니다. "+(over>0?"한글로 약 "+Math.ceil(over/3)+"자를 줄여야 합니다. 상투적인 마무리부터 빼고 경험, 질문, 행동은 남기세요.":"제한 안에 있습니다."));
+  }
+  /* 모든 영역 공통: 추상적인 말은 답이 글 안에 있을 때만 남긴다 */
+  var ASK=[[/경험(과|을) 연결/,"구체적으로 어떤 경험인가?"],[/관심을 (가지게|갖게|가짐)|관심이 높/,"무엇을 계기로 관심을 가졌는가?"],[/깊이 있(게|는)|깊은 관심/,"무엇을 어디까지 알아보았는가?"],[/다양한 자료/,"어떤 자료에서 어떤 정보를 얻었는가?"],[/비판적/,"무엇에 의문을 제기했고 그 근거는 무엇인가?"],[/문제 ?해결 ?(력|능력)/,"어떤 문제에 어떤 방법을 적용했는가?"],[/적극적/,"실제로 무엇을 했는가?"],[/협력적|협력하는/,"누구와 어떻게 협력했는가?"],[/리더십/,"구성원의 참여와 행동에 어떤 영향을 주었는가?"],[/인식(이|을|의) ?(변화|바꾸|바뀌|개선)|심각성을 인식/,"이전 생각과 이후 생각은 어떻게 다른가?"],[/(진로|꿈)(를|을) 구체화/,"이전에는 몰랐던 무엇을 알게 되었는가?"],[/(역량|태도|능력)(을|를) (함양|기름|기르|이해)/,"구체적으로 무엇을 어떻게 길렀는가?"],[/성장하는 모습|성장함/,"무엇이 이전과 달라졌는가?"]];
+  function checkCommon(t,items){
+    var q=[];
+    ASK.forEach(function(x){if(/관심을/.test(x[0].source)&&/계기로|계기가/.test(t))return;var m=t.match(new RegExp("(?:"+x[0].source+")[가-힣]*"));if(m)q.push("「"+m[0]+"」 "+x[1]);});
+    if(q.length)items.push({cls:"ask",title:"글 안에 답이 있어야 하는 말",body:q.join(" ")+" 답이 없으면 지우거나 확인되는 사실만 쓰세요."});
+    var big=(t.match(/꾸준히 실천|문제를 해결함|확정함|중재함|중재하|심층적|심층 |주도함|주도적/g)||[]).filter(function(x,i,a){return a.indexOf(x)===i;});
+    if(big.length)items.push({cls:"ask",title:"사실보다 크게 쓰지 않았는지",body:quote(big)+". 다짐을 실천으로, 제안을 해결로, 참여를 주도로 바꾸어 적은 것은 아닌가요? 확인한 만큼만 쓰세요."});
+  }
 
   var logCount=0;
   document.getElementById("checkBtn").addEventListener("click",function(){
@@ -1210,16 +1188,13 @@ footer b{color:var(--ink)}
       box.innerHTML="<li class='warn'><b>문장이 비어 있습니다</b>첨삭받을 "+kind+" 문장을 먼저 붙여넣어 주세요.</li>";
       return;
     }
-    var items=[];
-    var vague=["열심히","적극적으로","훌륭","뛰어난","우수","모범적","성실","밝고","잘 어울","책임감 있게"];
-    var found=vague.filter(function(w){return t.indexOf(w)>-1;});
-    if(found.length)items.push({cls:"warn",title:"근거 없는 평가 표현 "+found.length+"개",body:"「"+found.join("」, 「")+"」 같은 말은 관찰 장면으로 바꿔야 합니다. 무엇을 읽고, 어떤 질문을 하고, 어떻게 고쳐 썼는지를 적으세요."});
-    var evidence=["근거","질문","분석","비교","인용","발표","토론","작성","수정","고쳐","설명","제시","조사","탐구"];
-    var ev=evidence.filter(function(w){return t.indexOf(w)>-1;});
-    if(ev.length)items.push({cls:"good",title:"구체적 활동 동사가 있습니다",body:"「"+ev.join("」, 「")+"」가 들어가 있어 관찰 근거로 읽힙니다. 여기에 작품명·자료명·수치를 붙이면 더 단단해집니다."});
-    else items.push({cls:"warn",title:"구체적 활동이 보이지 않습니다",body:"분석·비교·질문·발표·고쳐 쓰기처럼 학생이 실제로 한 일을 동사로 적어 주세요."});
+    var items=[],beh=kind==="행동특성 및 종합의견";
+    if(beh)checkBehavior(t,items);
+    else if(kind==="과목별 세부능력 및 특기사항")checkFive(t,items);
+    else checkActivity(t,items,kind==="진로활동");
+    checkCommon(t,items);
     var caution=["부모","가정환경","학원","사교육","수상","대회","1등","최고","완벽"];
-    var cf=caution.filter(function(w){return t.indexOf(w)>-1;});
+    var cf=caution.filter(function(w){return t.replace(/대회의실/g,"").indexOf(w)>-1&&!(beh&&(w==="부모"||w==="가정환경"));}); /* 행동특성은 객관성에서 이미 묻는다 */
     if(cf.length)items.push({cls:"warn",title:"기재 주의 표현 확인",body:"「"+cf.join("」, 「")+"」는 기재요령에서 제한될 수 있는 표현입니다. 해당 연도 요령을 확인하고 빼거나 바꿔 쓰세요."});
     var sents=sentences(t);
     /* 명사형은 끝 글자 받침이 ㅁ(함, 씀)이나 ㄻ(만듦, 이끎)이다. 받침만 같은 이름씨는 뺀다 */
@@ -1230,9 +1205,6 @@ footer b{color:var(--ink)}
     });
     if(badEnd.length)items.push({cls:"warn",title:"종결어미 점검",body:"생활기록부는 명사형 종결(~함, ~임)이 원칙입니다. "+badEnd.length+"개 문장의 끝을 확인하세요."});
     else items.push({cls:"good",title:"명사형으로 끝났습니다",body:"끝 글자의 받침으로 본 결과입니다. 문맥이 자연스러운지는 한 번 더 읽어 보세요."});
-    var over=bytes(guideText.value)-LIMIT[kind][0]*3;
-    if(over>0)items.push({cls:"warn",title:"분량을 넘었습니다",body:"기준 "+(LIMIT[kind][0]*3).toLocaleString("ko-KR")+"바이트보다 "+over.toLocaleString("ko-KR")+"바이트 많습니다. 한글로 약 "+Math.ceil(over/3)+"자를 줄여야 합니다."});
-    if(t.length<80)items.push({cls:"warn",title:"분량이 짧습니다",body:"지금 "+Array.from(t).length+"자입니다. 활동 과정과 변화가 드러나도록 장면을 한두 개 더 넣어 보세요."});
     items.forEach(function(it){
       var li=document.createElement("li");li.className=it.cls;
       var b=document.createElement("b");b.textContent=it.title;
