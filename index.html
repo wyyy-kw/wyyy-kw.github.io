@@ -273,6 +273,7 @@ textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;bac
 .paper mark,.key mark{background:#eadcfa;color:#4d2580;padding:1px 3px;border-radius:3px}
 .key{margin:12px 0 0;font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 14px}.key[hidden]{display:none}
 .fullsize{margin:8px 0 0;font-weight:700}.fullsize:empty{display:none}.fullsize.over{color:var(--err)}
+.sent .std{margin:8px 0 14px;padding:8px 12px;border-left:4px solid #0f6b4a;background:#f1f8f4;font-size:.95rem}.sent .std b{margin-right:8px;color:#0f6b4a}
 #fullWhy h4{margin:18px 0 6px}#fullWhy .hint{margin:12px 0 0}
 .why{margin:0;padding-left:1.3em}.why li{margin:6px 0}
 @media (min-width:1000px){
@@ -397,8 +398,7 @@ html{--bar:80px;scroll-padding-top:var(--bar)}
 .topbar{position:sticky;top:0;z-index:55;height:var(--bar);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 max(20px,env(safe-area-inset-right)) 0 20px;background:var(--paper);border-bottom:2px solid var(--ink)}
 .topbar p{margin:0;color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.35}
 .mail-open{flex:none;display:flex;align-items:center;gap:4px;height:100%;padding:0;border:0;background:none;color:#17201c;cursor:pointer}
-.mail-open b{padding:7px 14px;border:2px solid var(--ink);border-radius:4px;background:#ffc91f;font-weight:700;font-size:1.05rem;line-height:1.3}
-.mail-open:hover b{background:#ffd95c}
+.mail-open:hover .mail3d{transform:scale(1.08)}
 .mail3d{display:flex;align-items:center;justify-content:center;width:92px;height:76px}
 .mail3d canvas{display:none;width:100%;height:100%}
 .mail3d svg{width:52px;height:52px}
@@ -424,7 +424,7 @@ dialog.mail::backdrop{background:none}
 </style>
 </head>
 <body data-view="about">
-<div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span><b>우체통</b></button></div>
+<div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen" aria-label="우체통 열기" title="우체통"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span></button></div>
 <div class="layout">
 
   <!-- ================= 왼쪽 세로 메뉴 ================= -->
@@ -1278,7 +1278,7 @@ dialog.mail::backdrop{background:none}
   });
 
   /* 세특 첨삭 기준 다섯 가지(욕망왕님 26.12.23). 학생 글과 맞는지는 기계가 알 수 없어 교사가 확인하도록 묻는다 */
-  function hits(t,list){return list.filter(function(w){return t.indexOf(w)>-1;});}
+  function hits(t,list){t=t.replace(/\[능력단위[^\]]*\]/g,"");return list.filter(function(w){return t.indexOf(w)>-1;});}
   function quote(list){return "「"+list.join("」, 「")+"」";}
   var DID=["읽고","읽은","읽으","발표","토론","조사","작성","실습","제작","인용","낭독","글을 씀","글을 써","설명","재구성","정리","인터뷰","만듦","만들"];
   var THOUGHT=["질문","의문","근거","이유","비교","분석","해석","판단","관점","적용","고쳐","수정","깨달","연결","반박","추론","파악","발견","으로 보고","로 보고","새롭게","의미를","까닭"];
@@ -1475,6 +1475,41 @@ dialog.mail::backdrop{background:none}
         "직업을 고를 때 [다른 사람에게 바로 도움이 되는지를] 중요하게 여긴다고 밝히고 [다친 친구를 보건실에 데려다준 경험을] 까닭으로 듦."]
     ]
   };
+  /* 미용: 교육과정 별책 26의 성취기준과 네일 학습모듈에서 만든 예시. [찾는 말, 예시 3, 종류, 관련 성취기준] */
+  var BEAUTY=[
+    [/^(?!.*(조리|요리|식품|식재료|급식|주방|도마|행주|제과|제빵|간호|의료|병원|수돗물|정수|상처|실험|축산)).*((소독|미용 ?기구).*(분류|구분)|(분류|구분).*(소독|미용 ?기구))/,"기구를 나누는 활동에서 [일회용 우드스틱과 다시 쓰는 니퍼를 구분하고] [섞어 두면 감염이 생길 수 있다는 까닭을 들어] [보관함을 따로 두자고] 제안함.","위생","일회용 네일 용품을 위생적으로 관리할 수 있다. (네일 01-03-03)"],
+    [/^(?!.*(조리|요리|식품|식재료|급식|주방|도마|행주|제과|제빵|간호|의료|병원|수돗물|정수|상처|실험|축산)).*((소독|위생).*점검|점검.*(소독|위생))/,"소독 실습에서 [씻지 않은 기구를 소독기에 넣으려던 것을 점검표를 보다가] 발견하고 [세척을 먼저 하도록 순서를 고쳐] [소독한 기구와 쓴 기구를 나누어] 정리함.","위생","위생 점검표에 따라 미용 기구의 소독 상태를 점검하고 정리할 수 있다. (네일 01-03-04)"],
+    [/^(?!.*(조리|요리|식품|식재료|급식|주방|도마|행주|제과|제빵|간호|의료|병원|수돗물|정수|상처|실험|축산)).*소독/,"소독 방법을 정리하며 [금속 도구와 타월이 열과 물에 견디는 정도를 견주어 보고] [각각에 알맞은 소독법을 고른 까닭을] 설명함.","위생","소독의 정의, 소독법의 종류와 특성을 파악하여 미용업소에서 소독하고자 하는 대상에 알맞은 소독법을 설명할 수 있다. (미전 02-04)"],
+    [/(네일 ?랩|랩 ?네일|(^|\s)랩[을 ]|네일.*실크).*재단|재단.*(네일 ?랩|랩 ?네일)/,"랩 네일 실습에서 [네일 랩의 옆이 모자란 것을] 발견하고 [양쪽 스트레스 포인트의 폭을 재지 않았기 때문이라고] 판단하여 [아래쪽을 더 넓은 사다리꼴로] 다시 재단함.","실습","자연 네일 크기에 따라 네일 랩의 폭과 길이를 측정할 수 있다. (네일 10-01-01)"],
+    [/(네일 ?랩|랩 ?네일|네일.*실크|실크.*네일).*(접착|기포|붙)|네일.*기포/,"네일 랩을 붙이는 실습에서 [가운데가 들뜬 까닭을 살펴] [접착면을 손으로 만져 접착력이 떨어졌다고] 판단하고 [뒷면 종이를 반만 떼어 붙이는 방법으로] 바꿈.","실습","네일 랩에 기포가 들어가지 않도록 네일 표면에 접착할 수 있다. (네일 10-02-01)"],
+    [/랩 ?네일|네일 ?랩|네일.*실크|실크.*네일|필러 ?파우더/,"길이를 연장하는 실습에서 [주변 피부에 묻은 필러 파우더를 우드스틱으로 먼저 정리하고] [접착제와 필러 파우더를 부위별로 나누어 적용하며] [얇은 곳을 찾아 두께를] 조절함.","실습","고객의 요구에 따라 프리에지의 길이를 연장할 수 있다. (네일 10-03-01)"],
+    [/(^|\s)젤.*(프렌치|스마일)|(프렌치|스마일).*\s젤/,"젤 프렌치 스컬프처에서 [스마일 라인의 양 끝 높이가 다른 것을] 발견하고 [한 번 경화한 뒤 낮은 쪽에 화이트 젤을 보태고] [다시 경화하여 양쪽 높이를] 맞춤.","실습","화이트 젤로 스마일 라인을 조형할 수 있다. (네일 11-03-02)"],
+    [/(^|\s)젤 ?(네일|원톤|스컬프처|램프|화장물|브러시|클렌저)|큐어링|(^|\s)젤.*경화/,"젤 네일 실습에서 [옆면이 덜 굳은 것을] 발견하고 [램프의 작동 상태와 손의 위치를 차례로 점검한 뒤] [다시 경화하여 스트레스 포인트 양옆까지 고르게 굳었는지] 확인함.","실습","젤 램프 기기를 이용하여 인조 네일을 경화할 수 있다. (네일 11-02-03)"],
+    [/아크릴.*(프렌치|스마일)|(프렌치|스마일).*아크릴/,"아크릴 프렌치 스컬프처에서 [스마일 라인의 좌우가 맞지 않는 것을] 찾아 [브러시 끝부분으로 양쪽을 번갈아 다듬고] [앞서 만든 것과 나란히 놓아 달라진 점을] 설명함.","실습","화이트 아크릴 파우더로 스마일 라인을 조형할 수 있다. (네일 12-03-01)"],
+    [/(3D|입체).*(네일|아크릴 ?(화장물|파우더|볼))|네일.*(3D|입체|조형물)/,"3D 입체 네일아트에서 [따로 만든 꽃 모양 조형물이 쉽게 떨어지는 까닭을 살펴] [밑면과 네일 사이에 틈이 있다는 점을] 찾고 [접착제를 다시 골라 밀착시킨 뒤 톱 젤로] 마무리함.","실습","아크릴과 젤을 활용하여 아름다운 3D 입체 네일아트를 제작할 수 있다. (학습모듈의 목표)"],
+    [/아크릴 ?(네일|볼|화장물|브러시|파우더|리퀴드|스컬프처|원톤)|네일.*아크릴/,"아크릴 네일 실습에서 [아크릴 볼이 흘러내리는 까닭이 궁금해] [모노머의 양을 달리한 볼의 상태를 견주어 보고] [모노머가 많으면 묽어진다는 점을] 확인하여 [알맞은 양을] 기록함.","실습","연습용 인조 손을 활용하여 아크릴 화장물의 사용 방법을 숙련할 수 있다. (네일 12-01-02)"],
+    [/네일.*그러데이션|그러데이션.*네일|네일 ?(컬러|폴리시)|네일.*풀 ?코트/,"네일 컬러링에서 [두 색의 경계가 뚜렷하게 남은 것을] 보고 [한 번에 바르는 양을 줄여 여러 번 나누어 바르며] [처음 결과와 견주어 나아진 점을] 설명함.","실습","그러데이션의 위치를 선정하여 경계 없이 그러데이션을 표현할 수 있다. (네일 05-04-03)"],
+    [/네일|큐티클|손톱 ?(관리|정리|손질|모양|길이|파일)/,"네일 기본 관리 실습에서 [손톱 양옆의 길이가 다른 것을] 발견하고 [정면에서 양쪽을 번갈아 확인하며 파일의 각도를 고쳐] [프리에지 모양을] 고르게 다듬음.","실습","고객의 요청에 따라 자연 네일의 프리에지 모양을 만들 수 있다. (네일 03-01-02)"],
+    [/샴푸(?!.*(성분|계면|화학))/,"샴푸 실습에서 [상대 역할을 한 친구가 목이 불편하다고 말하자] [샴푸대의 높이를 다시 맞추고] [물의 온도와 세기를 먼저 확인하는 순서를] 더함.","실습","고객의 편안함을 위해 샴푸대의 높이와 수온 및 수압을 조절할 수 있다. (헤어 03-01-04)"],
+    [/커트(?! ?라인)|헤어 ?커트/,"커트 실습에서 [좌우 길이가 다른 까닭을] [고개가 기울어진 채 잘랐기 때문이라고] 판단하고 [자세를 바로잡아 다시 빗은 뒤] [모자란 쪽에 맞추어] 보정함.","실습","헤어 커트 후 고객 만족을 파악하여 필요한 경우 수정 및 보정 커트를 할 수 있다. (헤어 04-02-02)"],
+    [/(헤어|콜드|히팅|디지털|세팅|모발) ?펌(?!프)|(^|\s)펌(?![가-힣])|(^|\s)펌(제|을|은|이|의|과)(?![가-힣])|(^|\s)파마|(로드|모발).*와인딩|와인딩.*(로드|모발)/,"펌 실습에서 [모발 끝이 꺾인 까닭을 살펴] [엔드페이퍼 안에서 모발 끝이 구부러진 것을] 확인하고 [끝을 고르게 펴서 로드에 다시] 와인딩함.","실습","로드를 사용하여 크로키놀식 및 스파이럴식 기법으로 와인딩할 수 있다. (헤어 07-02-01)"],
+    [/^(?!.*(천연|섬유|직물|원단|옷감|천을|세포|현미경|조직|염색체)).*염색|(모발|헤어|새치|두피).{0,15}(염색(?!체)|탈색)|염모제|헤어 ?컬러/,"모발 염색 실습에서 [패치 테스트가 필요한 까닭을] 설명하고 [염모제를 바른 시각을 적어 둔 뒤] [정해 둔 시간마다 발색을 확인하여 색의 변화를] 기록함.","실습","염모제의 발색을 확인하기 위해 컬러 테스트를 할 수 있다. (헤어 09-02-05)"],
+    [/블로우|블로 ?드라이|헤어 ?드라이/,"블로우 드라이 실습에서 [모발 끝의 방향이 고르지 않은 것을] 보고 [모발 길이에 맞는 굵기의 롤 브러시로 바꾸고] [끝을 안쪽으로 감아 말리며 인컬을] 고르게 연출함.","실습","모발 상태와 헤어 디자인에 따라 블로우 드라이어, 롤 브러시, 벨크로 롤 등의 기기 및 도구를 선정할 수 있다. (헤어 10-01-02)"],
+    [/매뉴얼 ?테크닉/,"매뉴얼 테크닉 실습에서 [부위마다 손의 세기가 달라지는 점을] 알아차리고 [속도를 늦추고 손바닥을 밀착하는 연습을 하며] [상대에게 느낌을 물어 세기를] 조절함.","실습","얼굴의 피부 상태와 부위에 적정한 리듬, 강약, 속도, 시간, 밀착 등을 조절하여 매뉴얼테크닉을 적용할 수 있다. (피부 05-01-04)"],
+    [/클렌징|피부 ?(유형|미용|관리)/,"클렌징 실습에서 [같은 제품을 써도 피부 유형에 따라 느낌이 다르다는 점에] 의문을 품어 [두 제품의 특징을 견주어 보고] [유형에 맞는 제품을 고른 까닭을] 설명함.","실습","얼굴 피부 유형별 상태에 따라 클렌징 방법과 제품을 선택할 수 있다. (피부 04-01-01)"],
+    [/눈썹.{0,12}(그리|그림|그려|모양|정리|형태|다듬)|아이브로/,"눈썹 그리기에서 [같은 모양도 얼굴형에 따라 인상이 달라진다는 점을] 발견하고 [눈썹 산의 위치를 달리한 두 가지를 그려 견주어 보고] [얼굴형에 맞는 쪽을 고른 까닭을] 설명함.","실습","눈썹 형태, 얼굴형, 디자인 등에 따른 아이브로 이미지를 구분할 수 있다. (메크 06-01-01)"],
+    [/메이크업|파운데이션/,"베이스 메이크업에서 [얼굴과 목의 색이 다르게 보이는 점을] 발견하고 [턱선에 색을 나란히 발라 견주어 본 뒤] [가장 자연스러운 제품을 고른 까닭을] 설명함.","실습","얼굴의 피부색 및 피부 톤에 따른 베이스 제품을 구분할 수 있다. (메크 04-01-01)"]
+  ];
+  var BEAUTY_WORD=/헤어 ?(스타일|미용|디자인|케어|세팅)|두피|모발|미용 ?(실습|기구|도구)/;
+  var BEAUTY_ANY=[null,"실습 전에 [제품 설명서를 읽고 피부에 닿으면 안 되는 재료를 찾아] [작업대에서 따로 놓을 자리를 정하고] [사용 순서대로 도구를 다시] 늘어놓음.","실습",""];
+  var KIND_EX={
+    "위생":["정확하게 했다는 말보다, 어떤 기구에 어떤 방법을 왜 골랐는지 적어 주세요.",
+      "[어떤 기구에] [어떤 소독 방법이] 알맞은지 고르고 [그 까닭을] 설명함.",
+      "위생 점검표를 보며 [빠뜨린 순서를] 찾아 [어떻게] 바로잡음."],
+    "실습":["완성했다는 말보다, 작업하면서 무엇을 보고 어떻게 고쳤는지 적어 주세요.",
+      "[어떤 작업에서] [어떤 문제를] 발견하고 [까닭을 무엇이라고] 판단하여 [도구나 방법을 어떻게] 바꿈.",
+      "[앞선 결과와 이번 결과를] 견주어 [무엇이 나아졌는지] 설명하고 [다음에 주의할 점을] 정리함."]
+  };
   /* 다른 교과의 말이 있으면 예시 3을 그 교과의 예로 바꾼다(교과세특만) */
   var SUBJECT=[
     [/수학|함수|방정식|확률|통계|도형/,"[이차함수를 배우다가] [공이 날아가는 길도 같은 모양인지] 의문을 품어 [공을 던지는 영상의 위치를 좌표에 찍어 보고] [그래프와 거의 겹친다는 점을] 설명함."],
@@ -1486,10 +1521,10 @@ dialog.mail::backdrop{background:none}
     [/실습|기계|전기|디자인|설계|용접|가공/,"실습에서 [완성품의 치수가 도면과 맞지 않자] [작업 순서를 하나씩 되짚어 보고] [재는 기준점을 잘못 잡은 것을] 찾아 [다음 작업 전에 확인할 목록을] 만듦."]
   ];
   var PRAISE=STOCK.concat(["배려심","책임감","밝고","예의 바르","잘 어울","원만","모범"]).filter(function(w,i,a){return a.indexOf(w)===i&&w!=="모범적";});
-  var parts=[],sentBox=document.getElementById("sents"),BLANK=/\[[^\[\]]+\]/g;
+  var parts=[],sentBox=document.getElementById("sents"),BLANK=/\[(?!능력단위\s*:\s*(?!능력단위명|이름)[^\s\[\]])[^\[\]]+\]/g; /* 이름까지 적은 [능력단위: 랩 네일]은 기재요령의 표기라 빈칸이 아니다 */
   /* 문장에 나온 교과나 분야에 맞는 예시 3이 있으면 그것을 쓴다 */
   var TOPIC={
-    "과목별 세부능력 및 특기사항":SUBJECT,
+    "과목별 세부능력 및 특기사항":BEAUTY.concat(SUBJECT),
     "자율활동":[
       [/학교 ?폭력/,"[학교폭력 예방교육에서] [단체 대화방에 친구 사진을 허락 없이 올린 사례를] 보고 [웃음 표시만 남겨도 피해를 키울 수 있다고] 지적하며 [피해 친구에게 따로 연락해 의사를 확인하는 방법을] 제안함."],
       [/안전/,"[안전교육에서] [지진 대피 방법을 배운 뒤] [교실 뒷문 앞에 쌓아 둔 상자가 대피를 막을 수 있다고] 지적하며 [사물함 옆으로 옮기자고] 제안함."],
@@ -1508,7 +1543,7 @@ dialog.mail::backdrop{background:none}
   };
   /* 예시 3의 가상 내용이 그대로 남아 있는지 본다. 짧은 말은 우연히 같을 수 있어 열두 자가 넘는 것만 센다 */
   var MADEUP=[];
-  Object.keys(REWRITE).forEach(function(k){REWRITE[k].map(function(r){return r[4];}).concat((TOPIC[k]||[]).map(function(r){return r[1];})).forEach(function(x){(x.match(/\[[^\[\]]+\]/g)||[]).forEach(function(y){y=y.slice(1,-1);if(y.length>=12&&MADEUP.indexOf(y)<0)MADEUP.push(y);});});});
+  Object.keys(REWRITE).forEach(function(k){REWRITE[k].map(function(r){return r[4];}).concat((TOPIC[k]||[]).concat([BEAUTY_ANY]).map(function(r){return r[1];})).forEach(function(x){(x.match(/\[[^\[\]]+\]/g)||[]).forEach(function(y){y=y.slice(1,-1);if(y.length>=12&&MADEUP.indexOf(y)<0)MADEUP.push(y);});});});
   function madeUp(s,all){s=s.replace(BLANK,"");return MADEUP.concat(all?TAKEN:[]).filter(function(x,i,a){return a.indexOf(x)===i&&s.indexOf(x)>-1;}).length;}
   var TAKEN=[]; /* 이번에 고른 예시 3의 내용은 짧은 말도 살핀다 */
   var CAUTION=["부모","가정환경","학원","사교육","수상","대회","1등","최고","완벽"];
@@ -1541,14 +1576,17 @@ dialog.mail::backdrop{background:none}
     if(solid&&!praise.length&&!skill.length&&!vague)return {ok:!end,say:end||"고칠 말을 찾지 못했습니다. 그대로 두셔도 됩니다."};
     var list=REWRITE[kind],fit=list.filter(function(r){return !r[0]||r[0].test(s);}),r=fit.filter(function(x){return used.indexOf(x)<0;})[0]||fit[0];
     used.push(r);
-    var sub=(TOPIC[kind]||[]).filter(function(x){return x[0].test(s);})[0],word=praise.concat(skill);
+    var find=s.replace(/썸네일/g,""),sub=(TOPIC[kind]||[]).filter(function(x){return x[0].test(find);})[0],word=praise.concat(skill);
+    if(!(sub&&sub[2])&&kind==="과목별 세부능력 및 특기사항"&&(function(all){return BEAUTY_WORD.test(all)||cutSents(all).some(function(p){return BEAUTY.some(function(x){return x[0].test(p.orig||"");});});})(guideText.value.replace(/썸네일/g,"")))sub=BEAUTY_ANY; /* 미용 글에는 다른 교과의 예시를 붙이지 않는다 */
+    var ke=sub&&KIND_EX[sub[2]];
+    if(ke)return {ok:false,say:(word.length?quote(word)+"만으로는 무엇을 했는지 보이지 않습니다. ":"")+ke[0]+(end?" "+end:""),why:ke[0],ex:[ke[1],ke[2],sub[1]],std:sub[3]};
     return {ok:false,say:(word.length?quote(word)+"만으로는 무엇을 했는지 보이지 않습니다. ":"")+r[1]+(end?" "+end:""),why:r[1],ex:[r[2],r[3],sub?sub[1]:r[4]]};
   }
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
   /* [ ] 부분에 색을 입힌다. 예시 3은 괄호 없이 읽기 좋게 보인다 */
   function paint(p,s,bare){
-    s.split(/(\[[^\[\]]+\])/).forEach(function(x){
-      if(/^\[/.test(x))p.appendChild(el("mark","",bare?x.slice(1,-1):x));else if(x)p.appendChild(document.createTextNode(x));
+    s.split(/(\[(?!능력단위\s*:\s*(?!능력단위명|이름)[^\s\[\]])[^\[\]]+\])/).forEach(function(x){
+      if(/^\[(?!능력단위\s*:\s*(?!능력단위명|이름)[^\s\[\]])/.test(x))p.appendChild(el("mark","",bare?x.slice(1,-1):x));else if(x)p.appendChild(document.createTextNode(x));
     });
   }
   function putBack(){
@@ -1603,6 +1641,7 @@ dialog.mail::backdrop{background:none}
     fullSize.className="fullsize"+(b>max?" over":"");
     fullSize.textContent=b.toLocaleString("ko-KR")+" / "+max.toLocaleString("ko-KR")+"바이트"+(b>max?" · 넘었습니다. 두드러진 문장만 골라 쓰세요.":"");
     if(why.children.length){fullWhy.appendChild(el("h4","","이렇게 보탰습니다"));fullWhy.appendChild(why);}
+    if(parts.some(function(p){return p.std;}))fullWhy.appendChild(el("p","hint","전공 실무 과목은 그 학기에 이수한 능력단위를 모두 적습니다. [능력단위: 랩 네일]처럼 이름을 먼저 쓰고 내용을 이어 쓰세요. (기재요령 117쪽)"));
   }
   function drawSents(t){
     sentBox.textContent="";parts=cutSents(t);
@@ -1614,6 +1653,7 @@ dialog.mail::backdrop{background:none}
       li.appendChild(el("h4","",no+"번째 문장"));
       now.textContent=p.orig;li.appendChild(now);
       var say=el("p","say");say.appendChild(el("b","",r.ok?"좋습니다":"조언"));say.appendChild(document.createTextNode(r.say));li.appendChild(say);
+      if(r.std){var sd=el("p","std");sd.appendChild(el("b","",/학습모듈/.test(r.std)?"관련 학습 목표":"관련 성취기준"));sd.appendChild(document.createTextNode(r.std));li.appendChild(sd);p.std=true;}
       p.no=no;p.ex=r.ex;p.why=r.why;
       if(r.ex){
         var picks=el("div","picks"),edit=el("div","edit"),area=el("textarea"),left=el("p","left"),undo=el("button","undo","원래 문장으로 되돌리기"),id="sentEdit"+no;
@@ -1633,8 +1673,12 @@ dialog.mail::backdrop{background:none}
           b.addEventListener("click",function(){
             picks.querySelectorAll(".pick").forEach(function(y){y.classList.toggle("on",y===c);});
             if(i===2)(x.match(BLANK)||[]).forEach(function(y){TAKEN.push(y.slice(1,-1));});
-            area.value=x;edit.hidden=false;now.classList.add("old");sync();area.focus();
-            var m=x.match(/\[[^\[\]]+\]/);if(m)area.setSelectionRange(m.index,m.index+m[0].length);
+            /* 선생님이 적은 능력단위 이름은 남긴다 */
+            var unit=(p.orig.match(/^[^\[\]]{0,20}(?:\[능력단위[^\[\]]*\]\s*)+/)||[""])[0];
+            (p.orig.match(/\[능력단위[^\[\]]*\]/g)||[]).forEach(function(y){if(unit.indexOf(y)<0)unit+=(unit&&!/\s$/.test(unit)?" ":"")+y;});
+            if(unit&&!/\s$/.test(unit))unit+=" ";
+            area.value=unit+x;edit.hidden=false;now.classList.add("old");sync();area.focus();
+            var m=x.match(/\[[^\[\]]+\]/);if(m)area.setSelectionRange(unit.length+m.index,unit.length+m.index+m[0].length);
           });
           c.appendChild(b);picks.appendChild(c);
         });
