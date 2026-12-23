@@ -273,6 +273,9 @@ textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;bac
 .paper mark,.key mark{background:#eadcfa;color:#4d2580;padding:1px 3px;border-radius:3px}
 .key{margin:12px 0 0;font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 14px}.key[hidden]{display:none}
 .fullsize{margin:8px 0 0;font-weight:700}.fullsize:empty{display:none}.fullsize.over{color:var(--err)}
+.deep{margin:14px 0;padding:16px 18px;border-radius:6px;background:#c8102e;color:#fff}
+.paper:empty+.deep{display:none}
+.deep b{display:block;margin-bottom:6px;font-size:1.25rem}.deep p{margin:0 0 4px}.deep strong{color:#ffe27a}
 .four:not(:empty){margin:0 0 22px;padding:18px;border:2px solid #c8102e;border-radius:6px;background:#fff8f7}
 .four.all{border-color:#0c6b45;background:#f1f8f4}
 .four h4{margin:0 0 6px;font-size:1.15rem}
@@ -605,7 +608,9 @@ dialog.mail::backdrop{background:none}
         <div class="link-sec l3"><h3 class="link-h" id="link-teacher">교사·수업</h3>
         <ul class="link-list">
           <li><a href="https://star.moe.go.kr/web/main/index.do" target="_blank" rel="noopener"><span class="t">학교생활기록부 종합지원포털</span><span class="d">생활기록부 기재요령과 법령·규정</span></a></li>
-          <li><a href="https://www.ncic.re.kr" target="_blank" rel="noopener"><span class="t">국가교육과정정보센터</span><span class="d">교육과정과 성취기준</span></a></li>
+          <li><a href="https://www.ncic.re.kr" target="_blank" rel="noopener"><span class="t">국가교육과정정보센터</span><span class="d">교육과정 원문과 과목별 성취기준</span></a></li>
+          <li><a href="https://stas.moe.go.kr" target="_blank" rel="noopener"><span class="t">학생평가지원포털</span><span class="d">성취수준과 평가기준, 평가 도구</span></a></li>
+          <li><a href="https://www.ncs.go.kr" target="_blank" rel="noopener"><span class="t">NCS 국가직무능력표준</span><span class="d">전문교과의 능력단위, 수행준거, 학습모듈</span></a></li>
           <li><a href="https://www.kice.re.kr" target="_blank" rel="noopener"><span class="t">한국교육과정평가원</span><span class="d">평가와 수능 관련 자료</span></a></li>
           <li><a href="https://www.edunet.net" target="_blank" rel="noopener"><span class="t">에듀넷·티클리어</span><span class="d">수업 자료와 교육 정보</span></a></li>
         </ul></div>
@@ -860,6 +865,7 @@ dialog.mail::backdrop{background:none}
         <p class="press">
           <button class="btn" id="checkBtn" type="button">기준에 맞게 점검하기 <span class="tap">클릭</span></button>
           <button class="btn plain" id="sampleBtn" type="button">고칠 점이 있는 문장으로 연습하기</button>
+          <button class="btn plain" id="holdBtn" type="button" hidden>쓰던 글 되돌리기</button>
         </p>
         <p class="hint" style="margin-top:12px">점검한 글은 저장되어 홈페이지를 운영하는 김경우 선생님이 볼 수 있습니다. <b class="pt3">학생 이름과 개인정보는 지우고 넣어 주세요.</b></p>
         <p class="code-msg" id="keepMsg" role="status"></p>
@@ -879,6 +885,7 @@ dialog.mail::backdrop{background:none}
         <h3 id="fullHead">완성 예시</h3>
         <p class="hint" id="fullHint"></p>
         <div class="paper" id="fullText"></div>
+        <div class="deep"><b>깊은 첨삭은 아닙니다</b><p>정해 둔 낱말을 찾아 미리 준비한 예시를 바로 보여 줍니다. 글의 뜻까지 읽지는 못합니다.</p><p><strong>이 학생에게 맞는지는 선생님이 판단해 주세요.</strong></p></div>
         <p class="key" id="fullKey" hidden><span>검은 글씨: 선생님 글</span> <mark>색 글씨: 보탠 부분(가상의 예)</mark></p>
         <p class="fullsize" id="fullSize"></p>
         <div id="fullWhy"></div>
@@ -1040,7 +1047,7 @@ dialog.mail::backdrop{background:none}
     kept[body.box]=key;msg.className="code-msg ok";msg.textContent="저장하고 있습니다.";
     return call(body).then(function(r){
       if(!r.ok)throw new Error(r.msg);
-      if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}if(r.listed===false){kept[body.box]="";return "unlisted";}return true;
+      if(kept[body.box]===key&&(body.box!=="guide"||guideText.value.trim()===body.text)){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}if(r.listed===false){kept[body.box]="";return "unlisted";}return true;
     }).catch(function(e){
       if(kept[body.box]===key){kept[body.box]="";msg.className="code-msg";msg.textContent=/[가-힣]/.test(e.message)?e.message:"저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}return false;
     });
@@ -1281,13 +1288,23 @@ dialog.mail::backdrop{background:none}
   }
   guideText.addEventListener("input",stats); stats();
 
-  document.getElementById("sampleBtn").addEventListener("click",function(){
+  /* 연습 문장을 넣기 전에 쓰던 글은 맡아 두었다가 되돌려 준다 */
     var samples={
       "과목별 세부능력 및 특기사항":"수업에 열심히 참여하고 적극적으로 발표함. 배운 내용을 자기 말로 훌륭하게 설명하였으며, 친구들과 토론하면서 뛰어난 이해력을 보임.",
       "행동특성 및 종합의견":"밝고 성실하며 친구들과 잘 어울림. 맡은 일을 책임감 있게 해내고, 학급 행사에도 적극적으로 참여하는 모범적인 학생임.",
       "자율활동":"학급 행사에 적극적으로 참여하여 열심히 준비함. 친구들과 협력하는 모습이 훌륭하며 책임감 있게 역할을 수행함.",
       "진로활동":"진로 탐색 활동에 열심히 참여함. 자신의 꿈에 대해 적극적으로 조사하고 발표하여 뛰어난 모습을 보임."
     };
+  function isSample(x){return Object.keys(samples).some(function(k){return samples[k]===x.trim();});}
+  var held=[],holdBtn=document.getElementById("holdBtn");
+  holdBtn.addEventListener("click",function(){
+    /* 되돌리는 동안 고친 글도 버리지 않고 맨 뒤 차례로 맡아 둔다 */
+    var now=guideText.value,back=held.pop();
+    if(now.trim()&&now!==back&&held.indexOf(now)<0&&!isSample(now))held.unshift(now);
+    guideText.value=back;holdBtn.hidden=!held.length;keepMsg.textContent="";stats();guideText.focus();});
+  document.getElementById("sampleBtn").addEventListener("click",function(){
+    var now=guideText.value.trim();
+    if(now&&!isSample(now)){held.push(guideText.value);holdBtn.hidden=false;}
     guideText.value=samples[kind];
     stats();
   });
@@ -1334,20 +1351,40 @@ dialog.mail::backdrop{background:none}
     ["성취기준과 학습 목표",/개념|원리|이론|법칙|공식|기법|단원|[을를] 배[우운움웠]|\[능력단위\s*:[^\]]+\]/g,"수업에서 무엇을 배웠는지 잘 보이지 않습니다. 이 단원에서 다룬 핵심 개념이나 방법의 이름을 적어 주세요."],
     ["구체적인 활동 과정",/조사|탐구|실험|토론|토의|발표|제작|만들|만듦|실습|측정|관찰|분석|비교|견주|읽고|작성|설계|계산|연습|연주|그려|재단|정리/g,"학생이 실제로 무엇을 했는지 잘 보이지 않습니다. 조사, 토론, 실습처럼 한 일을 순서대로 적어 주세요."],
     ["역량과 태도",/질문|의문|궁금|근거|까닭|이유|원인|판단|해석|제안|스스로|자발|의견|조율|설득|경청|끝까지|되짚|비판|추론|발견|시범|도와|돕[는고]|도움을/g,"이 학생의 강점이 드러난 장면이 잘 보이지 않습니다. 스스로 질문하거나, 까닭을 들어 판단하거나, 친구와 의견을 맞춘 일이 있었나요?"],
-    ["성장과 변화",/깨달|깨닫|새롭게|알게 [됨되]|달라[졌진짐지]|나아[졌진짐지]|보완|심화|확장|넓[혀힘히]|이어[졌진짐지]|고쳐|바뀌|바뀜|바꾸|바꿈|처음과|학기 초(와|에 비해|보다)|향상[됨되]|개선[됨되]|늘어[남났]/g,"활동한 뒤 무엇을 새로 알았는지, 무엇이 달라졌는지 잘 보이지 않습니다. 실제로 본 변화가 있으면 보태 주세요. 없으면 지어내지 마세요."]
+    ["성장과 변화",/깨달|깨닫|새롭게|알게 [됨되]|달라[졌진짐지]|나아[졌진짐지]|보완|심화|확장|넓[혀힘히]|이어[졌진짐지]|고쳐|바뀌|바뀜|바꾸|바꿈|처음과|학기 초(와|에 비해|보다)|향상[됨되]|개선[됨되]|늘어[남났]|순서표에 추가함|(학기 초|처음)에는[^.]*(으나|지만)|(으나|지만),? (이후|지금은|이제|차츰|점점|학기 말|2학기)/g,"활동한 뒤 무엇을 새로 알았는지, 무엇이 달라졌는지 잘 보이지 않습니다. 실제로 본 변화가 있으면 보태 주세요. 없으면 지어내지 마세요."]
   ];
+  /* 다른 영역은 성취기준 대신 그 영역에 맞는 첫 단계를 본다(욕망왕님 26.12.23) */
+  var FOURS={
+    "과목별 세부능력 및 특기사항":FOUR,
+    "자율활동":[
+      ["활동의 목적과 문제",/문제|불편|목적|목표|예방 ?교육|안전 ?교육|이해 ?교육|시민 ?교육|환경 ?교육|회의|안건|캠페인|필요/g,"어떤 활동이었고 무엇을 문제로 보았는지 잘 보이지 않습니다. 활동의 목적이나 학생이 찾은 문제를 적어 주세요."],
+      ["구체적인 활동 과정",/조사|토론|토의|발표|제작|만들|만듦|준비|운영|진행|기록|정리|맡아|맡은|안내|설문|점검|조율|중재|협의|제안/g,"학생이 실제로 무엇을 맡아 어떻게 했는지 잘 보이지 않습니다. 한 일을 순서대로 적어 주세요."],
+      ["역량과 태도",FOUR[2][1],"이 학생의 강점이 드러난 장면이 잘 보이지 않습니다. 스스로 나서거나, 까닭을 들어 제안하거나, 의견을 조율한 일이 있었나요?"],
+      ["성장과 변화",FOUR[3][1],FOUR[3][2]]],
+    "진로활동":[
+      ["관심을 가진 계기",/계기|관심|흥미|희망|궁금|경험/g,"이 분야에 왜 관심을 가졌는지 잘 보이지 않습니다. 학생이 말한 계기나 경험을 적어 주세요."],
+      ["구체적인 탐색 과정",/조사|탐구|인터뷰|면담|체험|상담|검사|특강|발표|비교|견주|읽고|작성|정리|설계/g,"무엇을 어떻게 알아보았는지 잘 보이지 않습니다. 조사, 상담, 체험처럼 한 일을 적어 주세요."],
+      ["역량과 태도",/질문|의문|근거|까닭|이유|판단|해석|제안|스스로|자발|의견|끝까지|비판|발견|강점|적성|가치관|보완할/g,"자신을 어떻게 살폈는지 잘 보이지 않습니다. 관심 분야를 자신의 경험이나 성향과 이어 본 일이 있었나요?"],
+      ["성장과 변화",/깨달|깨닫|새롭게|알게 [됨되]|달라[졌진짐지]|심화|확장|넓[혀힘히]|이어[졌진짐지]|바뀌|바뀜|바꾸|바꿈|처음과|구체화|(학기 초|처음)에는[^.]*(으나|지만)|(으나|지만),? (이후|지금은|이제|차츰|점점|학기 말|2학기)/g,"진로에 대한 생각이 어떻게 달라졌는지 잘 보이지 않습니다. 실제로 본 변화가 있으면 보태 주세요. 없으면 지어내지 마세요."]],
+    "행동특성 및 종합의견":[
+      ["평소에 본 모습",/꾸준히|평소|매일|날마다|습관|때마다|항상|(^|\s)늘\s|반복|학기 내내|한 해 동안|매번|매주|아침마다/g,"되풀이해 본 모습인지 잘 보이지 않습니다. 평소에 자주 본 행동을 적어 주세요."],
+      ["구체적인 행동 장면",/도와|도움|돕[는고]|정리|정돈|청소|물어|챙[겨기김]|나누|나눔|나눠|알려|안내|준비|맡아|맡은|모둠|건네|기다려|들어 줌|설명/g,"행동이 머릿속에 그려지지 않습니다. 언제, 누구에게, 어떻게 했는지 한 장면을 적어 주세요."],
+      ["역량과 태도",/스스로|먼저|자발|끝까지|의견|조율|경청|귀 ?기울|귀담아|양보|사과|제안|판단|까닭/g,"이 학생만의 강점이 드러난 장면이 잘 보이지 않습니다. 스스로 판단해 먼저 한 일이 있었나요?"],
+      ["성장과 변화",/학기 초(와|에 비해|보다)|(학기 초|처음)에는[^.]*(으나|지만)|(으나|지만),? (이후|지금은|이제|차츰|점점|학기 말|2학기)|점차|깨달|깨닫|새롭게|달라[졌진짐지]|나아[졌진짐지]|개선|향상|바뀌|바뀜|바꾸|바꿈|늘어[남났]/g,"학기 초와 견주어 달라진 모습이 잘 보이지 않습니다. 실제로 본 변화가 있으면 보태 주세요. 없으면 지어내지 마세요."]]
+  };
   function clearFour(){var x=document.getElementById("fourBox");x.textContent="";x.className="four";}
-  function drawFour(t){
-    var bare=SKILL.concat(STOCK).reduce(function(a,w){return a.split(w).join(" ");},t.replace(BLANK," ")),skill=hits(t,SKILL),miss=0;
-    var seen=FOUR.map(function(f,i){
+  function fourOf(t){
+    var bare=SKILL.concat(STOCK).reduce(function(a,w){return a.split(w).join(" ");},t.replace(BLANK," ")),skill=hits(t,SKILL),study=kind==="과목별 세부능력 및 특기사항";
+    return FOURS[kind].map(function(f,i){
       var w=bare.match(f[1])||[];
-      if(i===0&&WORDS[subjPick.value])w=w.concat(bare.match(WORDS[subjPick.value])||[]);
+      if(i===0&&study&&WORDS[subjPick.value])w=w.concat(bare.match(WORDS[subjPick.value])||[]);
       w=w.map(function(x){return x.trim();}).filter(function(x,k,a){return x&&a.indexOf(x)===k;}).slice(0,4);
-      if(!w.length)miss++;
       return {name:(i+1)+". "+f[0],w:w,ask:f[2]+(i===2&&skill.length?" "+quote(skill)+"이라는 말만으로는 장면이 보이지 않습니다.":"")};
     });
-    var box=document.getElementById("fourBox"),ol=el("ol");clearFour();if(!miss)box.className="four all";
-    box.appendChild(el("h4","",miss?"먼저 볼 것: 세특의 4단계 가운데 "+miss+"가지가 잘 보이지 않습니다":"세특의 4단계를 나타내는 말이 모두 있습니다"));
+  }
+  function drawFour(t){
+    var seen=fourOf(t),miss=seen.filter(function(x){return !x.w.length;}).length,what=kind==="과목별 세부능력 및 특기사항"?"세특의 4단계":"네 가지 기준";    var box=document.getElementById("fourBox"),ol=el("ol");clearFour();if(!miss)box.className="four all";
+    box.appendChild(el("h4","",miss?"먼저 볼 것: "+what+" 가운데 "+miss+"가지가 잘 보이지 않습니다":what+"를 나타내는 말이 모두 있습니다"));
     box.appendChild(el("p","hint","낱말을 찾아 본 결과라 놓친 것이 있을 수 있습니다. 실제로 본 일만 보태세요."));
     seen.filter(function(x){return !x.w.length;}).concat(seen.filter(function(x){return x.w.length;})).forEach(function(x){
       var li=el("li",x.w.length?"":"miss"),b=el("b","",x.name);
@@ -1699,7 +1736,7 @@ dialog.mail::backdrop{background:none}
   }
   function putBack(){
     guideText.value=parts.map(function(p){return p.head+p.cur+p.tail;}).join("");
-    meter();drawFull();keepMsg.textContent="";if(kind==="과목별 세부능력 및 특기사항")drawFour(guideText.value); /* 고친 글로 다시 본다 */
+    meter();drawFull();keepMsg.textContent="";drawFour(guideText.value); /* 고친 글로 다시 본다 */
   }
   /* 오른쪽 완성 예시: 점검하기를 누른 뒤에만 나온다 */
   var BEFORE={
@@ -1728,24 +1765,70 @@ dialog.mail::backdrop{background:none}
   }
   /* 선생님 문장은 꾸미는 말만 덜어 내고 그대로 두며, 그 뒤에 예시 3을 보탠다 */
   function trimPraise(s){return s.replace(/(^|\s)(열심히|적극적으로|훌륭하게|훌륭히|성실하게|성실히|매우|아주|뛰어난|훌륭한|우수한|탁월한|남다른)(?=\s)/g,"").replace(/\s{2,}/g," ").trim();}
+  /* 완성 예시에 보탤 글. 한 활동을 네 단계로 이어 쓴 것이라 빠진 단계만 넣어도 이야기가 이어진다 */
+  var STEP={
+    "국어":["[설득하는 글의 짜임과 근거의 타당성을] 배움.","[교내 휴대전화 사용을 다룬 두 글을 읽고] [주장과 근거를 표로 나누어] 비교함.","[한쪽 글에 설문 응답자 수가 빠졌다는 점을] 발견하고 [설문 결과만으로 주장을 뒷받침하기 어렵다고] 판단함.","[글을 읽을 때 근거의 출처를 확인해야 한다는 점을] 깨닫고 [자신의 글에도 자료의 출처를] 보완함."],
+    "영어":["[의견과 까닭을 영어로 쓰는 방법을] 배움.","[급식 잔반을 줄이는 방법을 조사하여] [짧은 영어 글로] 작성함.","[자신의 글에 의견만 있고 까닭이 빠졌다는 점을] 발견하고 [의견을 뒷받침할 내용을] 찾음.","[고쳐 쓴 글을 처음 글과 견주어 보고] [까닭을 함께 밝히면 주장이 또렷해진다는 점을] 깨달음."],
+    "수학":["[이차함수의 그래프를] 배움.","[공을 던지는 영상에서 공의 위치를 좌표평면에 찍고] [이차함수의 그래프와] 비교함.","[몇몇 점이 그래프에서 벗어난 까닭에] 의문을 품고 [위치를 읽을 때 생긴 오차일 수 있다고] 판단함.","[실제 자료는 식과 꼭 맞지 않을 수 있다는 점을] 새롭게 알게 됨."],
+    "사회·역사·도덕":["[기본권이 서로 부딪칠 때 조정하는 원리를] 배움.","['알 권리'와 '잊힐 권리'를 다룬 기사를 조사하여] [찬반 토론에] 참여함.","[공개할 정보의 범위를 나누어 보자고] 제안하며 [사건의 공익성을] 근거로 듦.","[한쪽 권리만 앞세우기 어렵다는 점을] 깨닫고 [처음의 주장을] 보완함."],
+    "과학":["[DNA의 이중 나선 구조와 염기의 짝 규칙을] 배움.","[색이 다른 재료로 염기를 나타내어] [DNA 모형을] 제작함.","[모형에서 짝이 맞지 않는 부분을 스스로] 발견하고 [염기의 짝 규칙을 근거로] 바로잡음.","[한쪽 가닥의 염기 순서를 알면 다른 쪽도 알 수 있다는 점을] 새롭게 알게 됨."],
+    "체육":["[배구 언더핸드 패스의 자세와 원리를] 배움.","[팔 각도를 달리하여 공을 받아 보고] [공이 뜨는 방향을] 비교함.","[공이 옆으로 빠지는 것은] [양팔의 높이가 달랐기 때문이라고] 판단함.","[양팔을 나란히 맞추어 연습한 뒤] [공이 뜨는 방향이 처음과 달라졌음을] 확인함."],
+    "음악":["[빠르기와 셈여림이 곡의 느낌에 주는 영향을] 배움.","[빠르기와 셈여림을 달리하여 같은 가락을 연주하고] [느낌의 차이를 표로] 정리함.","[합주에서 반주가 가락을 가린다는 점을] 발견하고 [반주를 여리게 하자고] 제안함.","[서로의 소리를 들으며 연주해야 한다는 점을] 깨달음."],
+    "미술":["[색의 밝기와 배색이 주는 느낌을] 배움.","[같은 정물을 배경색만 달리하여 두 장 그리고] [두 그림의 느낌을] 비교함.","[어두운 배경에서 물체가 더 도드라져 보이는 까닭을] [밝기의 차이에서 찾아] 설명함.","[전하려는 느낌에 따라 배경색을 골라야 한다는 점을] 깨달음."],
+    "기술·가정·정보":["[식품의 영양 표시를 읽는 방법과 원리를] 배움.","[즐겨 먹는 간식 세 가지의 나트륨 함량을 조사하여] [표로] 정리함.","[제품마다 표시한 기준량이 다르다는 점을] 발견하고 [같은 양으로 바꾸어 견주어야 한다고] 판단함.","[간식을 고를 때 기준량부터 확인해야 한다는 점을] 새롭게 알게 됨."],
+    "제2외국어·한문":["[상대와 상황에 따라 달라지는 표현을] 배움.","[처음 만난 사람과 친구에게 쓰는 표현을 조사하여] [표로] 정리함.","[우리말의 높임 표현과 다른 점에] 의문을 품고 [상황을 나누어] 견주어 봄.","[말을 옮길 때 뜻뿐 아니라 상대와의 관계도 살펴야 한다는 점을] 깨달음."],
+    "조리·제과제빵":["[반죽의 발효 원리를] 배움.","[물의 온도를 달리한 두 반죽의 부푼 높이를 재어] [실습 기록지에] 정리함.","[부푼 정도가 다른 원인을] [물의 온도 차이에서 찾아] 설명함.","[물의 온도를 먼저 재는 단계를 넣어] [자신의 작업 순서표를] 보완함."],
+    "그 밖의 전문 교과(기계·전기·디자인 등)":["[계획한 대로 만들기 위한 작업 순서와 확인 방법을] 배움.","[맡은 부분을 제작하며] [단계마다 결과를 기록지에] 정리함.","[결과물이 처음 계획과 다른 원인을 되짚어] [빠뜨린 확인 단계를] 발견함.","[작업 전에 볼 확인 목록을 만들어] [자신의 작업 순서를] 보완함."],
+    "그 밖의 과목":["[수업에서 다룬 핵심 개념의 뜻과 쓰임을] 배움.","[같은 개념을 설명한 두 자료를 찾아 읽고] [설명의 같은 점과 다른 점을] 정리함.","[두 자료의 설명이 다른 까닭에] 의문을 품고 [각각의 근거를] 견주어 봄.","[한 자료만으로 판단하기 어렵다는 점을] 깨닫고 [처음의 설명을] 보완함."],
+    "자율활동":["[학급 청소 시간에 분리수거 담당 학생에게 일이 몰리는 문제를] 발견함.","[쓰레기가 많이 나오는 요일과 종류를 일주일 동안] 조사함.","[많이 나오는 날에는 다른 구역을 마친 학생이 돕자고] [조사한 자료를 근거로] 제안함.","[역할을 정할 때 일의 양도 살펴야 한다는 점을] 깨달음."],
+    "진로활동":["[학급 홍보물의 사진을 배치하며 흥미를 느낀 경험을 계기로] [시각 디자인에] 관심을 가짐.","[광고 기획자와 시각 디자이너의 업무를 조사하여] [하는 일의 차이를] 정리함.","[문구를 쓸 때보다 사진을 배치할 때 더 즐거웠다는 점을 근거로] [자신에게 맞는 일을] 판단함.","[꾸미는 일로만 여겼던 시각 디자인이] [내용을 알기 쉽게 전하는 일이기도 하다는 점을] 새롭게 알게 됨."],
+    "행동특성 및 종합의견":["[모둠 활동에서 친구들의 말을 끝까지 듣는 모습을] 꾸준히 보임.","[의견을 말하지 못하는 친구에게 생각을 물어보고] [나온 의견을 모둠 기록지에 적어] 함께 나눔.","[의견이 엇갈릴 때 각자의 까닭을 스스로 정리하여] [서로 확인하도록] 도움.","[학기 초에는 듣기만 하였으나] [점차 자신의 생각도 먼저 말하는 모습으로] 달라짐."]
+  };
+  /* 미용은 글에 나온 작업에 맞는 이야기를 고른다 */
+  var STEP_BEAUTY=[
+    [/메이크업|눈썹|파운데이션|아이브로/,["[피부 톤에 맞는 베이스 제품을 고르는 방법을] 배움.","[턱선에 세 가지 색을 나란히 발라 보고] [얼굴과 목의 색을 함께] 비교함.","[얼굴만 밝아 보이는 원인을] [목의 색을 살피지 않은 데서 찾아] 설명함.","[색을 고를 때 목의 색까지 보아야 한다는 점을] 깨달음."]],
+    [/입체|3D|평면/,["[평면 바탕에 입체 장식을 붙이는 방법을] 배움.","[젤로 바탕을 만들고 아크릴로 꽃 모양 장식을 조형하는] 실습을 함.","[장식이 쉽게 떨어지는 원인을 살펴] [밑면과 네일 사이의 틈을] 발견함.","[장식의 밑면을 네일의 곡면에 맞게 다듬어 붙이고] [밑면을 확인하는 단계를 작업 순서표에] 추가함."]],
+    [/소독|위생/,["[소독법의 종류와 특성을] 배움.","[기구를 재질에 따라 나누고] [각각에 알맞은 소독법을 표로] 정리함.","[씻지 않은 기구를 소독하려던 것을] 발견하고 [세척을 먼저 해야 하는 까닭을] 설명함.","[소독한 기구와 쓴 기구를 나누어 두어야 함을] 깨닫고 [보관 방법을] 보완함."]],
+    [/(^|\s)젤|경화/,["[젤 네일의 도포와 경화 방법을] 배움.","[젤을 얇게 나누어 바르고 경화하는] 실습을 함.","[옆면이 덜 굳은 것을] 발견하고 [램프의 작동 상태와 손의 위치를] 차례로 점검함.","[경화하기 전에 손의 위치를 확인하는 단계를] [작업 순서표에] 추가함."]],
+    [/헤어|모발|두피|샴푸|커트|(^|\s)펌|염색|드라이/,["[모발 상태에 맞는 블로우 드라이 방법을] 배움.","[같은 롤 브러시로 한 번에 잡는 모발의 양을 달리하여 말리고] [컬의 모양을] 비교함.","[컬이 고르지 않은 원인을] [한 번에 잡은 모발의 양에서 찾아] 설명함.","[모발을 적게 나누어 잡은 뒤] [컬이 처음보다 고르게 나아졌음을] 확인함."]],
+    [/피부|클렌징|매뉴얼/,["[피부 유형에 맞는 클렌징 방법을] 배움.","[두 제품의 특징을 조사하여] [피부 유형별로] 정리함.","[같은 제품도 피부 유형에 따라 맞지 않을 수 있다는 까닭을 들어] [제품을 고른 기준을] 설명함.","[제품보다 피부 상태를 먼저 살펴야 한다는 점을] 깨달음."]],
+    [/네일|손톱|아크릴/,["[자연 네일의 모양을 고르게 다듬는 방법을] 배움.","[양손의 네일을 다듬는 실습에서] [좌우 길이를] 비교함.","[양옆의 길이가 다른 원인을] [파일을 댄 각도에서 찾아] 설명함.","[정면에서 번갈아 확인하며 다듬은 뒤] [모양이 처음보다 고르게 나아졌음을] 확인함."]],
+    [/(?:)/,["[미용 작업 전에 재료와 도구를 준비하는 방법을] 배움.","[쓰는 순서에 따라 도구를 놓고 실습하며] [걸린 시간을 기록지에] 정리함.","[도구를 찾느라 작업이 멈추는 것을] 발견하고 [도구를 놓는 자리를 바꾸자고] 제안함.","[도구를 놓는 자리가 작업 시간에 영향을 준다는 점을] 깨닫고 [준비 목록을] 보완함."]]
+  ];
+  Object.keys(STEP).map(function(k){return STEP[k];}).concat(STEP_BEAUTY.map(function(x){return x[1];})).forEach(function(list){list.forEach(function(x){(x.match(/\[[^\[\]]+\]/g)||[]).forEach(function(y){y=y.slice(1,-1);if(y.length>=12&&MADEUP.indexOf(y)<0)MADEUP.push(y);});});});
+  function stepsFor(t){
+    if(kind!=="과목별 세부능력 및 특기사항")return STEP[kind];
+    if(subjPick.value==="미용")return STEP_BEAUTY.filter(function(x){return x[0].test(t.replace(/썸네일/g,""));})[0][1];
+    return STEP[subjPick.value]||STEP["그 밖의 과목"];
+  }
   function drawFull(){
     fullText.textContent="";fullWhy.textContent="";
-    var all="",added=0,p0=el("p"),why=el("ol","why"),seen=[];
+    var all="",added=0,p0=el("p"),why=el("ol","why"),mine=[];
     parts.forEach(function(p){
       if(p.skip)return;
-      var mine=p.cur!==p.orig||!p.ex?p.cur:trimPraise(p.orig),more=p.cur===p.orig&&p.ex?p.ex[2].replace(/[\[\]]/g,""):"";
-      if(seen.indexOf(more)>-1)more="";else if(more)seen.push(more); /* 같은 예시는 한 번만 보탠다 */
-      if(!/[.!?。]\S?$/.test(mine))mine+=".";
-      if(all){p0.appendChild(document.createTextNode(" "));all+=" ";}
-      paint(p0,mine,false);all+=mine;added+=(mine.match(BLANK)||[]).length+madeUp(mine,true);
-      if(more){
-        p0.appendChild(document.createTextNode(" "));p0.appendChild(el("mark","",more));all+=" "+more;added++;
-        why.appendChild(el("li","",p.no+"번째 문장: "+p.why));
-      }
+      var x=p.cur!==p.orig||!p.ex?p.cur:trimPraise(p.orig);
+      if(!x)return; /* 선생님이 지운 문장 */
+      if(!/[.!?。]\S?$/.test(x))x+=".";
+      mine.push(x);
     });
+    var text=mine.join(" "),four=fourOf(text),add=stepsFor(text);
+    function put(s,extra){
+      if(!s)return;
+      if(all){p0.appendChild(document.createTextNode(" "));all+=" ";}
+      if(extra)p0.appendChild(el("mark","",s));else paint(p0,s,false);
+      all+=s;
+    }
+    var more=four.map(function(f,i){
+      if(f.w.length)return "";
+      added++;why.appendChild(el("li","",f.name.slice(3)+": 한 문장"));
+      return add[i].replace(/[\[\]]/g,"");
+    });
+    /* 무엇을 배웠는지는 앞에, 나머지는 선생님 글 뒤에 차례대로 잇는다 */
+    put(more[0],true);put(text,false);more.slice(1).forEach(function(x){put(x,true);});
+    var fake=(text.match(BLANK)||[]).length+madeUp(text,true);
     fullText.appendChild(p0);
     var b=bytes(all),max=LIMIT[kind][0]*3;
-    fullHint.textContent=added?"색 글씨는 가상의 예입니다. 문장마다 예시를 골라 이 학생이 실제로 한 일로 바꾸면 여기도 함께 바뀝니다.":"보탠 예시가 남아 있지 않습니다. 실제로 본 일인지 한 번 더 확인하세요.";
+    fullHint.textContent=added?"안 보이는 "+added+"가지를 채워 한 편으로 이어 본 글입니다. 색 글씨는 가상의 예이니, 이 학생이 실제로 한 일로 바꾸세요.":fake?"색칠한 부분과 가상의 예를 이 학생이 실제로 한 일로 바꾸세요.":"네 가지를 나타내는 말이 모두 있어 보탠 문장이 없습니다. 실제로 본 일인지 한 번 더 확인하세요.";
     fullKey.hidden=!added;
     fullSize.className="fullsize"+(b>max?" over":"");
     fullSize.textContent=b.toLocaleString("ko-KR")+" / "+max.toLocaleString("ko-KR")+"바이트"+(b>max?" · 넘었습니다. 두드러진 문장만 골라 쓰세요.":"");
@@ -1768,11 +1851,11 @@ dialog.mail::backdrop{background:none}
         var picks=el("div","picks"),edit=el("div","edit"),area=el("textarea"),left=el("p","left"),undo=el("button","undo","원래 문장으로 되돌리기"),id="sentEdit"+no;
         var lab=el("label","f","여기에서 고쳐 쓰세요");lab.htmlFor=id;area.id=id;undo.type="button";left.setAttribute("role","status");edit.hidden=true;
         var sync=function(){
-          p.cur=area.value.trim()||p.orig;putBack();
+          p.cur=area.value.trim();putBack();
           var n=(area.value.match(BLANK)||[]).length;
           var f=madeUp(area.value,true);
           left.className="left"+(n||f?"":" done");
-          left.textContent=!n&&f?"가상의 예와 같은 말이 "+f+"곳 있습니다. 이 학생이 실제로 한 일이 아니면 바꾸세요.":n?"[ ] "+n+"곳을 이 학생이 실제로 한 일로 바꾸세요.":"위의 글에 들어갔습니다. 실제로 본 일인지 한 번 더 확인하세요.";
+          left.textContent=!p.cur?"이 문장을 뺐습니다. 되살리려면 「원래 문장으로 되돌리기」를 누르세요.":!n&&f?"가상의 예와 같은 말이 "+f+"곳 있습니다. 이 학생이 실제로 한 일이 아니면 바꾸세요.":n?"[ ] "+n+"곳을 이 학생이 실제로 한 일로 바꾸세요.":"위의 글에 들어갔습니다. 실제로 본 일인지 한 번 더 확인하세요.";
         };
         r.ex.forEach(function(x,i){
           var c=el("div","pick p"+(i+1)),q=el("p"),b=el("button","","이 문장으로 바꾸기");
@@ -1829,7 +1912,7 @@ dialog.mail::backdrop{background:none}
     else if(BLANK.test(t)||madeUp(t)||madeUp(t,true)>1){ /* 짧은 말 하나는 실제로 한 일과 겹칠 수 있어 알리기만 한다 */keepMsg.className="code-msg";keepMsg.textContent="아직 저장하지 않았습니다. 빈칸과 가상의 예를 실제로 한 일로 바꾼 뒤 다시 눌러 주세요.";}
     else keepText({action:"keep",box:"guide",kind:kind,text:t},keepMsg);
     BLANK.lastIndex=0;
-    if(kind==="과목별 세부능력 및 특기사항")drawFour(t);
+    drawFour(t);
     drawSents(guideText.value);
     var items=[],beh=kind==="행동특성 및 종합의견";
     if(beh)checkBehavior(t,items);
