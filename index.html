@@ -162,8 +162,8 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 /* 다른 탭의 색깔 포인트 */
 .pt1,.k1{color:#0f6b4a}.pt2,.k2{color:#1f4fc4}.pt3,.k3{color:#c8102e}.pt4{color:#6b3fa0}
 .brief h3 em{font-style:normal}
-.step h3.o2,.step h3.o3{color:var(--o)}
-.step h3.o2 .n,.step h3.o3 .n{background:var(--o);color:#fff;border-radius:50%}
+.step h3.o1,.step h3.o2,.step h3.o3{color:var(--o)}
+.step h3.o1 .n,.step h3.o2 .n,.step h3.o3 .n{background:var(--o);color:#fff;border-radius:50%}
 .fold{margin:12px 0 0;border:2px solid var(--s);border-radius:6px;padding:0 18px;background:#fff}
 .fold summary{margin:0 -18px;padding:16px 18px;cursor:pointer;font-weight:700;font-size:1.15rem;color:var(--s);background:var(--sl);border-radius:4px}
 .fold[open]{padding-bottom:20px}
@@ -192,6 +192,7 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 .step p.hint{margin:0;color:var(--muted)}
 label.f{display:block;font-weight:700;margin:20px 0 7px}
 input[type="text"],input[type="number"],input[type="password"],select,textarea{width:100%;min-height:3.25rem;background:var(--field);border:1.5px solid #88928c;border-radius:4px;padding:12px 14px;font-size:1.05rem}
+#stuYear,#stuGrade{-webkit-appearance:none;appearance:none;padding-right:46px;border:2px solid #1f4fc4;font-weight:700;cursor:pointer;background:#eef2fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231f4fc4' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 16px center/14px 9px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--c);outline-offset:-1px;border-color:var(--ink)}
 ::placeholder{color:#6b756f;opacity:1}
 textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;background:repeating-linear-gradient(transparent 0 calc(2.4rem - 1px),color-mix(in srgb,var(--t) 24%,transparent) calc(2.4rem - 1px) 2.4rem) local,var(--field)}
@@ -371,6 +372,20 @@ footer b{color:var(--ink)}
 @media (max-width:600px){.brief .flow>li{grid-template-columns:42px minmax(0,1fr);column-gap:14px}.brief .no{width:42px;height:42px;font-size:1.45rem}}
 @media (min-width:1100px){.brief .flow>li{grid-template-columns:52px 17em minmax(0,1fr);column-gap:24px}.brief .no{grid-row:1}.brief .how{grid-column:3}
   .brief .eg{grid-template-columns:repeat(3,1fr)}.brief .two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
+/* 컴퓨터와 가로로 놓은 아이패드: 왼쪽 글쓰기 안내는 따라오고, 오른쪽에서 글을 쓴다 */
+@media (min-width:1000px){
+  #panel-submit .steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,2.8vw,40px);align-items:start}
+  #panel-submit #step-auth{grid-column:1/-1}
+  #panel-submit #brief,#panel-submit #step-task{grid-column:auto}
+  #panel-submit #brief{position:sticky;top:calc(var(--bar,0px) + 12px);max-height:calc(100dvh - var(--bar,0px) - 24px);overflow-y:auto;overscroll-behavior:auto;padding-right:12px;padding-bottom:28px}
+  #brief h3{font-size:clamp(1.7rem,2.2vw,2.3rem)}
+  #brief .flow>li{grid-template-columns:42px minmax(0,1fr);column-gap:14px}
+  #brief .no{grid-row:1/3;width:42px;height:42px;font-size:1.45rem}
+  #brief .how{grid-column:2}
+  #brief .eg{grid-template-columns:minmax(0,1fr)}
+  #brief .last{margin-top:28px;padding:22px 22px 24px}
+  #brief .last b{font-size:1.4rem}
+}
 /* ---------- 맨 위 줄과 우체통 ---------- */
 html{--bar:80px;scroll-padding-top:var(--bar)}
 .topbar{position:sticky;top:0;z-index:55;height:var(--bar);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 max(20px,env(safe-area-inset-right)) 0 20px;background:var(--paper);border-bottom:2px solid var(--ink)}
@@ -601,11 +616,11 @@ dialog.mail::backdrop{background:none}
         <h3>이 순서대로 하세요</h3>
         <ol>
           <li class="o1"><b class="num">1</b><div>
-            <p><strong>먼저 글쓰기 안내 읽기</strong></p>
-            <p>빨간 <em>「클릭하세요」</em>를 누르면 펼쳐집니다.</p></div></li>
-          <li class="o2"><b class="num">2</b><div>
             <p><strong>학생 인증하기</strong></p>
-            <p>학년·반·번호·이름과 <em>인증코드</em>를 넣고, 개인정보 동의에 체크합니다.</p></div></li>
+            <p>학년도·학년·반·번호·이름과 <em>인증코드</em>를 넣고, 개인정보 동의에 체크합니다.</p></div></li>
+          <li class="o2"><b class="num">2</b><div>
+            <p><strong>글쓰기 안내 읽기</strong></p>
+            <p>빨간 <em>「클릭하세요」</em>를 누르면 펼쳐집니다.</p></div></li>
           <li class="o3"><b class="num">3</b><div>
             <p><strong>글을 쓰고 「제출하기」 클릭</strong></p>
             <p><em>접수 번호</em>가 나올 때까지 화면을 닫지 마세요.</p></div></li>
@@ -617,13 +632,37 @@ dialog.mail::backdrop{background:none}
           <li><b class="k3">생각 펼치기</b> 나는 어떻게 생각하나요?</li>
           <li><b class="pt4">적용하기</b> 실제 상황이라면 어떨까요?</li>
           <li><b class="k1">돌아보기</b> 무엇을 새롭게 생각하게 되었나요?</li>
-        </ol><p>생각 펼치기와 적용하기가 글의 절반을 넘게 쓰세요.</p></aside>
+        </ol><p>생각 펼치기와 적용하기가 글의 절반 이상이 되도록 쓰세요.</p></aside>
       </div>
 
       <div class="steps">
+        <div class="step wide" id="step-auth">
+          <h3 class="o1"><span class="n">1</span>학생 인증</h3>
+          <p class="hint">학년도·학년·반·번호·이름을 넣고 인증코드 숫자 여섯 자리를 쓰면 바로 인증됩니다.</p>
+          <div class="row">
+            <div><label class="f" for="stuYear">학년도</label>
+              <select id="stuYear"><option>2026년</option><option>2027년</option><option>2028년</option><option>2029년</option><option>2030년</option></select></div>
+            <div><label class="f" for="stuGrade">학년</label>
+              <select id="stuGrade"><option value="">학년 선택</option><option>1학년</option><option>2학년</option><option>3학년</option></select></div>
+          </div>
+          <div class="row">
+            <div><label class="f" for="stuClass">반</label><input type="number" id="stuClass" min="1" max="30" placeholder="예: 3"></div>
+            <div><label class="f" for="stuNo">번호</label><input type="number" id="stuNo" min="1" max="50" placeholder="예: 12"></div>
+          </div>
+          <label class="f" for="stuName">이름</label><input type="text" id="stuName" placeholder="이름">
+          <label class="f" for="stuCode">인증코드 <span style="color:var(--muted);font-weight:400">(선생님이 수업 시간에 알려 줍니다)</span></label>
+          <input type="password" id="stuCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="숫자 여섯 자리" aria-describedby="codeMsg">
+          <p class="code-msg" id="codeMsg" role="status"></p>
+          <label class="consent" for="consent">
+            <input type="checkbox" id="consent">
+            <span><b>개인정보 수집·이용에 동의합니다.</b>
+            <small>학년·반·번호·이름과 제출물을 수행 과제 확인과 교과세특 작성에만 쓰고, 선생님 구글 드라이브에 보관합니다.</small></span>
+          </label>
+        </div>
+
         <!-- 글쓰기 안내: 인증하지 않아도 처음부터 모두 보인다 -->
         <div class="step wide brief" id="brief">
-          <p class="here o1"><b class="num">1</b>아래 네 가지를 클릭해서 읽어 보세요</p>
+          <p class="here o2"><b class="num">2</b>아래 네 가지를 클릭해서 읽어 보세요</p>
           <h3><em class="k1">읽고</em>, <em class="k2">질문하고</em>, <em class="k3">생각하며</em> 글쓰기</h3>
           <p class="say">글을 읽고 떠오른 의문을 하나의 질문으로 만들어 보세요. 그 질문에 대한 자신의 생각을 풀어 쓰고, 구체적인 상황에 적용해 보는 활동입니다.</p>
           <details class="fold f1"><summary>글의 짜임 <span class="tap open">클릭하세요</span><span class="tap shut">클릭하면 닫힙니다</span></summary>
@@ -665,28 +704,6 @@ dialog.mail::backdrop{background:none}
               </ul></details>
           <div class="last"><b>좋은 질문에서 좋은 글이 시작됩니다.</b>
             <p>정답을 찾는 데만 집중하지 마세요. 내가 왜 그렇게 생각하는지, 다른 상황에서도 내 생각이 통하는지 스스로 묻고 답해 보세요.</p></div>
-        </div>
-
-        <div class="step wide" id="step-auth">
-          <h3 class="o2"><span class="n">2</span>학생 인증</h3>
-          <p class="hint">학년·반·번호·이름을 넣고 인증코드 숫자 여섯 자리를 쓰면 바로 인증됩니다.</p>
-          <div class="row">
-            <div><label class="f" for="stuGrade">학년도와 학년</label>
-              <select id="stuGrade"><option value="">골라 주세요</option><option>2026년 1학년</option><option>2026년 2학년</option><option>2026년 3학년</option><option>2027년 1학년</option><option>2027년 2학년</option><option>2027년 3학년</option></select></div>
-            <div><label class="f" for="stuClass">반</label><input type="number" id="stuClass" min="1" max="30" placeholder="예: 3"></div>
-          </div>
-          <div class="row">
-            <div><label class="f" for="stuNo">번호</label><input type="number" id="stuNo" min="1" max="50" placeholder="예: 12"></div>
-            <div><label class="f" for="stuName">이름</label><input type="text" id="stuName" placeholder="이름"></div>
-          </div>
-          <label class="f" for="stuCode">인증코드 <span style="color:var(--muted);font-weight:400">(선생님이 수업 시간에 알려 줍니다)</span></label>
-          <input type="password" id="stuCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="숫자 여섯 자리" aria-describedby="codeMsg">
-          <p class="code-msg" id="codeMsg" role="status"></p>
-          <label class="consent" for="consent">
-            <input type="checkbox" id="consent">
-            <span><b>개인정보 수집·이용에 동의합니다.</b>
-            <small>학년·반·번호·이름과 제출물을 수행 과제 확인과 교과세특 작성에만 쓰고, 선생님 구글 드라이브에 보관합니다.</small></span>
-          </label>
         </div>
 
         <div class="step wide" id="step-task">
@@ -1023,13 +1040,16 @@ dialog.mail::backdrop{background:none}
   function call(body){return fetch(API,body?{method:"POST",body:JSON.stringify(body)}:{}).then(function(r){return r.json();});}
 
   /* 학생 인증: 여섯 자리를 다 쓰면 바로 확인한다 */
+  /* 올해 학년도부터 5년치. 학년도는 3월에 바뀐다. 첫 줄인 올해가 미리 골라져 있다 */
+  (function(){var d=new Date(),y=d.getMonth()<2?d.getFullYear()-1:d.getFullYear(),s=document.getElementById("stuYear");for(var i=0;i<5;i++)s.options[i].text=s.options[i].value=(y+i)+"년";s.selectedIndex=0;})();
   var codeState="",stuCode=document.getElementById("stuCode"),codeMsg=document.getElementById("codeMsg");
   var CODE_SAY={wait:"확인하고 있습니다.",bad:"인증코드가 다릅니다. 다시 확인해 주세요.",net:"인터넷 연결을 확인한 뒤 인증코드를 다시 써 주세요."};
   function codeOk(){return codeState==="ok";}
   function whole(id,max){var v=document.getElementById(id).value.trim();return /^\d+$/.test(v)&&+v>=1&&+v<=max;}
   /* 학년도·학년, 반, 번호, 이름 가운데 잘못된 첫 칸을 알려 준다. 모두 맞으면 빈 글 */
   function whoErr(){
-    if(!document.getElementById("stuGrade").value)return "학년도와 학년을 골라 주세요.";
+    if(!document.getElementById("stuYear").value)return "학년도를 골라 주세요.";
+    if(!document.getElementById("stuGrade").value)return "학년을 골라 주세요.";
     if(!whole("stuClass",30))return "반을 1부터 30까지의 숫자로 써 주세요.";
     if(!whole("stuNo",50))return "번호를 1부터 50까지의 숫자로 써 주세요.";
     if(!document.getElementById("stuName").value.trim())return "이름을 써 주세요.";
@@ -1134,7 +1154,7 @@ dialog.mail::backdrop{background:none}
   /* 학생 제출 */
   submitBtn.addEventListener("click",function(){
     var err=document.getElementById("submitErr"),steps=document.querySelector("#panel-submit .steps");
-    var grade=document.getElementById("stuGrade").value, ban=document.getElementById("stuClass").value.trim(), no=document.getElementById("stuNo").value.trim(),
+    var grade=document.getElementById("stuYear").value+" "+document.getElementById("stuGrade").value, ban=document.getElementById("stuClass").value.trim(), no=document.getElementById("stuNo").value.trim(),
         name=document.getElementById("stuName").value.trim(),
         consent=document.getElementById("consent").checked,
         title=taskTitle.value.trim(),
