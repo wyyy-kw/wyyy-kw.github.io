@@ -676,7 +676,7 @@ footer b{color:var(--ink)}
             <p>영역을 먼저 클릭하고, <em>「<span id="orderKind">과목별 세부능력 및 특기사항</span> 문장 붙여넣기」</em> 칸에 넣습니다.</p></div></li>
           <li class="o3"><b class="num">3</b><div>
             <p><strong>마지막으로 「기준에 맞게 점검하기」 클릭</strong></p>
-            <p>단추 바로 아래에 <em>조언</em>이 나옵니다.</p></div></li>
+            <p>단추 아래에 <em>조언</em>이 나오고, 쓴 글은 <em>김경우 선생님 드라이브에 저장</em>됩니다.</p></div></li>
         </ol>
       </div>
 
@@ -748,6 +748,8 @@ footer b{color:var(--ink)}
           <button class="btn" id="checkBtn" type="button">기준에 맞게 점검하기 <span class="tap">클릭</span></button>
           <button class="btn plain" id="sampleBtn" type="button">고칠 점이 있는 문장으로 연습하기</button>
         </p>
+        <p class="hint" style="margin-top:12px"><b class="pt3">누르면 쓴 글이 이 홈페이지 주인인 김경우 선생님의 구글 드라이브에 저장됩니다.</b> 학생 이름과 개인정보는 지우고 넣으세요.</p>
+        <p class="code-msg" id="keepMsg" role="status"></p>
         <h3 class="advice o3">조언</h3>
         <ul class="checks" id="checks" aria-live="polite"></ul>
         <p class="hint advice-empty">점검하면 여기에 조언이 나옵니다.</p>
@@ -773,14 +775,13 @@ footer b{color:var(--ink)}
         </h2>
         <p class="sub">읽고 떠오른 생각을 적어 주세요.</p></div>
       <div class="page">
-      <p class="lede">수업 이야기, 궁금한 것, 하고 싶은 말 모두 좋습니다. 남긴 글은 선생님이 읽은 뒤에 보입니다.</p>
-      <p class="notice" role="note"><b>아직 준비 중입니다.</b> 지금은 써 볼 수만 있고, 남겨지지는 않습니다.</p>
+      <p class="lede">수업 이야기, 궁금한 것, 하고 싶은 말 모두 좋습니다. 남긴 글은 선생님만 읽습니다.</p>
       <div class="order">
         <h3>이 순서대로 하세요</h3>
         <ol>
           <li class="o1"><b class="num">1</b><div><p><strong>별명 쓰기</strong></p><p>이름, 학번, 전화번호는 적지 마세요.</p></div></li>
           <li class="o2"><b class="num">2</b><div><p><strong>떠오른 생각 쓰기</strong></p><p>쓰는 대로 <em>원고지</em>에 한 자씩 들어갑니다. 틀려도 괜찮습니다.</p></div></li>
-          <li class="o3"><b class="num">3</b><div><p><strong>「남기기」 클릭</strong></p><p>아직 <em>준비 중</em>이라 눌러지지 않습니다.</p></div></li>
+          <li class="o3"><b class="num">3</b><div><p><strong>「남기기」 클릭</strong></p><p>쓴 글이 <em>선생님 구글 드라이브</em>에 저장됩니다.</p></div></li>
         </ol>
       </div>
 
@@ -795,11 +796,12 @@ footer b{color:var(--ink)}
         <div class="sheet" id="lineSheet" aria-hidden="true"></div>
         <p class="line-count"><span id="lineCount">0</span> / 300자</p>
         <p class="here o3"><b class="num">3</b>다 썼으면 남기세요</p>
-        <button type="button" class="btn" disabled>남기기 (준비 중)</button>
+        <button type="button" class="btn" id="noteBtn">남기기 <span class="tap">클릭</span></button>
+        <p class="code-msg" id="noteMsg" role="status"></p>
       </div>
       <section class="block log" id="note-read" style="margin-top:24px">
         <h3>남겨진 생각</h3>
-        <ul class="line-list"><li>아직 남겨진 생각이 없습니다.</li></ul>
+        <ul class="line-list"><li>남긴 글은 선생님만 읽습니다. 이 화면에는 보이지 않습니다.</li></ul>
       </section>
       </div>
     </section>
@@ -881,6 +883,19 @@ footer b{color:var(--ink)}
 
   /* 과제 저장: 선생님 구글 드라이브로 보낸다. 인증코드와 제출 기간은 그쪽에서 확인한다 */
   var API="https://script.google.com/macros/s/AKfycbwd9YMqAc0Es8xKhOEbbCEfpfzbWI97yidfY5gOfilz1S-mgvXVT8W_LF8YVIdYCnSSoQ/exec";
+  /* 마지막에 누를 때 쓴 글을 선생님 드라이브에 저장한다. 같은 글을 이어서 누르면 다시 저장하지 않는다 */
+  var kept={};
+  function keepText(body,msg){
+    var key=body.box+"|"+(body.kind||body.who)+"|"+body.text;
+    if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="이미 저장된 글입니다.";return Promise.resolve(false);}
+    kept[body.box]=key;msg.className="code-msg ok";msg.textContent="저장하고 있습니다.";
+    return call(body).then(function(r){
+      if(!r.ok)throw new Error(r.msg);
+      if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="선생님 구글 드라이브에 저장했습니다.";}return true;
+    }).catch(function(e){
+      if(kept[body.box]===key){kept[body.box]="";msg.className="code-msg";msg.textContent=/[가-힣]/.test(e.message)?e.message:"저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}return false;
+    });
+  }
   function call(body){return fetch(API,body?{method:"POST",body:JSON.stringify(body)}:{}).then(function(r){return r.json();});}
 
   /* 학생 인증: 여섯 자리를 다 쓰면 바로 확인한다 */
@@ -1181,6 +1196,15 @@ footer b{color:var(--ink)}
   }
 
   var logCount=0;
+  var keepMsg=document.getElementById("keepMsg"),sample="";
+  document.getElementById("sampleBtn").addEventListener("click",function(){sample=guideText.value.trim();});
+  guideText.addEventListener("input",function(){keepMsg.textContent="";});
+  document.getElementById("noteBtn").addEventListener("click",function(){
+    var x=document.getElementById("lineText").value.trim(),m=document.getElementById("noteMsg"),b=this;
+    if(!x){m.className="code-msg";m.textContent="생각을 먼저 써 주세요.";return;}
+    b.disabled=true;
+    keepText({action:"keep",box:"note",who:document.getElementById("lineName").value.trim(),text:x},m).then(function(){b.disabled=false;});
+  });
   document.getElementById("checkBtn").addEventListener("click",function(){
     var t=guideText.value.trim();
     var box=document.getElementById("checks"); box.innerHTML="";
@@ -1188,6 +1212,8 @@ footer b{color:var(--ink)}
       box.innerHTML="<li class='warn'><b>문장이 비어 있습니다</b>첨삭받을 "+kind+" 문장을 먼저 붙여넣어 주세요.</li>";
       return;
     }
+    if(t===sample){keepMsg.className="code-msg ok";keepMsg.textContent="연습 문장은 저장하지 않습니다.";}
+    else keepText({action:"keep",box:"guide",kind:kind,text:t},keepMsg);
     var items=[],beh=kind==="행동특성 및 종합의견";
     if(beh)checkBehavior(t,items);
     else if(kind==="과목별 세부능력 및 특기사항")checkFive(t,items);
