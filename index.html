@@ -393,11 +393,17 @@ footer b{color:var(--ink)}
 @media (min-width:1100px){.brief .flow>li{grid-template-columns:52px 17em minmax(0,1fr);column-gap:24px}.brief .no{grid-row:1}.brief .how{grid-column:3}
   .brief .eg{grid-template-columns:repeat(3,1fr)}.brief .two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}}
 /* ---------- 맨 위 줄과 우체통 ---------- */
-html{--bar:64px;scroll-padding-top:var(--bar)}
+html{--bar:80px;scroll-padding-top:var(--bar)}
 .topbar{position:sticky;top:0;z-index:55;height:var(--bar);display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:0 max(20px,env(safe-area-inset-right)) 0 20px;background:var(--paper);border-bottom:2px solid var(--ink)}
 .topbar p{margin:0;color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.35}
-.mail-open{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 12px;border:2px solid var(--ink);border-radius:4px;background:#ffc91f;color:#17201c;font-weight:700;font-size:1.05rem;cursor:pointer}
-.mail-open:hover{background:#ffd95c}
+.mail-open{flex:none;display:flex;align-items:center;gap:4px;height:100%;padding:0;border:0;background:none;color:#17201c;cursor:pointer}
+.mail-open b{padding:7px 14px;border:2px solid var(--ink);border-radius:4px;background:#ffc91f;font-weight:700;font-size:1.05rem;line-height:1.3}
+.mail-open:hover b{background:#ffd95c}
+.mail3d{display:flex;align-items:center;justify-content:center;width:92px;height:76px}
+.mail3d canvas{display:none;width:100%;height:100%}
+.mail3d svg{width:52px;height:52px}
+.mail3d.on canvas{display:block}
+.mail3d.on svg{display:none}
 dialog.mail{border:0;padding:0;margin:0 auto;width:min(94vw,560px);max-height:94dvh;border-radius:4px;color:var(--ink);background:#fff}
 dialog.mail:not([open]){display:none}
 dialog.mail[open]{display:block;position:fixed;left:0;right:0;top:50%;bottom:auto;transform:translateY(-50%);z-index:60;overflow:auto;box-shadow:0 0 0 200vmax rgba(10,20,15,.72)}
@@ -418,7 +424,7 @@ dialog.mail::backdrop{background:none}
 </style>
 </head>
 <body data-view="about">
-<div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg>우체통</button></div>
+<div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span><b>우체통</b></button></div>
 <div class="layout">
 
   <!-- ================= 왼쪽 세로 메뉴 ================= -->
@@ -944,7 +950,7 @@ dialog.mail::backdrop{background:none}
   </main>
   <dialog class="qr" id="qrBox" aria-labelledby="qrName"><div class="top" id="qrName"></div><img id="qrImg" alt="" width="410" height="410"><p id="qrUrl"></p><button type="button" class="btn" id="qrClose">닫기</button></dialog>
   <dialog class="mail" id="mailBox" aria-labelledby="mailName"><h2 class="top" id="mailName"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg>선생님께 편지 쓰기</h2><div class="in">
-<p>고민이나 평소 하고 싶은 말을 적어 보내세요. 화면에는 보이지 않고 김경우 선생님께만 갑니다.</p>
+<p>고민이나 평소 하고 싶은 말을 적어 보내세요. 홈페이지에는 보이지 않고 김경우 선생님만 읽습니다. 보내지 않고 닫으면 쓴 글은 지워집니다.</p>
 <label for="mailWho">이름 <span>(쓰지 않아도 됩니다)</span></label><input id="mailWho" maxlength="30" autocomplete="off" placeholder="답을 듣고 싶으면 학년, 반, 이름">
 <label for="mailText">하고 싶은 말 <span>(1,000자까지)</span></label><textarea id="mailText" maxlength="1000"></textarea>
 <div class="act"><button type="button" class="go" id="mailSend">보내기</button><button type="button" id="mailClose">닫기</button></div>
@@ -1019,7 +1025,7 @@ dialog.mail::backdrop{background:none}
     kept[body.box]=key;msg.className="code-msg ok";msg.textContent="저장하고 있습니다.";
     return call(body).then(function(r){
       if(!r.ok)throw new Error(r.msg);
-      if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}return true;
+      if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}if(r.listed===false){kept[body.box]="";return "unlisted";}return true;
     }).catch(function(e){
       if(kept[body.box]===key){kept[body.box]="";msg.className="code-msg";msg.textContent=/[가-힣]/.test(e.message)?e.message:"저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}return false;
     });
@@ -1028,17 +1034,22 @@ dialog.mail::backdrop{background:none}
   var mailBox=document.getElementById("mailBox"),mailText=document.getElementById("mailText"),mailMsg=document.getElementById("mailMsg"),mailSend=document.getElementById("mailSend");
   function mailHide(){if(mailBox.close)mailBox.close();else mailBox.removeAttribute("open");}
   document.getElementById("mailOpen").addEventListener("click",function(){if(!mailSend.disabled)mailMsg.textContent="";if(mailBox.showModal)mailBox.showModal();else mailBox.setAttribute("open","");mailText.focus();});
-  document.getElementById("mailClose").addEventListener("click",mailHide);
+  /* 함께 쓰는 기기에서 다음 사람이 보지 못하게, 닫거나 보내면 쓴 것을 지운다 */
+  function mailLock(v){mailSend.disabled=document.getElementById("mailClose").disabled=v;mailText.readOnly=document.getElementById("mailWho").readOnly=v;}
+  function mailWipe(){mailText.value="";document.getElementById("mailWho").value="";mailMsg.textContent="";}
+  document.getElementById("mailClose").addEventListener("click",function(){mailHide();mailWipe();});
+  mailBox.addEventListener("cancel",function(e){if(mailSend.disabled)e.preventDefault();}); /* 보내는 동안에는 닫히지 않는다 */
+  mailBox.addEventListener("close",function(){if(!mailBox.open)mailWipe();});window.addEventListener("pagehide",mailWipe);
   mailSend.addEventListener("click",function(){
     var x=mailText.value.trim();
     if(!x){mailMsg.className="code-msg";mailMsg.textContent="하고 싶은 말을 먼저 적어 주세요.";mailText.focus();return;}
-    mailSend.disabled=true;mailMsg.className="code-msg ok";mailMsg.textContent="보내고 있습니다.";
+    mailLock(true);mailMsg.className="code-msg ok";mailMsg.textContent="보내고 있습니다.";
     call({action:"keep",box:"mail",who:document.getElementById("mailWho").value.trim(),text:x}).then(function(r){
       if(!r.ok)throw new Error(r.msg);
-      if(mailText.value.trim()===x)mailText.value="";
-      mailMsg.className="code-msg ok";mailMsg.textContent="보냈습니다. 선생님이 읽어 보겠습니다.";
+      mailWipe();
+      mailMsg.className="code-msg ok";mailMsg.textContent=r.mailed===false?"편지는 저장되었지만 알림 메일이 가지 않았습니다. 급한 일이면 선생님께 직접 말씀해 주세요.":"보냈습니다. 선생님이 읽어 보겠습니다.";
     }).catch(function(e){mailMsg.className="code-msg";mailMsg.textContent=/[가-힣]/.test(e.message)?e.message:"보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";
-    }).then(function(){mailSend.disabled=false;});
+    }).then(function(){mailLock(false);});
   });
   function call(body){return fetch(API,body?{method:"POST",body:JSON.stringify(body)}:{}).then(function(r){return r.json();});}
 
@@ -1095,13 +1106,13 @@ dialog.mail::backdrop{background:none}
     b.textContent=n.who;p.textContent=n.text;li.className="left-note";li.appendChild(p);li.appendChild(b);noteList.insertBefore(li,first?noteList.firstChild:null);
   }
   function loadNotes(){
-    if(view!=="note"||noteState==="wait"||noteState==="ok")return;
+    if(view!=="note"||noteState==="wait")return;
     noteState="wait";
     fetch(API+"?notes=1").then(function(r){return r.json();}).then(function(r){
       noteState="ok";noteList.textContent="";
       (r.notes||[]).forEach(function(n){addNote(n);});
       if(!noteList.children.length)noteList.innerHTML="<li>아직 보이는 글이 없습니다. 첫 생각을 남겨 보세요.</li>";
-    }).catch(function(){noteState="";noteList.innerHTML="<li>남겨진 생각을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.</li>";});
+    }).catch(function(){noteState="";if(!noteList.querySelector(".left-note"))noteList.innerHTML="<li>남겨진 생각을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.</li>";});
   }
   document.querySelectorAll('[data-tab="note"]').forEach(function(b){b.addEventListener("click",loadNotes);});
   window.addEventListener("popstate",loadNotes);loadNotes();
@@ -1113,7 +1124,7 @@ dialog.mail::backdrop{background:none}
     if(!k.name)state=loadState==="bad"?"수행 과제를 불러오지 못했습니다. 화면을 새로 고쳐 주세요.":loadState==="ok"?"지금 낼 수행 과제가 없습니다.":"수행 과제를 불러오고 있습니다.";
     else if(!s.set||now<s.a)state="아직 나온 수행 과제가 없습니다.";
     else if(now>=s.z)state="지금은 제출을 받지 않습니다.";
-    else{open=true;state="지금 제출할 수 있습니다.";more="마감 시간은 없습니다. 제출한 시각이 선생님께 함께 저장됩니다.";}
+    else{open=true;state="지금 제출할 수 있습니다.";more="선생님이 제출을 닫기 전까지 낼 수 있습니다. 제출한 시각이 함께 저장됩니다.";}
     submitBtn.disabled=!open||sending;
     if(dueSeen===state+more)return open;
     dueSeen=state+more;
@@ -1528,7 +1539,7 @@ dialog.mail::backdrop{background:none}
     if(cf.length)end=quote(cf)+"은(는) 기재요령에서 제한될 수 있는 표현입니다. 확인하고 빼거나 바꾸세요."+(end?" "+end:"");
     if((s.match(BLANK)||[]).length)return {ok:false,say:"[ ] 부분을 이 학생이 실제로 한 일로 바꾸세요."+(end?" "+end:"")};
     if(solid&&!praise.length&&!skill.length&&!vague)return {ok:!end,say:end||"고칠 말을 찾지 못했습니다. 그대로 두셔도 됩니다."};
-    var list=REWRITE[kind],fit=list.filter(function(r){return !r[0]||r[0].test(s);}),r=fit.filter(function(x){return used.indexOf(x)<0;})[0]||list.filter(function(x){return used.indexOf(x)<0;})[0]||fit[0];
+    var list=REWRITE[kind],fit=list.filter(function(r){return !r[0]||r[0].test(s);}),r=fit.filter(function(x){return used.indexOf(x)<0;})[0]||fit[0];
     used.push(r);
     var sub=(TOPIC[kind]||[]).filter(function(x){return x[0].test(s);})[0],word=praise.concat(skill);
     return {ok:false,say:(word.length?quote(word)+"만으로는 무엇을 했는지 보이지 않습니다. ":"")+r[1]+(end?" "+end:""),why:r[1],ex:[r[2],r[3],sub?sub[1]:r[4]]};
@@ -1572,10 +1583,11 @@ dialog.mail::backdrop{background:none}
   function trimPraise(s){return s.replace(/(^|\s)(열심히|적극적으로|훌륭하게|훌륭히|성실하게|성실히|매우|아주|뛰어난|훌륭한|우수한|탁월한|남다른)(?=\s)/g,"").replace(/\s{2,}/g," ").trim();}
   function drawFull(){
     fullText.textContent="";fullWhy.textContent="";
-    var all="",added=0,p0=el("p"),why=el("ol","why");
+    var all="",added=0,p0=el("p"),why=el("ol","why"),seen=[];
     parts.forEach(function(p){
       if(p.skip)return;
       var mine=p.cur!==p.orig||!p.ex?p.cur:trimPraise(p.orig),more=p.cur===p.orig&&p.ex?p.ex[2].replace(/[\[\]]/g,""):"";
+      if(seen.indexOf(more)>-1)more="";else if(more)seen.push(more); /* 같은 예시는 한 번만 보탠다 */
       if(!/[.!?。]\S?$/.test(mine))mine+=".";
       if(all){p0.appendChild(document.createTextNode(" "));all+=" ";}
       paint(p0,mine,false);all+=mine;added+=(mine.match(BLANK)||[]).length+madeUp(mine,true);
@@ -1647,7 +1659,7 @@ dialog.mail::backdrop{background:none}
     var x=document.getElementById("lineText").value.trim(),m=document.getElementById("noteMsg"),b=this;
     if(!x){m.className="code-msg";m.textContent="생각을 먼저 써 주세요.";return;}
     b.disabled=true;
-    keepText({action:"keep",box:"note",who:document.getElementById("lineName").value.trim(),text:x,open:true},m).then(function(ok){b.disabled=false;if(ok){m.textContent="저장되었습니다. 아래에서 볼 수 있습니다.";addNote({who:document.getElementById("lineName").value.trim()||"별명 없음",text:x},true);}});
+    keepText({action:"keep",box:"note",who:document.getElementById("lineName").value.trim(),text:x,open:true},m).then(function(ok){b.disabled=false;if(ok==="unlisted")m.textContent="저장되었지만 아래 목록에는 올리지 못했습니다. 한 번 더 눌러 주세요.";else if(ok){m.textContent="저장되었습니다. 아래에서 볼 수 있습니다.";addNote({who:document.getElementById("lineName").value.trim()||"별명 없음",text:x},true);}});
   });
   document.getElementById("checkBtn").addEventListener("click",function(){
     var t=guideText.value.trim();
@@ -1657,7 +1669,7 @@ dialog.mail::backdrop{background:none}
       return;
     }
     if(t===sample){keepMsg.className="code-msg ok";keepMsg.textContent="연습 문장은 저장하지 않습니다.";}
-    else if(BLANK.test(t)||madeUp(t)){keepMsg.className="code-msg";keepMsg.textContent="아직 저장하지 않았습니다. 빈칸과 가상의 예를 실제로 한 일로 바꾼 뒤 다시 눌러 주세요.";}
+    else if(BLANK.test(t)||madeUp(t)||madeUp(t,true)>1){ /* 짧은 말 하나는 실제로 한 일과 겹칠 수 있어 알리기만 한다 */keepMsg.className="code-msg";keepMsg.textContent="아직 저장하지 않았습니다. 빈칸과 가상의 예를 실제로 한 일로 바꾼 뒤 다시 눌러 주세요.";}
     else keepText({action:"keep",box:"guide",kind:kind,text:t},keepMsg);
     BLANK.lastIndex=0;
     drawSents(guideText.value);
@@ -1701,4 +1713,5 @@ dialog.mail::backdrop{background:none}
 })();
 </script>
 <script src="assets/logo3d.js?v=1"></script>
+<script src="assets/mail3d.js?v=1"></script>
 </body></html>
