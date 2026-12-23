@@ -392,7 +392,7 @@ footer b{color:var(--ink)}
         <p class="intro-big">학생이 읽고, 질문하고, 근거를 살피고, 자기 생각을 표현하게 돕는 것. <span>그게 제 수업의 전부입니다.</span></p>
         <div class="about-layout">
           <figure class="portrait">
-            <div class="frame"><img src="assets/portrait.jpg?v=2" width="640" height="800" loading="lazy" alt="칠판 앞에 선 국어교사 김경우"></div>
+            <div class="frame"><img src="assets/portrait.jpg?v=3" width="640" height="800" loading="lazy" alt="국어교사 김경우"></div>
             <figcaption>김경우<span>서서울생활과학고등학교 국어교사 · 대외협력부장</span></figcaption>
           </figure>
           <div>
@@ -908,7 +908,7 @@ footer b{color:var(--ink)}
   });
   function readFile(f){return new Promise(function(ok,bad){var r=new FileReader();r.onload=function(){ok(r.result.split(",")[1]||"");};r.onerror=bad;r.readAsDataURL(f);});}
   /* 원고지: 쓴 만큼 늘어나는 원고지에 바로 보여 준다. 저장하거나 보내지 않는다. 과제 제출, 길잡이, 생각 남기기가 함께 쓴다 */
-  /* 빨간 펜: 자주 틀리는 표현만 이 화면 안에서 찾는다. 고칠지는 쓴 사람이 고른다 */
+  /* 빨간 펜: 자주 틀리는 표현 목록과 한국어 분석기로 이 화면 안에서 찾는다. 고칠지는 쓴 사람이 고른다 */
   var PEN=[
     [/됬/g,"됐","'되었'을 줄이면 '됐'입니다."],
     [/되요/g,"돼요","'되어요'를 줄이면 '돼요'입니다."],
@@ -925,7 +925,7 @@ footer b{color:var(--ink)}
     [/금새(?![를의])/g,"금세","'지금 바로'라는 뜻이면 '금세'입니다."],
     [/오랫만/g,"오랜만","'오래간만'을 줄인 말이라 '오랜만'입니다."],
     [/역활/g,"역할","'역할'로 씁니다."],
-    [/희안하/g,"희한하","'희한하다'로 씁니다."],
+    [/희안(?=[하한해할함])/g,"희한","'희한하다'로 씁니다."],
     [/(일일|곰곰|깨끗|틈틈|가까|겹겹|누누)히/g,"$1이","이 말은 '이'로 끝납니다."],
     [/([가-힣]) ?수 ?(?=[있없])/g,function(m,c){
       return (c.charCodeAt(0)-44032)%28===8&&!/[실필홀별술철칠월일물]/.test(c)?c+" 수 ":m;},"'수'는 앞뒤를 띄어 씁니다."],
@@ -940,7 +940,8 @@ footer b{color:var(--ink)}
     [/(할|될|볼)(?=려[고면는])/g,function(m){return {"할":"하","될":"되","볼":"보"}[m];},"'-려고' 앞에는 'ㄹ'을 덧붙이지 않습니다."],
     [/([할갈볼될줄올쓸])꺼(?=[야예다니라면고임])/g,"$1 거","소리는 [꺼]로 나도 '거'로 쓰고 띄어 씁니다."],
     [/(^|\s)([내네])꺼/g,function(m,a,b){return a+b+" 거";},"'것'을 줄인 말은 '거'로 쓰고 띄어 씁니다."],
-    [/(거|뭐)에요/g,"$1예요","받침이 없으면 '예요'로 씁니다."],
+    [/(^|[\s은는을할될일던갈볼줄쓸올먹읽인한])거에요/g,"$1거예요","'것이에요'를 줄이면 '거예요'입니다."],
+    [/뭐에요/g,"뭐예요","'무엇이에요'를 줄이면 '뭐예요'입니다."],
     [/아니예요/g,"아니에요","'아니다'는 '아니에요'로 씁니다."],
     [/것이예요/g,"것이에요","받침이 있으면 '이에요'로 씁니다."],
     [/읍니다/g,"습니다","'-습니다'로 씁니다."],
@@ -950,13 +951,13 @@ footer b{color:var(--ink)}
     [/오랜 ?동안/g,"오랫동안","'오랫동안'으로 씁니다."],
     [/(^|\s)(?:구지|궂이)(?=\s)/g,"$1굳이","'굳이'로 씁니다."],
     [/어떡게/g,"어떻게","'어떻게'로 씁니다."],
-    [/어의(?= ?[없가])/g,"어이","'어이없다'로 씁니다."],
+    [/어의(?=(?:가|는|도)? ?없)/g,"어이","'어이없다'로 씁니다."],
     [/떄/g,"때","잘못 누른 글자입니다. '때'로 씁니다."],
-    [/바램/g,"바람","'바라다'에서 온 말은 '바람'입니다. 색이 바랜 것이면 그대로 둡니다."],
+    [/(^|[^색빛])바램/g,"$1바람","'바라다'에서 온 말은 '바람'입니다. 색이 바랜 것이면 그대로 둡니다."],
     [/([기길]) ?바래/g,"$1 바라","'바라다'이므로 '바라'로 씁니다."],
     [/설레임/g,"설렘","'설레다'에서 온 말은 '설렘'입니다."],
     [/설레이(?=[는고며지다])/g,"설레","'설레다'로 씁니다."],
-    [/더 낳은/g,"더 나은","'더 좋다'는 뜻이면 '나은'입니다."],
+    [/더 낳은(?= ?(?:방법|생각|삶|세상|미래|결과|선택|사람|내일|사회|글|것))/g,"더 나은","'더 좋다'는 뜻이면 '나은'입니다."],
     [/((?:병|감기|상처)[이가] )낳/g,"$1낫","병이 없어지는 것은 '낫다'입니다."],
     [/들어(?=났|난[다 ]|나[는고다지며])/g,"드러","'보이게 되다'는 뜻이면 '드러나다'입니다."],
     [/뒤쳐(?=[지진졌질])/g,"뒤처","'뒤처지다'로 씁니다."],
@@ -989,7 +990,7 @@ footer b{color:var(--ink)}
     [/햇님/g,"해님","'해님'으로 씁니다."],
     [/폐쇠/g,"폐쇄","'폐쇄'로 씁니다."],
     [/설겆이/g,"설거지","'설거지'로 씁니다."],
-    [/찌게(?=[\s.,를가는도와]|$)/g,"찌개","'찌개'로 씁니다."],
+    [/(김치|된장|부대|두부|동태|참치|고추장|청국장)( ?)찌게/g,"$1$2찌개","음식 이름은 '찌개'로 씁니다."],
     [/떡볶기/g,"떡볶이","'떡볶이'로 씁니다."],
     [/육계장/g,"육개장","'육개장'으로 씁니다."],
     [/곱배기/g,"곱빼기","'곱빼기'로 씁니다."],
@@ -1006,32 +1007,116 @@ footer b{color:var(--ink)}
     [/([가-힣])고싶/g,"$1고 싶","'-고'와 '싶다'는 띄어 씁니다."],
     [/([는던])것(?=[이은을도과만])/g,"$1 것","'것'은 앞말과 띄어 씁니다."],
     [/뿐만아니라/g,"뿐만 아니라","'아니라'는 띄어 씁니다."],
-    [/때 마다/g,"때마다","'마다'는 앞말에 붙여 씁니다."]
+    [/때 마다/g,"때마다","'마다'는 앞말에 붙여 씁니다."],
+    /* 붙여 쓴 말: 조사 뒤에 자주 쓰는 움직임말·상태말이 바로 오면 띄운다 */
+    [/([가-힣]+(?:[을를]))(?=(?:했|한다|하는|하고|하며|하였|하면|합니|해[서요야]|할 |먹[었는고으을습]|읽[었는고으을습어]|보[았고는면며]|봤|본다|봅니|쓰[고는면며]|썼|쓴다|씁니|쓸 |만들|만든|배[우운웠]|느[끼낀꼈]|생각|알[았고게아]|찾[았는고아으]|받[았는고아으]|주[었고는]|줬|준다|듣[고는]|들었|들으|들고|타고|탔|탄다|잡[았고는아]|좋아|싫어|가지고|가졌|가진|던[지졌진]|열[었고어]|닫[았고아]|그[렸린리]|부[르른]|불렀|지키|지켰|위해|위한|통해|통한|따라|향해|떠올|바라|바꾸|바꿨|도와|돕[고는]|잃|잊|얻|이해|표현|사랑|기다|버[리렸린]|입[었고는]|마[시셨신]|깨달|나누|나눴|남[기겼긴]|시작|선택|비교|설명|관찰|발견|정리))/g,"$1 ","'을/를' 뒤는 띄어 씁니다."],
+    [/([가-힣]+(?:에서|에게|에|으로|[이가은는도]))(?=(?:날아(?:다|가|갔|간|온|왔|올)|달려(?:가|갔|간|온|왔|들)|달린다|달렸|뛰어(?:가|갔|간|온|왔|다|놀|들|내)|걸어(?:가|갔|간|온|왔|다)|먹[었는고으을습]|읽[었는고으을습]|있[다었는고으을습어지]|없[다었는고으을습어지]|좋[다았은아고습]|싫[다었은어고습]|많[다았은아고습]|적었|만들|생각[하했한이]|느[끼낀꼈]|알[았게려]|배[우운웠]|공부|살[았고]|산다|웃[었는고으]|울[었고]|운다|아프|아팠|슬프|슬펐|기쁘|기뻤|예쁘|예뻤|예쁜|아름|무섭|무서|재미|어렵|어려|쉽[다게고]|크다|컸다|작[다았은]|높[다았은]|말[했한하]|자고 |잤다|놀[았고]|논다|앉[았아]|피었|핀다|흐[르른]|흘[러렀]|떨어|나타|사라|시작|필요|중요|매우|아주|정말|너무|함께|열심히|다시))/g,function(m,w){
+      return /^(?:어이|사이)$/.test(w)?m:w+" ";},"앞말의 조사 뒤는 띄어 씁니다."],
+    [/(^|[\s"'“‘(])(나는|저는|너는|우리는|그는|그녀는|나를|저를|우리를|내가|제가|네가|우리가)(?=[가-힣]{2})/g,function(m,a,b){
+      var s=arguments[arguments.length-1],n=s.substr(arguments[arguments.length-2]+m.length,2);
+      return /^(?:데|지|족|슴|방|락|죽|요|구|게)/.test(n)?m:a+b+" ";},"'나는', '내가' 같은 말 뒤는 띄어 씁니다."],
+    [/([가-힣]기)때문/g,"$1 때문","'때문'은 앞말과 띄어 씁니다."],
+    [/([할될볼갈올줄쓸]|[었았했겠]을|먹을|읽을|있을|없을)때(?=[가-힣]?(?:[\s.,!?]|$)|마다|부터|까지|에는)/g,"$1 때","'때'는 앞말과 띄어 씁니다."],
+    [/([가-힣][는은던])사람/g,"$1 사람","'사람'은 앞말과 띄어 씁니다."],
+    [/(그리고|그러나|그래서|하지만|그런데|그러면|왜냐하면|따라서)(?![는은도만인])(?=[가-힣]{2})/g,"$1 ","이어 주는 말 뒤는 띄어 씁니다."],
+    [/([다요까죠][.!?])(?=[가-힣])/g,"$1 ","문장이 끝나면 한 칸 띄어 씁니다."],
+    [/나르는 ?(?=새(?![벽로해])|나비|비행기|벌|잠자리|풍선|연[이을])/g,function(m){var n=arguments.length;var b=arguments[n-1].slice(0,arguments[n-2]);return /[을를]\s*$/.test(b)&&!/(하늘|공중|허공)을\s*$/.test(b)?m:"나는 ";},"하늘을 '날다'는 '나는'으로 씁니다. '나르다'는 물건을 옮길 때 씁니다."],
+    [/떠러(?=[지진질져졌뜨트])/g,"떨어","'떨어지다'로 씁니다."],
+    [/([가-힣]) (에서|에게|에는|에도|으로|를|을|에)(?=[\s.,!?]|$)/g,function(m,a,b){return a+b;},"조사는 앞말에 붙여 씁니다."],
+    [/([가-힣]) (에서|에게)(?=[가-힣])/g,function(m,a,b){return a+b+" ";},"조사는 앞말에 붙이고, 뒷말과는 띄어 씁니다."],
+    [/(친구|아버지|어머니|할머니|할아버지|엄마|아빠|동생|선생님|학생|주인공|인물|작가|아이|사람|나비|고양이|강아지)(들?)(이|가|은|는|께서)(?=[가-힣]{2})(?!들|다|라|나|니|었|에|고|며|면|지|야|데|커녕|든|므로|란|자|여|랑)/g,"$1$2$3 ","'이/가', '은/는' 뒤는 띄어 씁니다."],
+    [/(인물|주인공|작가|사람|친구|우리|학생|선생님|작품|사회|자신)의(?=[가-힣]{2})/g,"$1의 ","'의' 뒤는 띄어 씁니다."],
+    [/(비|눈)(가|이)(?=오[기는고면]|온다|왔|올|내리|내렸)/g,"$1$2 ","'이/가' 뒤는 띄어 씁니다."],
+    [/((?:학교|집|방|교실|도서관|공원|병원|회사|바다|산|밖|안|곳)(?:에|으로|로))(?=가[고서는면]|간다|갔|갈|오[고는면]|온다|왔|들어|도착)/g,"$1 ","'에', '로' 뒤는 띄어 씁니다."],
+    [/(읽고|먹고|듣고|만들고|배우고)(?=[가-힣]+[을를이가])/g,"$1 ","이어지는 말은 띄어 씁니다."],
+    [/(있는|없는|좋은|많은|같은|아름다운|새로운|읽은|읽는|먹은|먹는)(?=[가-힣])(?![데지가대다걸게건줄만이법커])/g,"$1 ","꾸며 주는 말 뒤는 띄어 씁니다."],
+    [/([가-힣])앗(?=[다습고는지던으어])/g,function(m,c){return /[빼씨]/.test(c)?m:c+"았";},"지난 일을 나타내는 '-았-'은 'ㅆ' 받침입니다."],
+    [/([가-힣])엇(?=[다습고는지던으어])/g,function(m,c){return c==="무"?m:c+"었";},"지난 일을 나타내는 '-었-'은 'ㅆ' 받침입니다."],
+    [/겟(?=[다습고는지던으어네])/g,"겠","'-겠-'으로 씁니다."],
+    [/(햇|됏|갓|왓|봣|줫|졋|혓|렷|녓|텃|섯)(?=다[\s.,!?고는]|습니)/g,function(m){return {"햇":"했","됏":"됐","갓":"갔","왓":"왔","봣":"봤","줫":"줬","졋":"졌","혓":"혔","렷":"렸","녓":"녔","텃":"텄","섯":"섰"}[m];},"지난 일을 나타내는 받침은 'ㅆ'입니다."],
+    [/([해아어가와봐써돼서])야(?=[할한하했합해돼된되됩됐])(?=(?:할|한다|하는|하고|했|합니|해|돼|된다|되는|되고|됩니|됐))/g,"$1야 ","'-야' 뒤의 '하다', '되다'는 띄어 씁니다."],
+    [/가르켜(?= ?[주줬준])/g,"가르쳐","지식을 알려 주는 것은 '가르치다'입니다."],
+    [/가르키/g,"가리키","손으로 집어 보이는 것은 '가리키다', 지식을 알려 주는 것은 '가르치다'입니다."],
+    [/(^|\s)조은(?=\s)/g,"$1좋은","'좋다'이므로 '좋은'입니다."],
+    [/눈쌀/g,"눈살","'눈살'로 씁니다."],
+    [/(가벼|새로)히/g,"$1이","이 말은 '이'로 끝납니다."],
+    [/꺼꾸로/g,"거꾸로","'거꾸로'로 씁니다."],
+    [/(파|노)랏다/g,"$1랗다","'파랗다', '노랗다'처럼 'ㅎ'을 받칩니다."]
   ];
   function findPen(t,keep){
     var f=[];
     PEN.forEach(function(p){
       t.replace(p[0],function(m){
-        var at=arguments[arguments.length-2],to=typeof p[1]==="function"?p[1].apply(null,arguments):p[1].replace("$1",arguments[1]);
-        if(to!==m&&keep.indexOf(at)<0)f.push({at:at,from:m,to:to,why:p[2]});
+        var a=arguments,at=a[a.length-2],to=typeof p[1]==="function"?p[1].apply(null,arguments):p[1].replace(/\$(\d)/g,function(z,n){return a[n]||"";});
+        var next=/\S $/.test(to)&&!/\s$/.test(m)?t.slice(at+m.length).match(/^\S{1,6}/):null; /* 띄는 자리가 보이게 뒷말까지 보여 준다 */
+        if(to!==m&&keep.indexOf(at)<0)f.push({at:at,from:m+(next?next[0]:""),to:to+(next?next[0]:""),why:p[2]});
         return m;
       });
     });
     return f.sort(function(a,b){return a.at-b.at;});
   }
   function add(p,tag,text,cls){var e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;p.appendChild(e);return e;}
+  /* 한국어 분석기: 맞춤법 살펴보기를 처음 누를 때 받아 이 기기 안에서만 돌린다(assets/kiwi). 못 받으면 PEN 목록만 쓴다 */
+  var kiwi={state:"",at:0,wait:{},n:0,watch:[],
+    tell:function(){this.watch.forEach(function(f){f();});},
+    start:function(){
+      if(kiwi.state==="load"||kiwi.state==="on")return;
+      kiwi.state="load";kiwi.at=0;
+      var fail=kiwi.fail=function(){clearTimeout(kiwi.dog);kiwi.state="off";kiwi.wait={};if(kiwi.w)kiwi.w.terminate();kiwi.w=null;kiwi.tell();};
+      try{kiwi.w=new Worker("assets/kiwi/spell.js?v=1",{type:"module"});}catch(e){kiwi.state="off";return;}
+      kiwi.w.onerror=fail;
+      kiwi.w.onmessage=function(e){
+        var d=e.data;
+        if("progress" in d){kiwi.at=d.progress;kiwi.watchdog();kiwi.tell();return;}
+        if(d.error){fail();return;}
+        kiwi.state="on";var f=kiwi.wait[d.id];delete kiwi.wait[d.id];if(!Object.keys(kiwi.wait).length)clearTimeout(kiwi.dog);if(f)f(d.found);
+      };
+    },
+    /* 40초 동안 소식이 없으면 그만두고 목록만 쓴다. 단추를 다시 누르면 새로 시작한다 */
+    watchdog:function(){clearTimeout(kiwi.dog);kiwi.dog=setTimeout(function(){kiwi.fail();},kiwi.limit||40000);},
+    ask:function(text,done){kiwi.start();if(!kiwi.w)return;kiwi.watchdog();kiwi.wait[++kiwi.n]=done;kiwi.w.postMessage({id:kiwi.n,text:text});}
+  };
   /* o: tab 탭 이름, text·sheet·pen·btn 칸 이름, max 넘기면 안 되는 글자 수(없으면 0), after(글자 수) 다시 그린 뒤 할 일 */
   function manuscript(o){
-  var lineText=document.getElementById(o.text),lineSheet=document.getElementById(o.sheet),pen=document.getElementById(o.pen),penOn=false,penKeep=[]; /* 그대로 두기로 한 자리 */
+  var lineText=document.getElementById(o.text),lineSheet=document.getElementById(o.sheet),pen=document.getElementById(o.pen),penOn=false,penKeep=[],deep={text:null,asked:null,found:[]}; /* penKeep: 그대로 두기로 한 자리 */
+  /* 목록에서 찾은 것에 분석기가 찾은 것을 더한다. 겹치면 목록을 따른다 */
+  function look(){
+    var v=lineText.value,f=findPen(v,penKeep);
+    if(!v.trim())return f;
+    if(deep.text!==v){
+      if(deep.asked!==v&&kiwi.state!=="off"){deep.asked=v;kiwi.ask(v,function(r){if(lineText.value!==v)return;deep.text=v;deep.found=r;if(penOn)drawLine();});}
+      return f;
+    }
+    var bare=function(x){return x.from.replace(/\s/g,"")===x.to.replace(/\s/g,"");};
+    /* 띄어쓰기는 낱말을 통째로 보는 분석기를 앞세운다 */
+    f=f.filter(function(y){return !bare(y)||!deep.found.some(function(x){return bare(x)&&x.at<y.at+y.from.length&&y.at<x.at+x.from.length;});});
+    deep.found.forEach(function(x){
+      if(penKeep.indexOf(x.at)<0&&!f.some(function(y){return x.at<y.at+y.from.length&&y.at<x.at+x.from.length;}))f.push(x);
+    });
+    return f.sort(function(a,b){return a.at-b.at;});
+  }
+  function penSay(found){
+    if(!lineText.value.trim())return "글을 먼저 써 주세요.";
+    var n=found.length?"살펴볼 곳이 "+found.length+"군데 있습니다. 고칠지 직접 골라 보세요.":"";
+    if(kiwi.state==="off")return (n||"더 살펴볼 곳을 찾지 못했습니다.")+" 분석기를 불러오지 못해 자주 틀리는 표현만 찾았습니다.";
+    if(deep.text!==lineText.value)return (n?n+" ":"")+(kiwi.state==="load"?"맞춤법 분석기를 준비하고 있습니다("+kiwi.at+"%). 처음 한 번은 시간이 걸립니다.":"살펴보고 있습니다.");
+    return n||"더 살펴볼 곳을 찾지 못했습니다. 놓친 곳이 있을 수 있으니 한 번 더 읽어 보세요.";
+  }
+  kiwi.watch.push(function(){
+    if(!penOn)return;
+    if(kiwi.state==="off"){deep.asked=null;drawLine();return;}
+    var m=pen.querySelector(".pen-msg");if(m)m.textContent=penSay(findPen(lineText.value,penKeep));
+  });
   function drawPen(found){
     pen.hidden=!penOn;pen.textContent="";
     if(!penOn)return;
-    add(pen,"p",!lineText.value.trim()?"글을 먼저 써 주세요.":found.length?"살펴볼 곳이 "+found.length+"군데 있습니다. 고칠지 직접 골라 보세요.":"더 살펴볼 곳을 찾지 못했습니다. 자주 틀리는 표현만 찾으니 한 번 더 읽어 보세요.","pen-msg");
+    add(pen,"p",penSay(found),"pen-msg");
     var ul=add(pen,"ul","");
     found.forEach(function(x){
       var li=add(ul,"li",""),w=add(li,"div","","w");
       add(w,"del",x.from);add(w,"b",x.to);add(w,"small",x.why);
       add(li,"button","고치기","fix").onclick=function(){
+        if(lineText.value.substr(x.at,x.from.length)!==x.from){drawLine();return;} /* 그사이 글이 바뀌었으면 다시 찾는다 */
         var v=lineText.value.slice(0,x.at)+x.to+lineText.value.slice(x.at+x.from.length);
         if(o.max&&v.length>o.max){w.lastChild.textContent="고치면 "+o.max+"자를 넘습니다. 글을 조금 줄인 뒤 다시 살펴보세요.";return;}
         penKeep=penKeep.map(function(p){return p>x.at?p+x.to.length-x.from.length:p;});lineText.value=v;oldReceipt();drawLine();
@@ -1042,7 +1127,7 @@ footer b{color:var(--ink)}
   function drawLine(){
     var cols=getComputedStyle(lineSheet).gridTemplateColumns.split(" ").length,out=[],bad=[],n=0,pos=0;
     if(cols<2)return; /* 다른 탭을 보고 있을 때 */
-    var found=penOn?findPen(lineText.value,penKeep):[];
+    var found=penOn?look():[];
     /* 원고지 쓰는 법: 문단 첫 칸은 비우고, 줄 첫 칸에는 띄어쓰기와 마침표·쉼표를 두지 않는다 */
     if(lineText.value)out.push("");
     Array.from(lineText.value).forEach(function(c){
@@ -1063,7 +1148,7 @@ footer b{color:var(--ink)}
     drawPen(found);
   }
   lineText.addEventListener("input",function(){penOn=false;drawLine();});
-  document.getElementById(o.btn).addEventListener("click",function(){penOn=true;penKeep=[];drawLine();});
+  document.getElementById(o.btn).addEventListener("click",function(){if(kiwi.state==="off")kiwi.state="";penOn=true;penKeep=[];deep.asked=null;drawLine();});
   window.addEventListener("resize",drawLine);
   window.addEventListener("popstate",function(){setTimeout(drawLine,0);});
   document.querySelectorAll('[data-tab="'+o.tab+'"]').forEach(function(b){b.addEventListener("click",drawLine);});
@@ -1076,10 +1161,10 @@ footer b{color:var(--ink)}
   /* 생활기록부 길잡이 */
   /* 2026 학교생활기록부 기재요령(고) 208쪽 영역별 최대 글자수. 해마다 바뀌므로 새 학년도에 확인할 것 */
   var LIMIT={
-    "과목별 세부능력 및 특기사항":[500,"1·2학년 공통과목은 1과 2를 합쳐 500자입니다."],
-    "행동특성 및 종합의견":[300,"올해 500자에서 300자로 줄었습니다."],
-    "자율활동":[500,""],
-    "진로활동":[500,"올해 700자에서 500자로 줄었습니다."]
+    "과목별 세부능력 및 특기사항":[500,"과목마다 1,500바이트(한글 500자)입니다. 2026학년도 1·2학년 공통과목은 1학기와 2학기를 합쳐 1,500바이트입니다(예: 공통국어1 + 공통국어2). 전공실무과목은 학기마다 1,500바이트입니다."],
+    "행동특성 및 종합의견":[300,"1학기와 2학기를 합쳐 한 해 900바이트(한글 300자)입니다. 올해 500자에서 300자로 줄었습니다."],
+    "자율활동":[500,"1학기와 2학기를 합쳐 한 해 1,500바이트(한글 500자)입니다."],
+    "진로활동":[500,"1학기와 2학기를 합쳐 한 해 1,500바이트(한글 500자)입니다. 올해 700자에서 500자로 줄었습니다."]
   };
   var kind="과목별 세부능력 및 특기사항";
   var guideText=document.getElementById("guideText");
@@ -1098,7 +1183,7 @@ footer b{color:var(--ink)}
     var t=guideText.value;
     gauge("st",t,LIMIT[kind][0]*3);
     document.getElementById("stMax").textContent=(LIMIT[kind][0]*3).toLocaleString("ko-KR");
-    document.getElementById("stRule").textContent="2026 기재요령 기준 "+LIMIT[kind][0]+"자. "+LIMIT[kind][1];
+    document.getElementById("stRule").textContent="2026 기재요령 기준: "+LIMIT[kind][1];
     var s=sentences(t).length;
     document.getElementById("stSents").textContent=t.trim()?s:0;
   }
