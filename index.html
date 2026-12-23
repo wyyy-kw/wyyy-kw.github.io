@@ -832,7 +832,6 @@ dialog.mail::backdrop{background:none}
           <button class="btn plain" id="sampleBtn" type="button">고칠 점이 있는 문장으로 연습하기</button>
           <button class="btn plain" id="holdBtn" type="button" hidden>쓰던 글 되돌리기</button>
         </p>
-        <p class="hint" style="margin-top:12px">점검한 글은 저장되어 홈페이지를 운영하는 김경우 선생님이 볼 수 있습니다. <b class="pt3">학생 이름과 개인정보는 지우고 넣어 주세요.</b></p>
         <p class="code-msg" id="keepMsg" role="status"></p>
       </div>
       <div id="guideResult" class="result" role="region" aria-labelledby="resultHead">
@@ -995,7 +994,7 @@ dialog.mail::backdrop{background:none}
     kept[body.box]=key;msg.className="code-msg ok";msg.textContent="저장하고 있습니다.";
     return call(body).then(function(r){
       if(!r.ok)throw new Error(r.msg);
-      if(kept[body.box]===key&&(body.box!=="guide"||guideText.value.trim()===body.text)){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}if(r.listed===false){kept[body.box]="";return "unlisted";}return true;
+      if(kept[body.box]===key){msg.className="code-msg ok";msg.textContent="저장되었습니다.";}if(r.listed===false){kept[body.box]="";return "unlisted";}return true;
     }).catch(function(e){
       if(kept[body.box]===key){kept[body.box]="";msg.className="code-msg";msg.textContent=/[가-힣]/.test(e.message)?e.message:"저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";}return false;
     });
@@ -1554,8 +1553,7 @@ dialog.mail::backdrop{background:none}
       keepMsg.textContent="";subjMsg.className="code-msg";subjMsg.textContent="과목을 먼저 골라 주세요.";
       document.getElementById("subjBox").scrollIntoView({block:"center"});subjPick.focus({preventScroll:true});return;
     }
-    if(isSample(t)){keepMsg.className="code-msg ok";keepMsg.textContent="연습 문장은 저장하지 않습니다.";}
-    else keepText({action:"keep",box:"guide",kind:kind,text:t},keepMsg);
+    /* 길잡이 글은 저장하지도 보내지도 않는다(욕망왕님 26.12.24) */
     drawResult(t);
     /* 휴대폰에서는 결과가 아래에 있으므로 바로 데려간다. 컴퓨터에서는 옆에 보인다 */
     var head=document.getElementById("resultHead"),box=document.getElementById("guideResult"),top=box.getBoundingClientRect().top;
