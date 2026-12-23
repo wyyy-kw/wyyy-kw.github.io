@@ -79,12 +79,6 @@ figure{margin:0}
 .wr{display:flex;height:var(--cell);padding-left:20px;margin-bottom:10px;border-block:1.5px solid var(--ln);
   background:repeating-linear-gradient(90deg,var(--ln) 0 1.5px,transparent 1.5px var(--cell)) 20px 0 no-repeat}
 .wr i{flex:none;width:var(--cell);display:grid;place-items:center;font-style:normal;font-family:var(--title);font-weight:700;font-size:calc(var(--cell)*.72);line-height:1;letter-spacing:0;padding-left:1.5px}
-.wr .far{display:none}
-.wr .far{color:color-mix(in srgb,var(--on) 58%,var(--c))}
-/* 빨간 펜: 막연한 칭찬을 지우고 장면으로 고쳐 쓴 자리 */
-.wr .cut{position:relative}
-.wr .cut::after{content:"";position:absolute;left:-1px;right:-1px;top:47%;height:7px;background:#d3200f;transform:rotate(-3deg)}
-.wr .pen{color:#c81e0e}
 .head .photo{display:none}
 
 /* ---------- 본문 글 ---------- */
@@ -259,8 +253,6 @@ footer b{color:var(--ink)}
   .layout{grid-template-columns:288px minmax(0,1fr)}
   .sidebar{padding:24px 24px 18px}
   .brand button.name{font-size:1.95rem}
-  .wr .far{display:grid}
-  .wr .far.gap{visibility:hidden}
   .head .photo{display:block;position:absolute;right:0;top:0;height:100%;width:44%;object-fit:cover}
   .about-grid{grid-template-columns:1fr 1fr}
   .about-card{padding:40px 36px 46px}
@@ -491,8 +483,8 @@ footer b{color:var(--ink)}
       <div class="head">
         <p class="crumb">학생용</p>
         <h2 aria-label="과제·수행 제출">
-        <span class="wr" aria-hidden="true"><i>과</i><i>제</i><i>·</i><i>수</i><i>행</i><i class="far gap"></i><i class="far">?</i></span>
-        <span class="wr" aria-hidden="true"><i>제</i><i>출</i><i class="far gap"></i><i class="far gap"></i><i class="far gap"></i><i class="far gap"></i><i class="far">글</i></span>
+        <span class="wr" aria-hidden="true"><i>과</i><i>제</i><i>·</i><i>수</i><i>행</i></span>
+        <span class="wr" aria-hidden="true"><i>제</i><i>출</i></span>
         </h2>
         <p class="sub">인증하고, 내면 끝.</p></div>
       <div class="page">
@@ -613,8 +605,8 @@ footer b{color:var(--ink)}
       <div class="head">
         <p class="crumb">교사용</p>
         <h2 aria-label="생활기록부 길잡이">
-        <span class="wr" aria-hidden="true"><i>생</i><i>활</i><i>기</i><i>록</i><i>부</i><i class="far gap"></i><i class="far cut">성</i><i class="far cut">실</i></span>
-        <span class="wr" aria-hidden="true"><i>길</i><i>잡</i><i>이</i><i class="far gap"></i><i class="far gap"></i><i class="far gap"></i><i class="far pen">장</i><i class="far pen">면</i></span>
+        <span class="wr" aria-hidden="true"><i>생</i><i>활</i><i>기</i><i>록</i><i>부</i></span>
+        <span class="wr" aria-hidden="true"><i>길</i><i>잡</i><i>이</i></span>
         </h2>
         <p class="sub">칭찬은 장면으로, 평가는 관찰로.</p></div>
       <div class="page">
