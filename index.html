@@ -725,7 +725,8 @@ dialog.mail::backdrop{background:none}
           <input type="file" id="taskFile" style="width:100%" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.heic" aria-describedby="fileHint">
           <p class="hint" id="fileHint">한글, PDF, 워드, 파워포인트, 엑셀, 텍스트(txt), 사진 파일 하나. 20MB까지. 영상은 받지 않습니다.</p>
           <p class="err" id="submitErr" role="alert"></p>
-          <button class="btn" id="submitBtn" type="button" style="width:100%">제출하기</button>
+          <p class="hint" id="sendHint" hidden>1번 학생 인증을 마치면 「제출하기」를 누를 수 있습니다.</p>
+          <button class="btn" id="submitBtn" type="button" style="width:100%" disabled>제출하기</button>
         </div>
       </div>
 
@@ -1059,6 +1060,7 @@ dialog.mail::backdrop{background:none}
     var who=whoErr(),ok=codeOk()&&!who,msg=ok?"인증되었습니다.":codeOk()?"인증코드가 맞습니다. "+who:CODE_SAY[codeState]||"";
     codeMsg.classList.toggle("ok",ok);
     if(codeMsg.textContent!==msg)codeMsg.textContent=msg;
+    showDue(); /* 인증이 되거나 풀리면 제출하기 버튼도 따라 바뀐다 */
   }
   stuCode.addEventListener("input",function(){
     var v=stuCode.value=stuCode.value.replace(/\D/g,"");
@@ -1114,7 +1116,7 @@ dialog.mail::backdrop{background:none}
     else if(!s.set||now<s.a)state="아직 나온 수행 과제가 없습니다.";
     else if(now>=s.z)state="지금은 제출을 받지 않습니다.";
     else{open=true;state="지금 제출할 수 있습니다.";more="선생님이 제출을 닫기 전까지 낼 수 있습니다. 제출한 시각이 함께 저장됩니다.";}
-    submitBtn.disabled=!open||sending;
+    var ready=codeOk()&&!whoErr();submitBtn.disabled=!open||sending||!ready;document.getElementById("sendHint").hidden=!open||sending||ready; /* 학생 인증을 마쳐야 눌린다 */
     if(dueSeen===state+more)return open;
     dueSeen=state+more;
     var html=document.createElement("b");html.textContent=state;
