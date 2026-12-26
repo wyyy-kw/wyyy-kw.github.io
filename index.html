@@ -646,18 +646,52 @@ body{background:var(--bg)}
 .book3d .back .code{position:absolute;top:14px;right:14px}
 /* 과제 제출: 청록 */
 [data-tab="submit"],[data-view="submit"]{--bg:#f0fafa;--c:#d3f0f0;--on:#0a5c63;--t:#0a5c63;--w:#e2f6f6;--ln:#0a5c6333}
+/* 대문 QR: 큰 화면은 오른쪽 아래, 휴대폰에서는 숨긴다 */
+.gate-qr{position:absolute;right:max(32px,env(safe-area-inset-right));bottom:32px;z-index:3;margin:0;background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 8px 24px #0003;color:#1d1d1f;transition:opacity .3s}
+.gate-qr img{display:block;width:170px;height:170px}
+.gate-qr figcaption{margin-top:8px;font-size:.95rem;font-weight:700}
+#gate.open .gate-qr{opacity:0}
+@media(max-width:900px),(max-height:620px){.gate-qr{right:16px;bottom:16px;padding:8px}.gate-qr img{width:110px;height:110px}.gate-qr figcaption{font-size:.75rem}}
+@media(max-width:600px){.gate-qr{display:none}}
+/* 대문이 보일 때는 떠 있는 단추를 숨긴다 */
+body:has(#gate:not(.open)) .home-fab{display:none}
+/* 대문: 위 띠에 가리지 않게 */
+#gate .front{padding-top:92px;gap:10px}
+#gate .logo3d{height:min(40vh,400px)}
+/* 대문 이름: 크게, 한 자씩 살아 움직인다 */
+#gate .who{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:1.05rem;text-shadow:0 2px 10px #000b}
+#gate .who b{display:inline-flex;gap:.14em;font-size:2.7rem;line-height:1.25;font-weight:700;position:relative;padding:0 .25em}
+#gate .who b i{font-style:normal;display:inline-block;animation:nameUp .8s cubic-bezier(.2,1.6,.4,1) both,nameWave 3.2s ease-in-out infinite}
+#gate .who b i:nth-child(1){animation-delay:.3s,1.6s}
+#gate .who b i:nth-child(2){animation-delay:.55s,1.8s}
+#gate .who b i:nth-child(3){animation-delay:.8s,2s}
+#gate .who b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:9px;background:linear-gradient(90deg,#ffd84d,#ffb020);transform-origin:left;animation:nameLine .7s 1.3s ease-out both}
+@keyframes nameUp{from{opacity:0;transform:translateY(.7em) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes nameWave{0%,30%,100%{translate:0 0;color:#fff}15%{translate:0 -.16em;color:#ffd84d}}
+@keyframes nameLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 대문 QR: 테두리에 빛이 도는 흰 카드 */
+@property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
+.gate-qr{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#2fbf8f,#3b82f6,#ffd84d,#2fbf8f) border-box;border:5px solid transparent;border-radius:24px;padding:14px 14px 12px;box-shadow:0 16px 40px #0007;color:#14211c;font-family:var(--sans);animation:qrSpin 5s linear infinite}
+@keyframes qrSpin{to{--spin:360deg}}
+.gate-qr img{width:140px;height:140px;margin:0 auto}
+.gate-qr figcaption{margin-top:8px;line-height:1.35}
+.gate-qr figcaption b{display:block;font-size:1rem}
+.gate-qr figcaption span{display:block;font-size:.78rem;color:#5b6660}
+@media(max-width:900px),(max-height:620px){.gate-qr{border-radius:16px;padding:8px}.gate-qr img{width:96px;height:96px}.gate-qr figcaption span{display:none}.gate-qr figcaption b{font-size:.75rem}}
+@media(max-width:600px){#gate .logo3d{height:min(32vh,300px)}#gate .front{gap:8px}#gate .who{font-size:.9rem}#gate .who b{font-size:2.1rem}}
 </style>
 </head>
 <body data-view="about">
 <div id="gate">
   <div class="door l"></div><div class="door r"></div>
   <div class="front">
-    <p>서서울생활과학고등학교 국어교사 김경우</p>
     <button type="button" class="logo3d" id="logo3d" aria-label="학교 로고를 눌러 들어가기"><canvas></canvas><img src="assets/school-logo-large.png" alt=""></button>
     <h2>생각을 쓰는 교실</h2>
+    <p class="who">서서울생활과학고등학교 국어교사 <b aria-label="김경우"><i aria-hidden="true">김</i><i aria-hidden="true">경</i><i aria-hidden="true">우</i></b></p>
     <button type="button" id="enter" aria-label="들어가기"><span>들</span><span>어</span><span>가</span><span>기</span></button>
     <small>교사 개인 홈페이지이며 학교 공식 누리집이 아닙니다</small>
   </div>
+  <figure class="gate-qr"><img src="assets/qr-about.svg" width="170" height="170" alt="이 홈페이지로 가는 QR 코드"><figcaption><b>패드로 바로 열기</b><span>카메라로 비춰 보세요</span></figcaption></figure>
 </div>
 
 <div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen" aria-label="우체통 열기" title="우체통"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span></button></div>
