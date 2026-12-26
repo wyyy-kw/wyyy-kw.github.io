@@ -8,6 +8,8 @@
 <meta name="description" content="서서울생활과학고등학교 국어교사 김경우의 홈페이지. 교사 소개·경력, 과제·수행 제출, 생활기록부 길잡이, 링크 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
 /* 탭마다 색이 다르다. --c 바탕색, --on 바탕 위 글자색, --t 흰 종이 위에 쓰는 같은 계열 글자색, --w 아주 옅은 바탕 */
 :root{--ink:#17201c;--muted:#56605b;--line:#d5dad6;--paper:#ffffff;--field:#ffffff;--surface:#ffffff;--surface2:#eceeeb;--err:#c3170f;
@@ -192,7 +194,7 @@ section.block{margin-top:clamp(60px,9vh,96px);scroll-margin-top:24px}
 .step p.hint{margin:0;color:var(--muted)}
 label.f{display:block;font-weight:700;margin:20px 0 7px}
 input[type="text"],input[type="number"],input[type="password"],select,textarea{width:100%;min-height:3.25rem;background:var(--field);border:1.5px solid #88928c;border-radius:4px;padding:12px 14px;font-size:1.05rem}
-#stuYear,#stuGrade{-webkit-appearance:none;appearance:none;padding-right:46px;border:2px solid #1f4fc4;font-weight:700;cursor:pointer;background:#eef2fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231f4fc4' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 16px center/14px 9px}
+#stuYear,#stuGrade{-webkit-appearance:none;appearance:none;padding-right:46px;border:2px solid #0a5c63;font-weight:700;cursor:pointer;background:#e2f6f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230a5c63' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 16px center/14px 9px}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--c);outline-offset:-1px;border-color:var(--ink)}
 ::placeholder{color:#6b756f;opacity:1}
 textarea{min-height:190px;resize:vertical;line-height:2.4rem;padding-block:0;background:repeating-linear-gradient(transparent 0 calc(2.4rem - 1px),color-mix(in srgb,var(--t) 24%,transparent) calc(2.4rem - 1px) 2.4rem) local,var(--field)}
@@ -414,9 +416,250 @@ dialog.mail::backdrop{background:none}
 .mail .act button:disabled{opacity:.6;cursor:default}
 @media (min-width:740px){.sidebar{top:var(--bar);height:calc(100dvh - var(--bar))}.hero{min-height:calc(100dvh - var(--bar))}}
 @media print{.topbar{display:none}}
+
+/* ===== 연한 바탕, 위 메뉴, 살아 있는 글 ===== */
+#gate{position:fixed;inset:0;z-index:9;color:#fff;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.door.l{left:0}.door.r{right:0}
+.door::before{content:"";position:absolute;top:0;bottom:0;width:100vw;background:linear-gradient(rgba(12,20,30,.55),rgba(12,20,30,.72)),url(assets/school-hero.jpg) center/cover}
+.door.l::before{left:0}.door.r::before{right:0}
+.front{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .4s}
+.front h2{font-size:clamp(28px,6vw,48px)}
+.logo3d{position:relative;width:min(88vw,520px);height:min(52vh,440px);flex:none}
+.logo3d canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.logo3d img{max-width:78%;max-height:88%;object-fit:contain}
+.logo3d.on canvas{display:block}.logo3d.on img{display:none}
+#enter{display:flex;background:var(--paper);padding:8px;box-shadow:0 8px 24px #0006}
+#enter span{width:52px;height:52px;border:1px solid var(--rule);border-left-width:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--ink);animation:ink 4s infinite both}
+#enter span:first-child{border-left-width:1px}
+#enter span:nth-child(2){animation-delay:.25s}#enter span:nth-child(3){animation-delay:.5s}#enter span:nth-child(4){animation-delay:.75s}
+@keyframes ink{0%{color:transparent}8%,100%{color:var(--ink)}}
+#enter:hover,#enter:focus-visible{outline:3px solid var(--red)}
+@media(prefers-reduced-motion:reduce){#enter span{animation:none}}
+.front small{font-size:13px;opacity:.8}
+#gate.open .l{transform:translateX(-101%)}#gate.open .r{transform:translateX(101%)}
+#gate.open .front{opacity:0}
+#gate.open{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.door,.front{transition:none}}
+
+.front,#gate button{font-family:"Gowun Batang",serif}
+:root{--ink:#1d1d1f;--muted:#55555a;--line:#00000014;--sans:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;--title:"Pretendard Variable",Pretendard,sans-serif;--paper:#fff;--rule:#d9a79b;--red:#c23b2a}
+[data-tab="about"],[data-view="about"]{--bg:#f1f8f4;--c:#dcf0e5;--on:#0b5e3c;--t:#0b5e3c;--w:#e6f4ec;--ln:#0b5e3c33}
+[data-tab="submit"],[data-view="submit"]{--bg:#f2f6ff;--c:#dce8ff;--on:#1448b8;--t:#1448b8;--w:#e7efff;--ln:#1448b833}
+[data-tab="guide"],[data-view="guide"]{--bg:#fff9e9;--c:#ffebae;--on:#6e4c00;--t:#6e4c00;--w:#fff1c4;--ln:#6e4c0033}
+[data-tab="links"],[data-view="links"]{--bg:#fff5f1;--c:#ffdfd3;--on:#a02c0c;--t:#a02c0c;--w:#ffe9e1;--ln:#a02c0c33}
+[data-tab="note"],[data-view="note"]{--bg:#fff4f7;--c:#ffdae4;--on:#9a2049;--t:#9a2049;--w:#ffe6ed;--ln:#9a204933}
+body{background:var(--bg)}
+.topbar{background:var(--bg)!important;border:0!important}
+.layout{display:block!important}
+.sidebar{position:sticky!important;top:0;z-index:6;height:auto!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px clamp(16px,6vw,110px)!important;background:rgba(255,255,255,.92)!important;backdrop-filter:blur(12px);border:0!important;border-bottom:1px solid var(--line)!important;overflow:visible!important}
+.brand .school,.brand .who,.nav-subs,.side-foot,.side-qr{display:none!important}
+.brand button.name{margin:0;font-size:1.45rem!important;font-weight:800}.brand .name em{color:var(--t)}
+.side-nav{display:flex!important;flex-wrap:wrap;gap:8px;margin:0!important}
+.nav-main,.nav-main:hover{width:auto;height:auto;margin:0!important;min-height:0;padding:11px 20px!important;border-radius:99px;background:#f2f2f4;font-size:1.08rem}
+.nav-main[data-tab]:hover{background:var(--w)}
+.nav-main[aria-selected="true"]{background:var(--t)!important;color:#fff}
+.nav-main .for{margin-left:4px}
+.page{max-width:1180px;margin:0 auto;padding:0 24px!important}
+.head{background:var(--c)!important;color:var(--on);max-width:1180px;margin:20px auto 0;border-radius:28px;padding:34px 0 36px}
+.head>*{position:relative;z-index:1}.head canvas.drift{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.head .photo{display:none!important}
+.wr i{font-weight:800;animation:breathe 3.6s ease-in-out infinite}
+.wr i:nth-child(2n){animation-delay:-.9s}.wr i:nth-child(3n){animation-delay:-2.1s}
+@keyframes breathe{50%{transform:translateY(-6px) scale(1.06)}}
+.live{position:relative;max-width:1180px;margin:20px auto 0;height:min(62vh,600px);min-height:340px;border-radius:28px;overflow:hidden;background:#101722}
+.live .bg{position:absolute;inset:0;background:url(assets/school-hero.jpg) center/cover;opacity:.4;filter:blur(5px);scale:1.04;animation:slow 26s ease-in-out infinite alternate}
+@keyframes slow{to{transform:scale(1.12) translateY(-2%)}}
+.live canvas{position:absolute;inset:0;width:100%;height:100%}
+.lead{max-width:1180px;margin:42px auto 0;padding:0 24px}
+.lead h1{font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.3;letter-spacing:-.04em;margin:0 0 10px}
+.lead p{margin:0;color:var(--muted)}
+.about-card:nth-child(1){background:#dcf0e5;color:#0b3d28;border-radius:24px}
+.about-card:nth-child(2){background:#ffebae;border-radius:24px}
+.about-grid{gap:16px}
+@media(max-width:900px){.live,.head{margin-left:12px;margin-right:12px;border-radius:20px}.live{height:50vh}}
+@media(max-width:700px){.sidebar{position:static!important;padding:12px 14px!important}.side-nav{gap:6px}.nav-main,.nav-main:hover{font-size:.95rem;padding:9px 13px!important}}
+/* ===== 태블릿: 위 제목, 아래 왼쪽 안내 · 오른쪽 쓰기 ===== */
+@media(min-width:740px){
+ .head{--cell:56px;padding:20px 0 22px}
+ .head .crumb{margin-bottom:8px}.head .sub{margin-top:8px}
+ .split{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:18px;align-items:start;margin-top:18px}
+ .split>.guide-col{position:sticky;top:var(--mh,90px);max-height:calc(100dvh - var(--mh,90px) - 12px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 6px 24px 0}
+ .split>*{min-width:0}
+ .split>.guide-col>*:first-child,.split>.write-col>*:first-child,.split>.write-col .steps>*:first-child{margin-top:0!important}
+ .split .pair,.split .order.wide ol,.split .desk,.split .steps{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px}
+ .split .order.wide ol{gap:12px}
+ .split .lede{margin:0 0 16px;font-size:1rem}
+ .page:has(.split){max-width:1400px}
+}
+/* ===== 넓은 화면: 폭을 다 쓰고 글자도 함께 키운다 ===== */
+@media(min-width:1000px){
+ html{font-size:clamp(16px,1.05vw,21px)!important}
+ :root{--side:clamp(18px,3vw,64px)}
+ .sidebar{padding-left:var(--side)!important;padding-right:var(--side)!important}
+ .page,.page:has(.split){max-width:none!important;padding:0 var(--side)!important}
+ .head,.live{max-width:none;margin-left:var(--side);margin-right:var(--side)}
+ footer{margin-inline:var(--side)!important;max-width:none}
+ .head{--cell:clamp(56px,4.4vw,96px)}
+ .head .crumb,.head .sub{font-size:1.25rem}
+ .split{gap:clamp(18px,2.4vw,48px);grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+ /* 첫 화면: 풍경이 화면을 채우고 큰 제목을 그 위에 얹는다 */
+ .live{height:calc(100dvh - 210px);min-height:460px}
+ .lead{position:relative;z-index:1;max-width:none;margin:-13rem var(--side) 0;padding:0 2.4rem;height:13rem;color:#fff;text-shadow:0 2px 18px #0009;pointer-events:none}
+ .lead h1{font-size:clamp(2.4rem,3.6vw,4.4rem)}
+ .lead h1 br{display:none}
+ .lead p{color:#fff;font-size:1.15rem}
+ .lede,.about-card p{max-width:none}
+ .intro-big{max-width:none;font-size:2.2rem}
+}
+@media(min-width:1400px){
+ .about-layout{grid-template-columns:minmax(300px,24%) minmax(0,1fr)!important;gap:56px}
+ .about-layout>.portrait img{max-width:none}
+ .about-layout>:not(.portrait){columns:2;column-gap:56px}
+ .about-text{max-width:none}
+ #panel-links .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,4vw,80px);align-content:start}
+ #panel-links .page>:not(.link-sec){grid-column:1/-1}
+}
+/* ===== 낮춘 첫 화면과 책 카드 ===== */
+.live{height:clamp(300px,42vh,440px)!important;min-height:0!important}
+@media(min-width:1000px){.lead{margin-top:-8.5rem;height:8.5rem}.lead h1{font-size:clamp(2rem,2.8vw,3.4rem);margin-bottom:4px}}
+.books{margin:28px var(--side,16px) 0}
+.books h3{margin:0 0 14px;font-size:1.6rem;font-weight:800;letter-spacing:-.04em}
+.books ul{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.bk{border-radius:24px;padding:26px 26px 30px;min-height:240px;background:#e8f0ff}
+.bk2{background:#fff1e2}.bk3{background:#e6f6ea}
+.bk .tag{font-size:.85rem;font-weight:700;color:var(--muted)}
+.bk h4{margin:26px 0 2px;font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
+.bk .by{margin:0 0 18px;color:var(--muted)}
+.bk p{margin:0}
+/* ===== 돌아가는 책 ===== */
+.about-layout>.books{margin:0;columns:auto!important;text-align:center;min-width:0;grid-column:1/-1}
+.books .stage{height:380px;perspective:1100px;display:grid;place-items:center;overflow:hidden}
+.ring{position:relative;width:170px;height:250px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--r,0deg))}
+.book3d{position:absolute;inset:0;border:0;padding:0;min-height:0;background:none;cursor:pointer;transform-style:preserve-3d;transform:rotateY(var(--a)) translateZ(135px);--d:36px;--c:#1448b8}
+.book3d.b2{--c:#a02c0c}.book3d.b3{--c:#0b5e3c}
+.book3d .f{position:absolute;display:flex;flex-direction:column;backface-visibility:hidden;background:var(--c);color:#fff}
+.book3d .front,.book3d .back{inset:0;border-radius:2px 8px 8px 2px}
+.book3d .front{transform:translateZ(calc(var(--d)/2));padding:20px 16px;justify-content:space-between;text-align:left;box-shadow:inset 8px 0 0 #0003}
+.book3d .front b{font-size:1.5rem}.book3d .front i{font-style:normal;opacity:.85}
+.book3d .back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));filter:brightness(.85)}
+.book3d .spine,.book3d .pages{top:0;bottom:0;width:var(--d);left:calc(50% - var(--d)/2);align-items:center;justify-content:center}
+.book3d .spine{transform:rotateY(-90deg) translateZ(85px);filter:brightness(.72);writing-mode:vertical-rl;font-size:.9rem}
+.book3d .pages{transform:rotateY(90deg) translateZ(82px);top:4px;bottom:4px;background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e4dccb 2px 3px)}
+.books .why{margin:6px auto 0;max-width:24em;min-height:3.4em;color:var(--muted)}
+@media(min-width:1400px){
+ .about-layout{grid-template-columns:300px minmax(0,40em) minmax(380px,1fr)!important}
+ .about-layout>:not(.portrait):not(.books){columns:auto}
+ .about-layout .about-text{font-size:1.08rem;line-height:1.95}
+ .about-layout>.books{grid-column:auto;position:sticky;top:calc(var(--mh,90px) + 10px)}
+ .about-layout>.portrait{position:sticky;top:calc(var(--mh,90px) + 10px)}
+ .books .stage{height:460px}.ring{scale:1.15}
+}
+/* ===== 큰 책 다섯 권 ===== */
+.books .stage{height:500px;perspective:1500px}
+.ring{width:220px;height:320px;scale:1!important}
+.book3d{transform:rotateY(var(--a)) translateZ(230px);--d:44px}
+.book3d.b4{--c:#6a3fa0}.book3d.b5{--c:#8a5a00}
+.book3d .front{padding:26px 22px}.book3d .front b{font-size:1.9rem}
+.book3d .spine{transform:rotateY(-90deg) translateZ(110px);font-size:1.05rem}
+.book3d .pages{transform:rotateY(90deg) translateZ(107px)}
+.books .why{font-size:1.1rem}
+@media(min-width:1400px){
+ .about-layout{grid-template-columns:300px minmax(0,34em) minmax(540px,1fr)!important}
+ .books .stage{height:580px}
+}
+@media(min-width:1400px) and (max-width:1699px){
+ .about-layout{grid-template-columns:260px minmax(0,1fr) !important}
+ .about-layout>.books{grid-column:1/-1;position:static}
+}
+@media(max-width:600px){.books .stage{height:380px}.ring{scale:.66!important}}
+.book3d .front{overflow:hidden}.book3d .front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.books .stage{overflow:visible}
+.ring,.book3d{pointer-events:none}.book3d .f{pointer-events:auto}
+.book3d{transition:transform .5s ease}
+.book3d.on{transform:rotateY(var(--a)) translateZ(400px) rotateX(8deg) scale(1.12)}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px;position:relative;z-index:2}
+.picks button{min-height:2.6rem;padding:6px 16px;border:0;border-radius:99px;background:#fff;cursor:pointer;font-weight:700}
+.picks button[aria-pressed="true"]{background:var(--t);color:#fff}
+@media(max-width:600px){.book3d.on{transform:rotateY(var(--a)) translateZ(330px) rotateX(8deg)}}
+/* ===== 책 키우고 가운데 높이에 ===== */
+.ring{width:260px;height:385px}
+.book3d{transform:rotateY(var(--a)) translateZ(270px)}
+.book3d .spine{transform:rotateY(-90deg) translateZ(130px)}
+.book3d .pages{transform:rotateY(90deg) translateZ(127px)}
+.book3d.on{transform:rotateY(var(--a)) translateZ(400px) rotateX(8deg) scale(1.06)}
+.books .stage{height:600px}
+.books h3{font-size:2rem}
+.books .why{font-size:1.3rem;font-weight:700;color:var(--ink)}
+@media(min-width:1700px){
+ .about-layout{grid-template-columns:260px minmax(0,30em) minmax(700px,1fr)!important}
+ .about-layout>.books{position:static;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ .ring{width:290px;height:430px}
+ .book3d{transform:rotateY(var(--a)) translateZ(300px)}
+ .book3d .spine{transform:rotateY(-90deg) translateZ(145px)}
+ .book3d .pages{transform:rotateY(90deg) translateZ(142px)}
+ .book3d.on{transform:rotateY(var(--a)) translateZ(430px) rotateX(8deg) scale(1.06)}
+ .books .stage{height:700px}
+}
+@media(max-width:600px){
+ .books .stage{height:440px}.ring{width:260px;height:385px;scale:.58!important}
+ .book3d{transform:rotateY(var(--a)) translateZ(270px)}
+ .book3d .spine{transform:rotateY(-90deg) translateZ(130px)}.book3d .pages{transform:rotateY(90deg) translateZ(127px)}
+ .book3d.on{transform:rotateY(var(--a)) translateZ(380px) rotateX(8deg)}
+}
+/* 큰 화면: 책이 화면 가운데 높이에 머문다 */
+@media(min-width:1700px){
+ .about-layout{grid-template-columns:260px minmax(0,34em) minmax(640px,1fr)!important}
+ .about-layout>.books{position:sticky;align-self:start;justify-content:flex-start;top:max(calc(var(--mh,90px) + 10px),calc((100dvh + var(--mh,90px) - 750px)/2));margin-top:40px}
+ .ring{width:280px;height:415px}
+ .books .stage{height:580px}
+}
+/* 고른 책은 가운데에 두고 아래 단추를 가리지 않는다 */
+.ring{transition:none}.ring.picked{transform:rotateY(var(--r,0deg))}
+.book3d.on{transform:rotateY(var(--a)) translateZ(350px)}
+.books .picks{margin-top:24px}
+@media(min-width:1700px){
+ .ring{width:250px;height:370px}
+ .book3d{transform:rotateY(var(--a)) translateZ(270px)}
+ .book3d.on{transform:rotateY(var(--a)) translateZ(360px)}
+ .book3d .spine{transform:rotateY(-90deg) translateZ(125px)}
+ .book3d .pages{transform:rotateY(90deg) translateZ(122px)}
+ .books .stage{height:560px}
+}
+@media(max-width:600px){.book3d.on{transform:rotateY(var(--a)) translateZ(340px)}}
+/* 책 제목 줄: 둥근 글씨에 초록·파랑 */
+.books h3{font-family:"Jua",var(--sans);font-weight:400;font-size:2.6rem;letter-spacing:0;background:linear-gradient(90deg,#0b5e3c,#1448b8);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;margin-inline:auto}
+/* 홈 단추 둘: 대문(학교 로고)과 이 탭 맨 위 */
+.gate-fab{bottom:calc(100px + env(safe-area-inset-bottom));background:#fff;color:#1d1d1f;border-color:#1d1d1f22;box-shadow:0 6px 18px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-weight:700}
+.gate-fab img{width:34px;height:34px;object-fit:contain}
+.gate-fab span{font-size:.72rem;line-height:1}
+@media(max-width:600px){.home-fab{width:58px;height:58px}.gate-fab{bottom:calc(86px + env(safe-area-inset-bottom))}.gate-fab img{width:26px;height:26px}}
+/* 뒷표지 */
+.book3d .back{filter:none;padding:22px;justify-content:space-between;align-items:stretch;background:linear-gradient(160deg,var(--c),#111 160%);text-align:center}
+.book3d .back .frame{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border:1px solid #ffffff66;border-radius:4px;padding:14px;margin-bottom:18px}
+.book3d .back b{font-size:1.25rem}.book3d .back i{font-style:normal;font-size:.85rem;opacity:.8}
+.book3d .back .code{align-self:flex-end;width:74px;height:38px;border:5px solid #fff;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px)}
+/* 뒷표지에도 앞 그림을 이어서: 그림을 뒤집어 깔고 아래에 제목 띠 */
+.book3d .back{overflow:hidden;padding:0;justify-content:flex-end}
+.book3d .back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.book3d .back .frame{position:relative;flex:none;margin:0;gap:4px;border:0;border-radius:0;padding:16px 14px;background:#111c;backdrop-filter:blur(4px)}
+.book3d .back .code{position:absolute;top:14px;right:14px}
+/* 과제 제출: 청록 */
+[data-tab="submit"],[data-view="submit"]{--bg:#f0fafa;--c:#d3f0f0;--on:#0a5c63;--t:#0a5c63;--w:#e2f6f6;--ln:#0a5c6333}
 </style>
 </head>
 <body data-view="about">
+<div id="gate">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="front">
+    <p>서서울생활과학고등학교 국어교사 김경우</p>
+    <button type="button" class="logo3d" id="logo3d" aria-label="학교 로고를 눌러 들어가기"><canvas></canvas><img src="assets/school-logo-large.png" alt=""></button>
+    <h2>생각을 쓰는 교실</h2>
+    <button type="button" id="enter" aria-label="들어가기"><span>들</span><span>어</span><span>가</span><span>기</span></button>
+    <small>교사 개인 홈페이지이며 학교 공식 누리집이 아닙니다</small>
+  </div>
+</div>
+
 <div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen" aria-label="우체통 열기" title="우체통"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span></button></div>
 <div class="layout">
 
@@ -434,7 +677,6 @@ dialog.mail::backdrop{background:none}
           <span class="label">교사 소개·경력</span></button>
         <ul class="nav-subs">
           <li><button type="button" class="nav-sub" data-tab="about" data-target="about-intro">교사 소개</button></li>
-          <li><button type="button" class="nav-sub" data-tab="about" data-target="about-class">수업과 연구</button></li>
           <li><button type="button" class="nav-sub" data-tab="about" data-target="about-career">경력</button></li>
         </ul>
       </div>
@@ -494,15 +736,8 @@ dialog.mail::backdrop{background:none}
 
     <!-- 교사 소개·경력 -->
     <section class="panel active" id="panel-about">
-      <div class="hero">
-        <div class="hero-bg"><img src="assets/school-hero.jpg?v=5" width="2400" height="1382" alt="서서울생활과학고등학교 전경"></div>
-        <div class="hero-inner">
-          <p class="kicker">서서울생활과학고등학교 국어교사 <b>김경우</b></p>
-          <h1><em class="c1">읽고</em>, <em class="c2">질문</em>하고,<br><em class="c3">근거</em>로 쓰는 국어수업</h1>
-          <p class="intro">학생의 질문이 글이 되는 수업입니다.</p>
-        </div>
-        <button type="button" class="logo3d" id="logo3d" aria-label="서서울생활과학고등학교 로고 돌리기" title="누르면 돌거나 멈춥니다"><canvas></canvas><img src="assets/school-logo-large.png" alt=""></button>
-      </div>
+      <div class="live" data-lines="글은 살아 있습니다|읽으면 질문이 자라고|질문하면 생각이 움직이고|쓰면 내 글이 됩니다"><div class="bg"></div><canvas role="img" aria-label="글은 살아 있습니다"></canvas></div>
+      <div class="lead"><h1>읽고, 질문하고, <br>근거로 쓰는 국어수업</h1><p>서서울생활과학고등학교 국어교사 김경우</p></div>
 
       <div class="page">
 
@@ -521,24 +756,17 @@ dialog.mail::backdrop{background:none}
         <p class="about-text">2024년에는 교실혁명 선도교사로 활동했고, 같은 해 AI 에듀테크 선도교사단 디벗 기반 수업 설계 연수를 이수하고 서울 아이패드러닝 코치로 인증받았습니다. 디지털 도구는 수업을 대신하는 것이 아니라, <b class="pt4">학생이 읽고 쓰고 고치는 과정을 더 잘 보이게 만드는 도구</b>라고 봅니다. 2026년에는 새싹연구교사로, 읽기와 쓰기를 잇는 학업문해력 수업을 연구하고 있습니다.</p>
         <p class="about-text">수업과 연구 곁에서 계속 글을 씁니다. 이 홈페이지는 그 수업과 연구를 한곳에 모아 둔 공간입니다. 학생은 이곳에서 수행 과제를 내고, 교사는 생활기록부 문장을 다듬을 수 있습니다.</p>
           </div>
-        </div>
+        <aside class="books" aria-labelledby="booksTitle"><h3 id="booksTitle">내가 좋아하는 책</h3>
+<div class="stage"><div class="ring"><button type="button" class="book3d b1" style="--a:0deg" data-why="대망 · 야마오카 소하치" aria-label="대망, 야마오카 소하치">
+<span class="f front"><small>&nbsp;</small><b>대망</b><i>야마오카 소하치</i><img src="https://image.yes24.com/goods/1482080/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="f back" aria-hidden="true"><img src="https://image.yes24.com/goods/1482080/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="frame"><b>대망</b><i>야마오카 소하치</i></span><span class="code"></span></span><span class="f spine"><b>대망</b></span><span class="f pages"></span></button><button type="button" class="book3d b2" style="--a:72deg" data-why="초한지 · 이문열" aria-label="초한지, 이문열">
+<span class="f front"><small>&nbsp;</small><b>초한지</b><i>이문열</i><img src="https://image.yes24.com/goods/94769289/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="f back" aria-hidden="true"><img src="https://image.yes24.com/goods/94769289/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="frame"><b>초한지</b><i>이문열</i></span><span class="code"></span></span><span class="f spine"><b>초한지</b></span><span class="f pages"></span></button><button type="button" class="book3d b3" style="--a:144deg" data-why="데미안 · 헤르만 헤세" aria-label="데미안, 헤르만 헤세">
+<span class="f front"><small>&nbsp;</small><b>데미안</b><i>헤르만 헤세</i><img src="https://image.yes24.com/goods/176787/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="f back" aria-hidden="true"><img src="https://image.yes24.com/goods/176787/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="frame"><b>데미안</b><i>헤르만 헤세</i></span><span class="code"></span></span><span class="f spine"><b>데미안</b></span><span class="f pages"></span></button><button type="button" class="book3d b4" style="--a:216deg" data-why="운영전 · 조현설" aria-label="운영전, 조현설">
+<span class="f front"><small>&nbsp;</small><b>운영전</b><i>조현설</i><img src="https://image.yes24.com/goods/8302071/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="f back" aria-hidden="true"><img src="https://image.yes24.com/goods/8302071/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="frame"><b>운영전</b><i>조현설</i></span><span class="code"></span></span><span class="f spine"><b>운영전</b></span><span class="f pages"></span></button><button type="button" class="book3d b5" style="--a:288deg" data-why="생각이 보이는 교실 · 론 리치하트 · 마크 처치 · 캐린 모리슨" aria-label="생각이 보이는 교실, 론 리치하트 · 마크 처치 · 캐린 모리슨">
+<span class="f front"><small>&nbsp;</small><b>생각이 보이는 교실</b><i>론 리치하트 · 마크 처치 · 캐린 모리슨</i><img src="https://image.yes24.com/goods/120261823/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="f back" aria-hidden="true"><img src="https://image.yes24.com/goods/120261823/XL" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="frame"><b>생각이 보이는 교실</b><i>론 리치하트 · 마크 처치 · 캐린 모리슨</i></span><span class="code"></span></span><span class="f spine"><b>생각이 보이는 교실</b></span><span class="f pages"></span></button></div></div><p class="why" aria-live="polite">책을 누르면 앞으로 나옵니다.</p></aside>
+</div>
       </section>
 
-      <section class="block" id="about-class">
-        <h2 class="sec-title">수업과 연구<span>질문이 글이 되기까지.</span></h2>
-        <div class="about-grid">
-          <div class="about-card">
-            <div class="tag">수업</div>
-            <h3>생각을 쓰는 교실</h3>
-            <p>학생의 질문이 글이 되기까지를 설계합니다. 국어와 국사를 잇는 융합 수업(「서경별곡」)처럼, 읽은 것을 근거로 고쳐 쓰는 힘을 기릅니다.</p>
-          </div>
-          <div class="about-card">
-            <div class="tag">연구</div>
-            <h3>연·결·고·리</h3>
-            <p>읽기와 쓰기를 잇는 학업문해력 수업 모형입니다. 텍스트를 연결하고, 근거를 고르고, 자기 문장으로 정리하는 과정을 단계로 나눕니다.</p>
-          </div>
-        </div>
-      </section>
+      
 
       <section class="block" id="about-career">
         <h2 class="sec-title">경력<span>2010년부터 지금까지.</span></h2>
@@ -880,23 +1108,23 @@ dialog.mail::backdrop{background:none}
         <span class="wr" aria-hidden="true"><i>생</i><i>각</i></span>
         <span class="wr" aria-hidden="true"><i>남</i><i>기</i><i>기</i></span>
         </h2>
-        <p class="sub">읽고 떠오른 생각을 적어 주세요.</p></div>
+        <p class="sub">다녀가신 길에 한 줄 남겨 주세요.</p></div>
       <div class="page">
-      <p class="lede">수업 이야기, 궁금한 것, 하고 싶은 말 모두 좋습니다. 남긴 글은 누구나 함께 읽습니다.</p>
+      <p class="lede">누구나 쓰는 방명록입니다. 인사도, 안부도, 문득 떠오른 생각도 좋습니다. 남긴 글은 누구나 함께 읽습니다.</p>
       <div class="pair">
       <div class="order">
         <h3>이 순서대로 하세요</h3>
         <ol>
-          <li class="o1"><b class="num">1</b><div><p><strong>별명 쓰기</strong></p><p>이름, 학번, 전화번호는 적지 마세요.</p></div></li>
-          <li class="o2"><b class="num">2</b><div><p><strong>떠오른 생각 쓰기</strong></p><p>쓰는 대로 <em>원고지</em>에 한 자씩 들어갑니다. 틀려도 괜찮습니다.</p></div></li>
+          <li class="o1"><b class="num">1</b><div><p><strong>별명 쓰기</strong></p><p>실명, 전화번호 같은 개인정보는 적지 마세요.</p></div></li>
+          <li class="o2"><b class="num">2</b><div><p><strong>하고 싶은 말 쓰기</strong></p><p>쓰는 대로 <em>원고지</em>에 한 자씩 들어갑니다. 틀려도 괜찮습니다.</p></div></li>
           <li class="o3"><b class="num">3</b><div><p><strong>「남기기」 클릭</strong></p><p>바로 아래 <em>남겨진 생각</em>에 별명과 함께 보입니다. 누구나 읽을 수 있습니다.</p></div></li>
         </ol>
       </div>
       <aside class="tip"><h3>이렇게 시작해 보세요</h3><ul>
-          <li><b class="k1">수업에서</b> 오늘 읽은 글에서 가장 기억에 남는 말은…</li>
-          <li><b class="k2">궁금해서</b> 그 인물은 왜 그렇게 했을까?</li>
-          <li><b class="k3">달라져서</b> 처음에는 이렇게 생각했는데 지금은…</li>
-          <li><b class="pt4">하고 싶어서</b> 선생님께 이 말을 전하고 싶어요.</li>
+          <li><b class="k1">인사</b> 지나가다 들렀어요.</li>
+          <li><b class="k2">안부</b> 오랜만이에요. 잘 지내시죠?</li>
+          <li><b class="k3">감상</b> 둘러보다가 눈길이 머문 곳은…</li>
+          <li><b class="pt4">한 문장</b> 요즘 마음에 남은 말은…</li>
         </ul><p>한 줄이어도 좋습니다.</p></aside>
       </div>
 
@@ -904,8 +1132,8 @@ dialog.mail::backdrop{background:none}
         <h3>쓰기</h3>
         <p class="here o1"><b class="num">1</b>별명을 쓰세요</p>
         <label class="f" for="lineName">별명</label>
-        <input type="text" id="lineName" maxlength="10" autocomplete="off" placeholder="예: 창가 셋째 줄" style="max-width:320px">
-        <p class="here o2"><b class="num">2</b>떠오른 생각을 쓰세요</p>
+        <input type="text" id="lineName" maxlength="10" autocomplete="off" placeholder="예: 지나가던 사람" style="max-width:320px">
+        <p class="here o2"><b class="num">2</b>하고 싶은 말을 쓰세요</p>
         <label class="f" for="lineText">남길 글 (300자까지)</label>
         <textarea id="lineText" maxlength="300" rows="4" style="min-height:9.8rem" placeholder="여기에 쓰면 아래 원고지에 들어갑니다. 줄을 바꿔도 됩니다."></textarea>
         <div class="sheet" id="lineSheet" aria-hidden="true"></div>
@@ -942,7 +1170,8 @@ dialog.mail::backdrop{background:none}
 <label for="mailText">하고 싶은 말 <span>(1,000자까지)</span></label><textarea id="mailText" maxlength="1000"></textarea>
 <div class="act"><button type="button" class="go" id="mailSend">보내기</button><button type="button" id="mailClose">닫기</button></div>
 <div class="code-msg" id="mailMsg" role="status" aria-live="polite"></div></div></dialog>
-<button type="button" class="home-fab off" id="homeFab" aria-label="홈으로"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2.6 1.8 11.4a1 1 0 0 0 1.3 1.5L4.5 11.7V20a1.5 1.5 0 0 0 1.5 1.5h3.7v-6h4.6v6H18a1.5 1.5 0 0 0 1.5-1.5v-8.3l1.4 1.2a1 1 0 0 0 1.3-1.5z"/></svg><span>홈</span></button>
+<button type="button" class="home-fab gate-fab" id="gateFab" aria-label="대문으로"><img src="assets/school-logo.png?v=1" alt=""><span>대문</span></button>
+<button type="button" class="home-fab off" id="homeFab" aria-label="이 탭 맨 위로"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 4 4 12l1.8 1.8 4.9-4.9V20h2.6V8.900000000000000l4.9 4.9L20 12z"/></svg><span>맨 위</span></button>
 </div>
 
 <script>
@@ -1587,12 +1816,9 @@ dialog.mail::backdrop{background:none}
 <script>
 (function(){
   var fab=document.getElementById("homeFab"),home=document.getElementById("panel-about");
-  function show(){fab.classList.toggle("off",home.classList.contains("active")&&window.scrollY<240);}
-  fab.addEventListener("click",function(){
-    document.querySelector('.nav-main[data-tab="about"]').click();
-    window.scrollTo({top:0,behavior:"smooth"});
-    show();
-  });
+  function show(){fab.classList.toggle("off",window.scrollY<240);}
+  fab.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+  document.getElementById("gateFab").addEventListener("click",function(){window.scrollTo(0,0);window.openGate();});
   window.addEventListener("scroll",show,{passive:true});
   window.addEventListener("popstate",function(){setTimeout(show,0);});
   document.addEventListener("click",function(){setTimeout(show,0);});
@@ -1601,4 +1827,91 @@ dialog.mail::backdrop{background:none}
 </script>
 <script src="assets/logo3d.js?v=1"></script>
 <script src="assets/mail3d.js?v=1"></script>
+<script>
+(function(){
+const gate=document.getElementById("gate"),rest=document.querySelectorAll(".topbar,.layout,.home-fab");
+function close(){gate.classList.add("open");rest.forEach(e=>e.inert=false);setTimeout(()=>gate.style.display="none",1200)}
+function open(){gate.style.display="";rest.forEach(e=>e.inert=true);requestAnimationFrame(()=>requestAnimationFrame(()=>{gate.classList.remove("open");dispatchEvent(new Event("resize"))}))}
+if(location.hash&&location.hash!=="#about"){gate.style.display="none";gate.classList.add("open")}else rest.forEach(e=>e.inert=true);
+document.getElementById("enter").onclick=close;
+document.getElementById("logo3d").addEventListener("click",e=>{e.stopImmediatePropagation();close()});
+gate.addEventListener("wheel",close,{passive:true});
+window.openGate=open;
+const nm=document.querySelector(".brand button.name");nm.addEventListener("click",()=>{if(document.body.dataset.view==="about"&&scrollY<10)open()});
+/* 살아 있는 글 */
+const POOL="읽고질문근거생각쓰다임강별꽃말숨길마음",R=Math.random;
+const items=[...document.querySelectorAll(".live,.head")].map(el=>{
+  const lines=el.dataset.lines&&el.dataset.lines.split("|");let cv=el.querySelector("canvas");
+  if(!cv){cv=document.createElement("canvas");cv.className="drift";cv.setAttribute("aria-hidden","true");el.prepend(cv)}
+  return{el,cv,g:cv.getContext("2d"),lines,W:0,H:0,drift:[],chars:[],li:0,phase:0}});
+function layout(o,keep){const s=o.lines[o.li],fs=Math.min(130,o.W/(s.length*(o.W>900?1.25:.95))),old=o.chars,g=o.g;g.font="800 "+fs+"px 'Pretendard Variable',sans-serif";
+  let x=(o.W-g.measureText(s).width)/2;o.chars=[...s].map((c,i)=>{const w=g.measureText(c).width,p=keep&&old[i];const n={c,fs,tx:x+w/2,ty:o.H*(o.W>900?.32:.5),x:p?p.x:R()*o.W,y:p?p.y:R()*o.H,p:i*.55};x+=w;return n})}
+function size(o){const W=o.cv.clientWidth,H=o.cv.clientHeight,q=Math.min(devicePixelRatio||1,2);o.W=W;o.H=H;o.cv.width=W*q;o.cv.height=H*q;o.g.setTransform(q,0,0,q,0,0);
+  o.drift=Array.from({length:Math.round(W/22)},()=>({x:R()*W,y:R()*H,c:POOL[R()*POOL.length|0],s:(14+R()*26)*Math.max(1,Math.min(1.5,W/1300)),v:6+R()*16,a:.14+R()*.24,p:R()*6}));if(o.lines)layout(o,false)}
+let t=0,last=0;
+function loop(ts){const dt=Math.min((ts-(last||ts))/1000,.05);last=ts;t+=dt;
+  for(const o of items){
+    if(!o.el.getClientRects().length)continue;
+    if(o.cv.clientWidth!==o.W||o.cv.clientHeight!==o.H)size(o);
+    const g=o.g;g.clearRect(0,0,o.W,o.H);g.textAlign="center";g.textBaseline="middle";
+    const col=o.lines?"#ffffff":getComputedStyle(o.el).color;
+    for(const d of o.drift){d.y-=d.v*dt;if(d.y<-30){d.y=o.H+30;d.x=R()*o.W}g.globalAlpha=o.lines?d.a+.04:d.a*.8;g.fillStyle=col;g.font=d.s+"px 'Pretendard Variable',sans-serif";g.fillText(d.c,d.x+Math.sin(t*.7+d.p)*10,d.y)}
+    g.globalAlpha=1;
+    if(o.lines){o.phase+=dt;if(o.phase>5.2){o.phase=0;o.li=(o.li+1)%o.lines.length;o.chars.forEach(c=>{c.x+=(R()-.5)*o.W*.5;c.y+=(R()-.5)*o.H*.8});layout(o,true)}
+      const k=1-Math.pow(.04,dt);
+      o.chars.forEach((c,i)=>{if(o.phase>i*.07){c.x+=(c.tx-c.x)*k;c.y+=(c.ty+Math.sin(t*1.6+c.p)*5-c.y)*k}g.font="800 "+c.fs*(1+.035*Math.sin(t*2+c.p))+"px 'Pretendard Variable',sans-serif";g.fillStyle="#fff";g.shadowColor="rgba(150,190,255,.7)";g.shadowBlur=14;g.fillText(c.c,c.x,c.y);g.shadowBlur=0})}
+  }
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* 안내는 왼쪽, 쓰는 칸은 오른쪽. 휴대폰에서는 원래 순서로 되돌린다 */
+(function(){
+const q=matchMedia("(min-width:740px)"),bar=document.querySelector(".sidebar");
+const plan=[["panel-submit",[".lede",".pair",".step.brief"],[".steps",".receipt"]],
+  ["panel-guide",[".lede",".order.wide","#guide-check details.crit"],[".desk"]],
+  ["panel-note",[".lede",".pair"],["#note-write","#note-read"]]];
+let undo=[];
+function apply(){
+  undo.reverse().forEach(f=>f());undo=[];
+  if(!q.matches)return;
+  for(const [id,left,right] of plan){
+    const page=document.querySelector("#"+id+" .page"),box=document.createElement("div"),L=document.createElement("aside"),R=document.createElement("div");
+    box.className="split";L.className="guide-col";R.className="write-col";L.setAttribute("aria-label","안내");box.append(L,R);
+    const pick=s=>s.flatMap(x=>[...page.querySelectorAll(x)]),l=pick(left),r=pick(right);
+    page.prepend(box);
+    for(const [col,list] of [[L,l],[R,r]])for(const n of list){const mark=document.createComment("");n.before(mark);col.append(n);undo.push(()=>mark.replaceWith(n))}
+    undo.push(()=>box.remove());
+  }
+}
+new ResizeObserver(()=>document.documentElement.style.setProperty("--mh",bar.offsetHeight+10+"px")).observe(bar);
+q.addEventListener("change",apply);apply();
+})();
+</script>
+<script>
+(function(){
+const ring=document.querySelector(".ring"),why=document.querySelector(".books .why"),books=[...ring.querySelectorAll(".book3d")];
+/* 책이 뒤에 가려 있어도 고를 수 있게 제목 단추를 둔다 */
+const list=document.createElement("div");list.className="picks";why.before(list);
+let r=20,sel=-1,target=0,over=false,last=0;
+const picks=books.map((b,i)=>{const t=document.createElement("button");t.type="button";t.textContent=b.querySelector(".front b").textContent;t.setAttribute("aria-pressed","false");list.append(t);return t});
+function pick(i){
+  sel=sel===i?-1:i;
+  books.forEach((b,k)=>{b.classList.toggle("on",k===sel);picks[k].setAttribute("aria-pressed",k===sel)});
+  ring.classList.toggle("picked",sel>=0);
+  if(sel<0){why.textContent="책이나 제목을 누르면 앞으로 나옵니다.";return}
+  target=-sel*72;target+=360*Math.round((r-target)/360);why.textContent=books[sel].dataset.why}
+books.forEach((b,i)=>{b.addEventListener("click",()=>pick(i));picks[i].addEventListener("click",()=>pick(i))});
+document.addEventListener("click",e=>{if(sel>=0&&!e.target.closest(".book3d,.picks"))pick(sel)});
+const st=document.querySelector(".books .stage");
+st.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")over=true});
+st.addEventListener("pointerleave",()=>over=false);
+why.textContent="책이나 제목을 누르면 앞으로 나옵니다.";
+function spin(ts){const dt=Math.min((ts-(last||ts))/1000,.05);last=ts;
+  if(sel>=0)r+=(target-r)*Math.min(1,dt*7);else if(!over)r+=22*dt;
+  ring.style.setProperty("--r",r+"deg");requestAnimationFrame(spin)}
+requestAnimationFrame(spin);
+})();
+</script>
 </body></html>
