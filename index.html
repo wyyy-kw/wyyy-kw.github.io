@@ -649,9 +649,8 @@ body{background:var(--bg)}
 /* 대문 QR: 큰 화면은 오른쪽 아래, 휴대폰에서는 숨긴다 */
 .gate-qr{position:absolute;right:max(32px,env(safe-area-inset-right));bottom:32px;z-index:3;margin:0;background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 8px 24px #0003;color:#1d1d1f;transition:opacity .3s}
 .gate-qr img{display:block;width:170px;height:170px}
-.gate-qr figcaption{margin-top:8px;font-size:.95rem;font-weight:700}
 #gate.open .gate-qr{opacity:0}
-@media(max-width:900px),(max-height:620px){.gate-qr{right:16px;bottom:16px;padding:8px}.gate-qr img{width:110px;height:110px}.gate-qr figcaption{font-size:.75rem}}
+@media(max-width:900px),(max-height:620px){.gate-qr{right:16px;bottom:16px;padding:8px}.gate-qr img{width:110px;height:110px}}
 @media(max-width:600px){.gate-qr{display:none}}
 /* 대문이 보일 때는 떠 있는 단추를 숨긴다 */
 body:has(#gate:not(.open)) .home-fab{display:none}
@@ -671,13 +670,10 @@ body:has(#gate:not(.open)) .home-fab{display:none}
 @keyframes nameLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* 대문 QR: 테두리에 빛이 도는 흰 카드 */
 @property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
-.gate-qr{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#2fbf8f,#3b82f6,#ffd84d,#2fbf8f) border-box;border:5px solid transparent;border-radius:24px;padding:14px 14px 12px;box-shadow:0 16px 40px #0007;color:#14211c;font-family:var(--sans);animation:qrSpin 5s linear infinite}
+.gate-qr{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#2fbf8f,#3b82f6,#ffd84d,#2fbf8f) border-box;border:5px solid transparent;border-radius:24px;padding:14px;box-shadow:0 16px 40px #0007;color:#14211c;font-family:var(--sans);animation:qrSpin 5s linear infinite}
 @keyframes qrSpin{to{--spin:360deg}}
 .gate-qr img{width:140px;height:140px;margin:0 auto}
-.gate-qr figcaption{margin-top:8px;line-height:1.35}
-.gate-qr figcaption b{display:block;font-size:1rem}
-.gate-qr figcaption span{display:block;font-size:.78rem;color:#5b6660}
-@media(max-width:900px),(max-height:620px){.gate-qr{border-radius:16px;padding:8px}.gate-qr img{width:96px;height:96px}.gate-qr figcaption span{display:none}.gate-qr figcaption b{font-size:.75rem}}
+@media(max-width:900px),(max-height:620px){.gate-qr{border-radius:16px;padding:8px}.gate-qr img{width:96px;height:96px}}
 @media(max-width:600px){#gate .logo3d{height:min(32vh,300px)}#gate .front{gap:8px}#gate .who{font-size:.9rem}#gate .who b{font-size:2.1rem}}
 </style>
 </head>
@@ -691,7 +687,7 @@ body:has(#gate:not(.open)) .home-fab{display:none}
     <button type="button" id="enter" aria-label="들어가기"><span>들</span><span>어</span><span>가</span><span>기</span></button>
     <small>교사 개인 홈페이지이며 학교 공식 누리집이 아닙니다</small>
   </div>
-  <figure class="gate-qr"><img src="assets/qr-about.svg" width="170" height="170" alt="이 홈페이지로 가는 QR 코드"><figcaption><b>패드로 바로 열기</b><span>카메라로 비춰 보세요</span></figcaption></figure>
+  <figure class="gate-qr"><img src="assets/qr-about.svg" width="170" height="170" alt="이 홈페이지로 가는 QR 코드"></figure>
 </div>
 
 <div class="topbar"><p>고민이나 하고 싶은 말이 있나요?</p><button type="button" class="mail-open" id="mailOpen" aria-label="우체통 열기" title="우체통"><span class="mail3d" id="mail3d"><canvas aria-hidden="true"></canvas><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff3bf" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6h13a6 6 0 0 1 6 6v11H4V11a5 5 0 0 1 5-5Z"/><path fill="#ffc91f" stroke="#17201c" stroke-width="2" stroke-linejoin="round" d="M9 6a5 5 0 0 1 5 5v12H4V11a5 5 0 0 1 5-5Z"/><path stroke="#17201c" stroke-width="2" stroke-linecap="round" d="M7 13h4M16 23v7"/><path fill="#c8381a" stroke="#17201c" stroke-width="1.5" stroke-linejoin="round" d="M20 17V9h5v4h-3v4Z"/></svg></span></button></div>
@@ -806,14 +802,14 @@ body:has(#gate:not(.open)) .home-fab{display:none}
         <h2 class="sec-title">경력<span>2010년부터 지금까지.</span></h2>
         <div>
           <ol class="timeline">
-            <li><time>2010</time><div><b>학생들을 가르치기 시작</b></div></li>
-            <li><time>2014. 04 —</time><div><b>서서울생활과학고등학교 국어 교사 임용</b><span>구로구 사립 특성화고에서 국어를 가르치고 있습니다.</span></div></li>
-            <li><time>2022 — 2025</time><div><b>진로진학부장</b><span>2022년 3월부터 2025년 1학기까지.</span></div></li>
-            <li><time>2024</time><div><b>교실혁명 선도교사</b><span>2024년에 교실혁명 선도교사로 활동했습니다.</span></div></li>
-            <li><time>2024. 07</time><div><b>서울 아이패드러닝 코치 인증</b><span>2024 AI 에듀테크 선도교사단 디벗(아이패드) 기반 수업 설계 연수를 이수하고 과제를 제출해 프리윌(APLP)에서 인증받았습니다.</span></div></li>
-            <li><time>2025 — 2026</time><div><b>교육연구부장</b><span>2025년 2학기부터 2026년 2월까지. 학교자치협의회 담당을 함께 맡았습니다.</span></div></li>
-            <li><time>2026</time><div><b>새싹연구교사</b><span>조리과학과 1학년과 읽기·쓰기 연계 학업문해력을 연구했습니다.</span></div></li>
             <li><time>2026. 03 —</time><div><b>대외협력부장<span class="now">현재</span></b><span>지금 맡고 있는 자리입니다.</span></div></li>
+            <li><time>2026</time><div><b>새싹연구교사</b><span>조리과학과 1학년과 읽기·쓰기 연계 학업문해력을 연구했습니다.</span></div></li>
+            <li><time>2025 — 2026</time><div><b>교육연구부장</b><span>2025년 2학기부터 2026년 2월까지. 학교자치협의회 담당을 함께 맡았습니다.</span></div></li>
+            <li><time>2024. 07</time><div><b>서울 아이패드러닝 코치 인증</b><span>2024 AI 에듀테크 선도교사단 디벗(아이패드) 기반 수업 설계 연수를 이수하고 과제를 제출해 프리윌(APLP)에서 인증받았습니다.</span></div></li>
+            <li><time>2024</time><div><b>교실혁명 선도교사</b><span>2024년에 교실혁명 선도교사로 활동했습니다.</span></div></li>
+            <li><time>2022 — 2025</time><div><b>진로진학부장</b><span>2022년 3월부터 2025년 1학기까지.</span></div></li>
+            <li><time>2014. 04 —</time><div><b>서서울생활과학고등학교 국어 교사 임용</b><span>구로구 사립 특성화고에서 국어를 가르치고 있습니다.</span></div></li>
+            <li><time>2010</time><div><b>학생들을 가르치기 시작</b></div></li>
           </ol>
         </div>
         <div class="now-row">
@@ -984,8 +980,8 @@ body:has(#gate:not(.open)) .home-fab{display:none}
           <div class="sheet long" id="taskSheet" aria-hidden="true"></div>
           <p class="hint">쓴 그대로 제출됩니다. 맞춤법과 띄어쓰기도 평가하니 내기 전에 한 번 더 읽어 보세요.</p>
           <label class="f" for="taskFile">파일로 제출</label>
-          <input type="file" id="taskFile" style="width:100%" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.heic" aria-describedby="fileHint">
-          <p class="hint" id="fileHint">한글, PDF, 워드, 파워포인트, 엑셀, 텍스트(txt), 사진 파일 하나. 20MB까지. 영상은 받지 않습니다.</p>
+          <input type="file" id="taskFile" multiple style="width:100%" accept=".hwp,.hwpx,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.webp,.heic" aria-describedby="fileHint">
+          <p class="hint" id="fileHint"><b>사진은 5개까지</b> 낼 수 있습니다. 여러 장은 한 번에 함께 고르세요. 한글, PDF, 워드, 파워포인트, 엑셀, 텍스트(txt)는 하나만 받습니다. 파일 하나는 20MB, 모두 합쳐 30MB까지. 영상은 받지 않습니다.</p>
           <p class="err" id="submitErr" role="alert"></p>
           <p class="hint" id="sendHint" hidden>1번 학생 인증을 마치면 「제출하기」를 누를 수 있습니다.</p>
           <button class="btn" id="submitBtn" type="button" style="width:100%" disabled>제출하기</button>
@@ -1424,22 +1420,25 @@ body:has(#gate:not(.open)) .home-fab{display:none}
         consent=document.getElementById("consent").checked,
         title=taskTitle.value.trim(),
         text=document.getElementById("taskText").value.trim(),
-        file=document.getElementById("taskFile").files[0];
+        files=Array.from(document.getElementById("taskFile").files),photos=files.filter(function(f){return /\.(jpe?g|png|webp|heic)$/i.test(f.name);}).length;
     function fail(msg){err.textContent=msg;document.getElementById("receipt").classList.remove("show");}
     if(!showDue())return fail("지금은 제출을 받지 않습니다.");
     if(whoErr())return fail(whoErr());
     if(!codeOk())return fail("인증코드를 확인해 주세요. 코드는 선생님이 수업 시간에 알려 줍니다.");
     if(!consent)return fail("개인정보 수집·이용 동의에 체크해야 제출할 수 있습니다.");
     if(!title)return fail("제목을 써 주세요.");
-    if(!text&&!file)return fail("글을 쓰거나 파일을 올려 주세요.");
+    if(!text&&!files.length)return fail("글을 쓰거나 파일을 올려 주세요.");
     if(taskGauge()<0)return fail("글이 1,000자를 넘었습니다. 줄인 뒤 다시 제출해 주세요.");
-    if(file&&file.size>20*1024*1024)return fail("파일은 20MB까지 낼 수 있습니다.");
+    if(photos>5||files.length-photos>1)return fail("사진은 5개까지, 그 밖의 파일은 하나만 낼 수 있습니다. 다시 골라 주세요.");
+    if(files.some(function(f){return !f.size;}))return fail("빈 파일은 낼 수 없습니다. 파일을 다시 골라 주세요.");
+    if(files.some(function(f){return f.size>20*1024*1024;}))return fail("파일 하나는 20MB까지 낼 수 있습니다.");
+    if(files.reduce(function(n,f){return n+f.size;},0)>30*1024*1024)return fail("파일을 모두 합쳐 30MB까지 낼 수 있습니다. 사진 수를 줄여 주세요.");
     err.textContent="";
     sending=true;steps.inert=true;submitBtn.disabled=true;submitBtn.textContent="제출하는 중입니다. 한꺼번에 내면 1분쯤 걸릴 수 있으니 화면을 닫지 마세요.";
     var body={action:"submit",code:stuCode.value,grade:grade,ban:ban,no:no,name:name,consent:true,title:title,text:text};
-    (file?readFile(file).then(function(data){body.file={name:file.name,data:data};}):Promise.resolve()).then(function(){return call(body);}).then(function(r){
+    Promise.all(files.map(function(f){return readFile(f).then(function(data){return {name:f.name,data:data};});})).then(function(all){if(all.length)body.files=all;return call(body);}).then(function(r){
       if(!r.ok)return fail(r.msg);
-      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+title+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(file?" 파일: "+file.name:"");
+      document.getElementById("receiptLine").textContent=grade+" "+Number(ban)+"반 "+Number(no)+"번 "+name+" 학생, 「"+title+"」 수행 과제를 냈습니다."+(text?" 글 "+Array.from(text).length+"자.":"")+(files.length?" 파일 "+files.length+"개: "+files.map(function(f){return f.name;}).join(", "):"");
       var w=r.receipt.match(/^(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/); /* 접수 번호 앞쪽이 제출한 시각이다 */
       document.getElementById("receiptPath").textContent=(w?"제출 시각 "+Number(w[1])+"월 "+Number(w[2])+"일 "+Number(w[3])+"시 "+Number(w[4])+"분 "+Number(w[5])+"초 · ":"")+"접수 번호 "+r.receipt;
       taskTitle.value="";taskText.value="";document.getElementById("taskFile").value="";drawTask();
