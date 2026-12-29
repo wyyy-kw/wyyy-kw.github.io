@@ -675,7 +675,17 @@ body:has(#gate:not(.open)) .home-fab{display:none}
 .gate-qr img{width:140px;height:140px;margin:0 auto}
 @media(max-width:900px),(max-height:620px){.gate-qr{border-radius:16px;padding:8px}.gate-qr img{width:96px;height:96px}}
 @media(max-width:600px){#gate .logo3d{height:min(32vh,300px)}#gate .front{gap:8px}#gate .who{font-size:.9rem}#gate .who b{font-size:2.1rem}}
-</style>
+/* 대문 방문자 수: 큐알과 짝이 되는 카드. 숫자를 받은 뒤에만 보인다 */
+.visit{position:absolute;left:max(32px,env(safe-area-inset-left));bottom:32px;display:flex;visibility:hidden;opacity:0;transition:opacity .5s;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#2fbf8f,#3b82f6,#ffd84d,#2fbf8f) border-box;border:5px solid transparent;border-radius:24px;box-shadow:0 16px 40px #0007;padding:14px 8px;font-family:var(--sans);animation:qrSpin 5s linear infinite}
+.visit.on{visibility:visible;opacity:1}
+.visit p{margin:0;padding:0 20px;text-align:center;font-size:.95rem;font-weight:600;color:#4a5550}
+.visit p+p{border-left:1px solid #0002}
+.visit b{display:block;font-size:2.1rem;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;color:#1448b8}
+.visit p+p b{color:#0b5e3c}
+@media(max-width:1000px),(max-height:620px){.visit{left:16px;bottom:16px;border-radius:16px;padding:8px 2px}.visit p{padding:0 12px;font-size:.85rem}.visit b{font-size:1.5rem}}
+@media(max-width:600px){.visit{position:static;flex:none;padding:2px;border-width:4px}.visit p{padding:0 14px}.visit b{display:inline;font-size:1.3rem;margin-left:.35em}}
+@media(max-width:600px) and (max-height:740px){#gate .logo3d{height:24vh;min-height:0}#gate .front{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.visit{animation:none}}</style>
 </head>
 <body data-view="about">
 <div id="gate">
@@ -686,6 +696,7 @@ body:has(#gate:not(.open)) .home-fab{display:none}
     <p class="who">서서울생활과학고등학교 국어교사 <b aria-label="김경우"><i aria-hidden="true">김</i><i aria-hidden="true">경</i><i aria-hidden="true">우</i></b></p>
     <button type="button" id="enter" aria-label="들어가기"><span>들</span><span>어</span><span>가</span><span>기</span></button>
     <small>교사 개인 홈페이지이며 학교 공식 누리집이 아닙니다</small>
+    <div class="visit" id="visit"><p>오늘<b></b></p><p>전체<b></b></p></div>
   </div>
   <figure class="gate-qr"><img src="assets/qr-about.svg" width="170" height="170" alt="이 홈페이지로 가는 QR 코드"></figure>
 </div>
@@ -1262,7 +1273,7 @@ body:has(#gate:not(.open)) .home-fab{display:none}
   });
 
   /* 과제 저장: 선생님 구글 드라이브로 보낸다. 인증코드와 제출 기간은 그쪽에서 확인한다 */
-  var API="https://script.google.com/macros/s/AKfycbwd9YMqAc0Es8xKhOEbbCEfpfzbWI97yidfY5gOfilz1S-mgvXVT8W_LF8YVIdYCnSSoQ/exec";
+  var API="https://script.google.com/macros/s/AKfycbwd9YMqAc0Es8xKhOEbbCEfpfzbWI97yidfY5gOfilz1S-mgvXVT8W_LF8YVIdYCnSSoQ/exec";window.homeApi=API;
   /* 마지막에 누를 때 쓴 글을 선생님 드라이브에 저장한다. 같은 글을 이어서 누르면 다시 저장하지 않는다 */
   var kept={};
   function keepText(body,msg){
@@ -1947,4 +1958,23 @@ function spin(ts){const dt=Math.min((ts-(last||ts))/1000,.05);last=ts;
 requestAnimationFrame(spin);
 })();
 </script>
-</body></html>
+<script>
+/* 방문자 수: 같은 기기는 하루에 한 번만 센다. 숫자를 받지 못하면 칸을 숨긴 채 둔다 */
+(function(){
+var box=document.getElementById("visit"),gate=document.getElementById("gate"),day=new Date(Date.now()+324e5).toISOString().slice(0,10),was="";
+try{was=localStorage.getItem("visitDay")||""}catch(e){}
+var add=was!==day&&location.hostname==="wyyy-kw.github.io";
+function mark(d){try{d?localStorage.setItem("visitDay",d):localStorage.removeItem("visitDay")}catch(e){}}
+function ask(){try{if(localStorage.getItem("visitDay")===day)add=false}catch(e){}if(add)mark(day);   /* 탭을 여러 개 열어도 한 번만 세게 먼저 적고, 세지 못했으면 지운다 */
+fetch(homeApi+"?visit="+(add?"add":"see")).then(function(r){return r.json()}).then(function(r){
+  var v=r.visit;if(add&&!(v&&v.counted))mark("");if(!v||!(v.total>=0)||!(v.today>=0))return;
+  var b=box.querySelectorAll("b"),n=[v.today,v.total],t0=performance.now();box.classList.add("on");
+  function put(p){for(var i=0;i<2;i++)b[i].textContent=Math.round(n[i]*p).toLocaleString()}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return put(1);
+  (function f(t){var p=Math.min(1,Math.max(0,(t-t0)/1100));put(1-Math.pow(1-p,3));if(p<1)requestAnimationFrame(f)})(t0);
+  setTimeout(function(){put(1)},1300);
+}).catch(function(){if(add)mark("")})}
+/* 대문이 보이면 바로 센다. 과제 제출 같은 다른 탭으로 바로 들어오면 5~40초에 흩어 세어, 반 전체가 들어와도 제출과 겹쳐 몰리지 않게 한다 */
+if(gate.style.display!=="none")ask();else if(add)setTimeout(ask,5000+Math.random()*35000);
+})();
+</script></body></html>
